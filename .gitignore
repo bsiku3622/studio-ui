@@ -1,0 +1,60 @@
+# ─── Dependencies ────────────────────────────────────────────────────────
+node_modules/
+.pnpm-store/
+
+# ─── Build output ────────────────────────────────────────────────────────
+# `dist/` is every package's compiled output.
+# `docs/build/` is a *docs section* (markdown), not a build artifact — keep it.
+dist/
+!/docs/build/
+
+# Generated docs API mirror (built from docs/ via scripts/build-docs-api.mjs).
+workspace/app/public/docs/api/
+workspace/app/public/llms.txt
+
+# Playwright MCP debugging cache (snapshots, console logs).
+.playwright-mcp/
+
+# Loose screenshots at repo root — debugging artifacts only, never tracked.
+/*.png
+
+# ─── TypeScript / Vite caches ────────────────────────────────────────────
+*.tsbuildinfo
+.vite/
+vite.config.*.timestamp-*
+# stray .d.ts in src/ (잘못된 tsc 호출로 emit 되는 경우만; dist/ 안의 .d.ts 는 정상 산출).
+packages/*/src/**/*.d.ts
+packages/*/src/**/*.d.ts.map
+
+# ─── Test / coverage ─────────────────────────────────────────────────────
+coverage/
+*.lcov
+
+# ─── Logs ────────────────────────────────────────────────────────────────
+*.log
+pnpm-debug.log*
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# ─── Environment files ───────────────────────────────────────────────────
+# Never commit env files; `.env.example` is allowed if it ever exists.
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# ─── OS ──────────────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+
+# ─── Editors ─────────────────────────────────────────────────────────────
+.idea/
+*.swp
+*.swo
+
+# ─── Local-only state ────────────────────────────────────────────────────
+# .claude/ contains Claude Code's session state and `settings.local.json`.
+# (Project-level instructions in CLAUDE.md at the repo root *are* committed.)
+.turbo/
+.claude/

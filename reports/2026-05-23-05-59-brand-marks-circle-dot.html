@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Brand Marks — Circle Dot</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=JetBrains+Mono:wght@300;400;500&family=Inter:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      html { -webkit-font-smoothing: antialiased; text-rendering: geometricPrecision; }
+
+      body {
+        background: #f5f5f4;
+        color: #1a1a1a;
+        font-family: "Inter", system-ui, sans-serif;
+        line-height: 1.5;
+        font-size: 14px;
+        padding: 56px 48px;
+      }
+      .page { max-width: 1400px; margin: 0 auto; }
+
+      header {
+        margin-bottom: 32px;
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        border-bottom: 1px solid #d6d3d1;
+        padding-bottom: 24px;
+      }
+      header h1 {
+        font-family: "Inter", system-ui;
+        font-weight: 500;
+        font-size: 16px;
+        letter-spacing: -0.01em;
+      }
+      header .meta {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 11px;
+        letter-spacing: 0.04em;
+        color: #78716c;
+      }
+
+      .diagnosis {
+        background: #ffffff;
+        border: 1px solid #d6d3d1;
+        padding: 28px 36px;
+        margin-bottom: 32px;
+        font-size: 13.5px;
+        line-height: 1.7;
+        color: #44403c;
+      }
+      .diagnosis strong { color: #1a1a1a; font-weight: 600; }
+      .diagnosis code {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 12px;
+        background: #f5f5f4;
+        padding: 1px 6px;
+        border-radius: 3px;
+      }
+
+      /* ─────────── Comparison table ─────────── */
+      .table {
+        border: 1px solid #d6d3d1;
+        background: #d6d3d1;
+        display: grid;
+        grid-template-columns: 130px repeat(2, 1fr);
+        gap: 1px;
+      }
+      .th {
+        background: #fafaf9;
+        padding: 14px 16px;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 10px;
+        letter-spacing: 0.04em;
+        color: #78716c;
+        text-transform: uppercase;
+        display: flex;
+        align-items: center;
+      }
+      .th.col {
+        justify-content: center;
+        text-align: center;
+        flex-direction: column;
+        gap: 4px;
+      }
+      .th .col-name { color: #1a1a1a; font-weight: 500; }
+      .th.fixed .col-name { color: #c7553a; }
+
+      .row-label {
+        background: #fafaf9;
+        padding: 24px 16px;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 10px;
+        letter-spacing: 0.04em;
+        color: #78716c;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 4px;
+      }
+      .row-label .what { color: #1a1a1a; font-weight: 500; font-size: 12px; }
+
+      .cell {
+        background: #ffffff;
+        padding: 40px 32px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 130px;
+      }
+
+      /* ─────────── Base mark ─────────── */
+      .mk {
+        font-family: "Bricolage Grotesque", system-ui;
+        font-variation-settings: "opsz" 96, "wdth" 100;
+        font-weight: 800;
+        letter-spacing: -0.045em;
+        line-height: 0.95;
+        color: #1a1a1a;
+      }
+      .mk .studio { font-weight: 450; }
+
+      .mk-hero { font-size: 52px; }
+      .mk-nav  { font-size: 24px; letter-spacing: -0.035em; font-variation-settings: "opsz" 36, "wdth" 100; }
+      .mk-fav  { font-size: 16px; letter-spacing: -0.04em; font-variation-settings: "opsz" 24, "wdth" 100; }
+
+      /* ── Period option A: real glyph (squircle) ── */
+      .dot-glyph { color: #c7553a; }
+
+      /* ── Period option B: CSS perfect circle ── */
+      /* size in em → scales with font-size automatically.
+         0.2em ≈ Bricolage 800 period cap. baseline-aligned + tiny lift. */
+      .dot-circle {
+        display: inline-block;
+        width: 0.2em;
+        height: 0.2em;
+        background: #c7553a;
+        border-radius: 50%;
+        margin-left: 0.02em;
+        vertical-align: baseline;
+      }
+      .dot-circle-nav { width: 0.2em; height: 0.2em; }
+      .dot-circle-fav { width: 0.22em; height: 0.22em; }
+
+      /* ── Period option C: SVG circle (crispest at any DPI) ── */
+      .dot-svg {
+        display: inline-block;
+        width: 0.2em;
+        height: 0.2em;
+        margin-left: 0.02em;
+        vertical-align: baseline;
+      }
+
+      /* ─────────── Showcase ─────────── */
+      .showcase {
+        margin-top: 56px;
+        background: #ffffff;
+        border: 1px solid #d6d3d1;
+        padding: 56px 48px;
+      }
+      .showcase-title {
+        font-family: "Bricolage Grotesque", system-ui;
+        font-weight: 500;
+        font-size: 22px;
+        letter-spacing: -0.015em;
+        margin-bottom: 8px;
+      }
+      .showcase-desc {
+        font-size: 13px;
+        color: #57534e;
+        margin-bottom: 40px;
+      }
+      .showcase-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 56px;
+      }
+      .show-cell { display: flex; flex-direction: column; gap: 20px; }
+      .show-cell .label {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 10px;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        color: #78716c;
+      }
+      .show-cell .caption {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 11px;
+        color: #a8a29e;
+        margin-top: -8px;
+      }
+      .show-npm {
+        font-size: 38px !important;
+        text-transform: lowercase;
+      }
+      .show-npm .scope, .show-npm .slash { color: #a8a29e; }
+      .show-npm .line { display: block; }
+
+      footer {
+        margin-top: 56px;
+        padding-top: 24px;
+        border-top: 1px solid #d6d3d1;
+        display: flex;
+        justify-content: space-between;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 11px;
+        letter-spacing: 0.04em;
+        color: #78716c;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="page">
+      <header>
+        <h1>brand marks — circle dot</h1>
+        <div class="meta">2026.05.23 · 마침표 → 정원</div>
+      </header>
+
+      <div class="diagnosis">
+        <strong>원인</strong> — Bricolage Grotesque 의 <code>.</code> 글리프는
+        <em>squircle</em> (둥근 사각형). 폰트 디자이너가 그렇게 그린 자리라 글자로는
+        정원이 불가능. <strong>해결</strong> — 점만 CSS/SVG 로 직접 그림. 글자
+        weight 와 무관한 도형이므로 weight 상속 문제도 없음 (앞선 우려 해소). 크기는
+        <code>em</code> 단위 → hero · navbar · favicon 비례 자동.
+        <br /><br />
+        세 자리 비교 — <strong>A</strong> 글리프(현재, squircle) ·
+        <strong>B</strong> CSS <code>border-radius:50%</code> 원 ·
+        <strong>C</strong> SVG <code>&lt;circle&gt;</code> (어느 DPI 에서나 가장 선명).
+      </div>
+
+      <!-- ═══════════════════════ Table ═══════════════════════ -->
+      <div class="table">
+        <div class="th">&nbsp;</div>
+        <div class="th col">
+          <span>Child · 01.C</span>
+          <span class="col-name">Studio UI</span>
+        </div>
+        <div class="th col fixed">
+          <span>Parent</span>
+          <span class="col-name">Studio Baeks</span>
+        </div>
+
+        <!-- A — glyph -->
+        <div class="row-label">
+          <span>A</span>
+          <span class="what">glyph .</span>
+          <span>squircle</span>
+        </div>
+        <div class="cell">
+          <div class="mk mk-hero"><span class="studio">Studio </span>UI<span class="dot-glyph">.</span></div>
+        </div>
+        <div class="cell">
+          <div class="mk mk-hero">Studio Baeks<span class="dot-glyph">.</span></div>
+        </div>
+
+        <!-- B — CSS circle -->
+        <div class="row-label">
+          <span>B</span>
+          <span class="what">CSS circle</span>
+          <span>border-radius 50%</span>
+        </div>
+        <div class="cell">
+          <div class="mk mk-hero"><span class="studio">Studio </span>UI<span class="dot-circle"></span></div>
+        </div>
+        <div class="cell">
+          <div class="mk mk-hero">Studio Baeks<span class="dot-circle"></span></div>
+        </div>
+
+        <!-- C — SVG circle -->
+        <div class="row-label">
+          <span>C</span>
+          <span class="what">SVG circle</span>
+          <span>&lt;circle&gt;</span>
+        </div>
+        <div class="cell">
+          <div class="mk mk-hero">
+            <span class="studio">Studio </span>UI<svg class="dot-svg" viewBox="0 0 10 10"><circle cx="5" cy="5" r="5" fill="#c7553a" /></svg>
+          </div>
+        </div>
+        <div class="cell">
+          <div class="mk mk-hero">
+            Studio Baeks<svg class="dot-svg" viewBox="0 0 10 10"><circle cx="5" cy="5" r="5" fill="#c7553a" /></svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══════════════════════ Showcase — circle dot at 3 scales ═══════════════════════ -->
+      <div class="showcase">
+        <div class="showcase-title">정원 적용 — 세 마크 × 세 사이즈</div>
+        <div class="showcase-desc">
+          CSS 원 (B). <code>em</code> 단위라 hero(52px) · navbar(24px) · favicon(16px)
+          어디서나 비례 유지.
+        </div>
+        <div class="showcase-grid">
+          <!-- Studio Baeks -->
+          <div class="show-cell">
+            <span class="label">PARENT</span>
+            <div class="mk mk-hero">Studio Baeks<span class="dot-circle"></span></div>
+            <div class="mk mk-nav">Studio Baeks<span class="dot-circle dot-circle-nav"></span></div>
+            <div class="mk mk-fav">SB<span class="dot-circle dot-circle-fav"></span></div>
+            <div class="caption">hero · nav · favicon</div>
+          </div>
+          <!-- Studio UI -->
+          <div class="show-cell">
+            <span class="label">CHILD · 01.C</span>
+            <div class="mk mk-hero"><span class="studio">Studio </span>UI<span class="dot-circle"></span></div>
+            <div class="mk mk-nav"><span class="studio">Studio </span>UI<span class="dot-circle dot-circle-nav"></span></div>
+            <div class="mk mk-fav">UI<span class="dot-circle dot-circle-fav"></span></div>
+            <div class="caption">hero · nav · favicon</div>
+          </div>
+          <!-- npm -->
+          <div class="show-cell">
+            <span class="label">CHILD · 08.B</span>
+            <div class="mk show-npm">
+              <span class="line"><span class="scope">@studio-baeks</span><span class="slash">/</span></span>
+              <span class="line">studio-ui<span class="dot-circle"></span></span>
+            </div>
+            <div class="mk mk-nav" style="text-transform: lowercase;">
+              <span class="scope" style="color:#a8a29e;">@studio-baeks</span><span class="slash" style="color:#a8a29e;">/</span>studio-ui<span class="dot-circle dot-circle-nav"></span>
+            </div>
+            <div class="caption">hero (2-line) · nav (1-line)</div>
+          </div>
+        </div>
+      </div>
+
+      <footer>
+        <span>brand marks · circle dot</span>
+        <span>2026.05.23 — round 06</span>
+      </footer>
+    </div>
+  </body>
+</html>

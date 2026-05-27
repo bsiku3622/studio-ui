@@ -1,0 +1,585 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Brand Identity — Confirmed</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=JetBrains+Mono:wght@300;400;500&family=Inter:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+      html { -webkit-font-smoothing: antialiased; text-rendering: geometricPrecision; }
+
+      :root {
+        --terra: oklch(0.56 0.165 30);
+        --terra-dark: oklch(0.66 0.158 30);
+        --ink: #1a1a1a;
+        --cream: #faf9f7;
+        --subtle: #f2efea;
+        --paper: #ffffff;
+        --border: #d6d3d1;
+        --border-soft: #e7e5e4;
+        --muted: #78716c;
+        --faint: #a8a29e;
+        --canvas-dark: #1a1a1a;
+        --fg-dark: #ede8e0;
+        --muted-dark: #9b918a;
+        --border-dark: #2c2c2c;
+      }
+
+      body {
+        background: #e9e7e3;
+        color: var(--ink);
+        font-family: "Inter", system-ui, sans-serif;
+        line-height: 1.6;
+        font-size: 14px;
+        padding: 72px 48px 96px;
+        background-image: radial-gradient(circle at 1px 1px, rgba(40,30,20,0.022) 1px, transparent 0);
+        background-size: 22px 22px;
+      }
+      .page { max-width: 1080px; margin: 0 auto; }
+
+      /* ── Masthead ── */
+      header {
+        margin-bottom: 14px;
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        border-bottom: 1.5px solid var(--ink);
+        padding-bottom: 18px;
+      }
+      header .ttl {
+        font-family: "Bricolage Grotesque", system-ui;
+        font-variation-settings: "opsz" 48, "wght" 600;
+        font-size: 20px;
+        letter-spacing: -0.02em;
+      }
+      header .ttl .accent { color: var(--terra); }
+      header .meta {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 10.5px;
+        letter-spacing: 0.06em;
+        color: var(--muted);
+        text-transform: uppercase;
+      }
+      .subhead {
+        display: flex;
+        justify-content: space-between;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 10px;
+        letter-spacing: 0.08em;
+        color: var(--faint);
+        text-transform: uppercase;
+        margin-bottom: 64px;
+      }
+
+      /* ── Section ── */
+      .section { margin-bottom: 80px; }
+      .section-head {
+        display: flex;
+        align-items: baseline;
+        gap: 16px;
+        margin-bottom: 28px;
+        padding-bottom: 14px;
+        border-bottom: 1px solid var(--border);
+      }
+      .section-head .num {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 11px;
+        letter-spacing: 0.06em;
+        color: var(--terra);
+        text-transform: uppercase;
+      }
+      .section-head .title {
+        font-family: "Bricolage Grotesque", system-ui;
+        font-variation-settings: "opsz" 48, "wght" 600;
+        font-size: 22px;
+        letter-spacing: -0.02em;
+      }
+      .section-head .tag {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 10px;
+        letter-spacing: 0.04em;
+        color: var(--muted);
+        text-transform: uppercase;
+        margin-left: auto;
+      }
+
+      .lead {
+        font-size: 14.5px;
+        line-height: 1.75;
+        color: #44403c;
+        max-width: 680px;
+        margin-bottom: 36px;
+      }
+      .lead code {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 12.5px;
+        background: #ddd9d2;
+        padding: 1px 6px;
+        border-radius: 3px;
+      }
+
+      /* ════════ Shared marks ════════ */
+      .wm {
+        font-family: "Bricolage Grotesque", system-ui;
+        font-variation-settings: "opsz" 96, "wdth" 100;
+        font-weight: 800;
+        letter-spacing: -0.045em;
+        line-height: 0.95;
+        color: var(--ink);
+        white-space: nowrap;
+      }
+      .wm .studio { font-weight: 450; }
+      .dot {
+        display: inline-block;
+        width: 0.2em; height: 0.2em;
+        background: var(--terra);
+        border-radius: 50%;
+        margin-left: 0.03em;
+        vertical-align: baseline;
+      }
+      .npm {
+        font-family: "Bricolage Grotesque", system-ui;
+        font-variation-settings: "opsz" 96, "wdth" 100;
+        font-weight: 800;
+        letter-spacing: -0.035em;
+        line-height: 0.95;
+        text-transform: lowercase;
+        color: var(--ink);
+        white-space: nowrap;
+      }
+      .npm .scope, .npm .slash { color: var(--faint); }
+      .npm .line { display: block; }
+
+      /* ════════ Logo card ════════ */
+      .logo-card {
+        background: var(--paper);
+        border: 1px solid var(--border);
+        display: grid;
+        grid-template-columns: 1fr 280px;
+        margin-bottom: 24px;
+      }
+      .logo-hero {
+        padding: 64px 56px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 200px;
+        border-right: 1px solid var(--border-soft);
+      }
+      .logo-spec {
+        padding: 32px 32px;
+        background: #fafaf9;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 0;
+      }
+      .logo-spec .row {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 12px;
+        padding: 9px 0;
+        border-bottom: 1px solid var(--border-soft);
+        font-family: "JetBrains Mono", monospace;
+        font-size: 11px;
+      }
+      .logo-spec .row:last-child { border-bottom: none; }
+      .logo-spec .row .k {
+        color: var(--muted);
+        font-size: 9.5px;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+      }
+      .logo-spec .row .v { color: var(--ink); text-align: right; }
+      .logo-spec .row .v .sw {
+        display: inline-block;
+        width: 9px; height: 9px;
+        border-radius: 50%;
+        background: var(--terra);
+        margin-right: 5px;
+        vertical-align: middle;
+      }
+
+      /* size ladder strip */
+      .ladder {
+        background: var(--paper);
+        border: 1px solid var(--border);
+        display: flex;
+        align-items: center;
+        gap: 40px;
+        padding: 28px 40px;
+        flex-wrap: wrap;
+      }
+      .ladder .lab {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 9.5px;
+        letter-spacing: 0.06em;
+        color: var(--faint);
+        text-transform: uppercase;
+        margin-right: 4px;
+      }
+      .ladder .unit { display: inline-flex; align-items: baseline; gap: 10px; }
+      .ladder .unit .px {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 9px;
+        color: var(--faint);
+      }
+
+      /* ════════ Banner ════════ */
+      .banner {
+        width: 100%;
+        aspect-ratio: 3.2 / 1;
+        border: 1px solid var(--border);
+        overflow: hidden;
+        container-type: inline-size;
+        position: relative;
+        box-shadow: 0 1px 0 rgba(255,255,255,0.6) inset, 0 14px 40px -28px rgba(40,30,20,0.4);
+        margin-bottom: 24px;
+      }
+      .lockup {
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 4.4cqw;
+        padding: 0 9cqw;
+        position: relative;
+      }
+      .lockup .wm { font-size: 4.6cqw; position: relative; z-index: 1; }
+      .lockup .npm { font-size: 3cqw; position: relative; z-index: 1; }
+      .lockup .div { width: 1px; background: var(--border); align-self: center; flex: none; height: 6.2cqw; position: relative; z-index: 1; }
+
+      .v6 {
+        background:
+          radial-gradient(90% 150% at 6% 8%, color-mix(in oklch, var(--terra) 10%, transparent) 0%, transparent 52%),
+          radial-gradient(90% 150% at 94% 92%, color-mix(in oklch, var(--terra) 10%, transparent) 0%, transparent 52%),
+          var(--cream);
+      }
+      /* dark companion */
+      .v5 {
+        background: radial-gradient(130% 200% at 92% 50%, color-mix(in oklch, var(--terra-dark) 26%, var(--canvas-dark)) 0%, var(--canvas-dark) 52%);
+      }
+      .v5 .wm, .v5 .wm .studio, .v5 .npm { color: var(--fg-dark); }
+      .v5 .npm .scope, .v5 .npm .slash { color: var(--muted-dark); }
+      .v5 .dot { background: var(--terra-dark); }
+      .v5 .div { background: var(--border-dark); }
+
+      /* spec line for banner */
+      .banner-spec {
+        background: #fafaf9;
+        border: 1px solid var(--border);
+        border-top: none;
+        padding: 18px 28px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 28px;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 10.5px;
+        color: var(--muted);
+        margin-top: -25px;
+        margin-bottom: 32px;
+      }
+      .banner-spec .s .k { color: var(--faint); text-transform: uppercase; letter-spacing: 0.04em; font-size: 9px; }
+      .banner-spec .s .v { color: var(--ink); margin-left: 8px; }
+
+      /* ════════ Usage table ════════ */
+      .usage {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1px;
+        background: var(--border);
+        border: 1px solid var(--border);
+      }
+      .usage .col {
+        background: var(--paper);
+        padding: 28px 28px 32px;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+      .usage .col .mk { min-height: 28px; display: flex; align-items: center; }
+      .usage .col ul { list-style: none; font-size: 12.5px; line-height: 1.7; color: #44403c; }
+      .usage .col li::before { content: "·"; margin-right: 8px; color: var(--faint); }
+      .usage .col li.no { color: var(--muted); }
+      .usage .col li.no::before { content: "✗"; color: var(--terra); margin-right: 8px; font-size: 9px; }
+
+      footer {
+        margin-top: 24px;
+        padding-top: 20px;
+        border-top: 1px solid var(--border);
+        display: flex;
+        justify-content: space-between;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 10.5px;
+        letter-spacing: 0.06em;
+        color: var(--muted);
+        text-transform: uppercase;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="page">
+      <header>
+        <div class="ttl">Brand Identity <span class="accent">/</span> Confirmed</div>
+        <div class="meta">2026.05.23 · 07:04</div>
+      </header>
+      <div class="subhead">
+        <span>Studio Baeks · brand system</span>
+        <span>3 wordmarks · 1 banner</span>
+        <span>locked</span>
+      </div>
+
+      <!-- ════════ 0. structure ════════ -->
+      <section class="section">
+        <div class="section-head">
+          <span class="num">00</span>
+          <span class="title">Structure</span>
+          <span class="tag">2-layer brand</span>
+        </div>
+        <p class="lead">
+          <strong style="color:var(--ink)">Studio Baeks</strong> 는 웹 서비스 제작
+          스튜디오(부모). <strong style="color:var(--ink)">Studio UI</strong> 는 그
+          스튜디오의 첫 디자인 시스템(자식)으로, 부모의 시각 정체성을 그대로 입는다.
+          npm 패키지명 <code>@studio-baeks/studio-ui</code> 가 이 부모-자식 hierarchy
+          와 일치한다. 세 마크 모두 <strong style="color:var(--ink)">Bricolage
+          Grotesque</strong> 한 타입페이스 위에서 weight 와 줄바꿈만 다르다.
+        </p>
+      </section>
+
+      <!-- ════════ I. Studio Baeks ════════ -->
+      <section class="section">
+        <div class="section-head">
+          <span class="num">I</span>
+          <span class="title">Studio Baeks<span style="color:var(--terra)">.</span></span>
+          <span class="tag">parent · 부모 브랜드</span>
+        </div>
+        <div class="logo-card">
+          <div class="logo-hero">
+            <div class="wm" style="font-size: 64px;">Studio Baeks<span class="dot"></span></div>
+          </div>
+          <div class="logo-spec">
+            <div class="row"><span class="k">font</span><span class="v">Bricolage Grotesque</span></div>
+            <div class="row"><span class="k">weight</span><span class="v">800 · all</span></div>
+            <div class="row"><span class="k">opsz / wdth</span><span class="v">96 / 100</span></div>
+            <div class="row"><span class="k">tracking</span><span class="v">−0.045em</span></div>
+            <div class="row"><span class="k">period</span><span class="v"><span class="sw"></span>terracotta</span></div>
+            <div class="row"><span class="k">case</span><span class="v">Title Case</span></div>
+          </div>
+        </div>
+        <div class="ladder">
+          <span class="lab">sizes</span>
+          <span class="unit"><span class="wm" style="font-size:40px;">Studio Baeks<span class="dot"></span></span><span class="px">40</span></span>
+          <span class="unit"><span class="wm" style="font-size:24px;">Studio Baeks<span class="dot"></span></span><span class="px">24</span></span>
+          <span class="unit"><span class="wm" style="font-size:15px;">Studio Baeks<span class="dot"></span></span><span class="px">15</span></span>
+        </div>
+      </section>
+
+      <!-- ════════ II. Studio UI ════════ -->
+      <section class="section">
+        <div class="section-head">
+          <span class="num">II</span>
+          <span class="title"><span style="font-weight:450">Studio </span>UI<span style="color:var(--terra)">.</span></span>
+          <span class="tag">child · 디자인 시스템</span>
+        </div>
+        <div class="logo-card">
+          <div class="logo-hero">
+            <div class="wm" style="font-size: 64px;"><span class="studio">Studio </span>UI<span class="dot"></span></div>
+          </div>
+          <div class="logo-spec">
+            <div class="row"><span class="k">font</span><span class="v">Bricolage Grotesque</span></div>
+            <div class="row"><span class="k">weight</span><span class="v">Studio 450 · UI 800</span></div>
+            <div class="row"><span class="k">opsz / wdth</span><span class="v">96 / 100</span></div>
+            <div class="row"><span class="k">tracking</span><span class="v">−0.045em</span></div>
+            <div class="row"><span class="k">period</span><span class="v"><span class="sw"></span>terracotta · 800</span></div>
+            <div class="row"><span class="k">contrast</span><span class="v">Studio = kind</span></div>
+          </div>
+        </div>
+        <div class="ladder">
+          <span class="lab">sizes</span>
+          <span class="unit"><span class="wm" style="font-size:40px;"><span class="studio">Studio </span>UI<span class="dot"></span></span><span class="px">40</span></span>
+          <span class="unit"><span class="wm" style="font-size:24px;"><span class="studio">Studio </span>UI<span class="dot"></span></span><span class="px">24</span></span>
+          <span class="unit"><span class="wm" style="font-size:15px;"><span class="studio">Studio </span>UI<span class="dot"></span></span><span class="px">15</span></span>
+        </div>
+      </section>
+
+      <!-- ════════ III. npm package — two-line ════════ -->
+      <section class="section">
+        <div class="section-head">
+          <span class="num">III</span>
+          <span class="title">@studio-baeks/studio-ui<span style="color:var(--terra)">.</span></span>
+          <span class="tag">npm · two-line · 기본</span>
+        </div>
+        <p class="lead" style="margin-bottom: 24px;">
+          기본형 — slash 뒤에서 줄바꿈한 <strong style="color:var(--ink)">2 줄</strong>
+          lockup. npm 페이지·README hero 처럼 세로 여유가 있는 자리.
+        </p>
+        <div class="logo-card">
+          <div class="logo-hero">
+            <div class="npm" style="font-size: 46px;">
+              <span class="line"><span class="scope">@studio-baeks</span><span class="slash">/</span></span>
+              <span class="line">studio-ui<span class="dot"></span></span>
+            </div>
+          </div>
+          <div class="logo-spec">
+            <div class="row"><span class="k">font</span><span class="v">Bricolage Grotesque</span></div>
+            <div class="row"><span class="k">weight</span><span class="v">800 · all</span></div>
+            <div class="row"><span class="k">case</span><span class="v">lowercase</span></div>
+            <div class="row"><span class="k">tracking</span><span class="v">−0.035em</span></div>
+            <div class="row"><span class="k">line break</span><span class="v">after slash</span></div>
+            <div class="row"><span class="k">scope · slash</span><span class="v">#a8a29e</span></div>
+            <div class="row"><span class="k">period</span><span class="v"><span class="sw"></span>terracotta</span></div>
+          </div>
+        </div>
+        <div class="ladder">
+          <span class="lab">sizes</span>
+          <span class="unit"><span class="npm" style="font-size:36px;"><span class="line"><span class="scope">@studio-baeks</span><span class="slash">/</span></span><span class="line">studio-ui<span class="dot"></span></span></span><span class="px">36</span></span>
+          <span class="unit"><span class="npm" style="font-size:24px;"><span class="line"><span class="scope">@studio-baeks</span><span class="slash">/</span></span><span class="line">studio-ui<span class="dot"></span></span></span><span class="px">24</span></span>
+          <span class="unit"><span class="npm" style="font-size:16px;"><span class="line"><span class="scope">@studio-baeks</span><span class="slash">/</span></span><span class="line">studio-ui<span class="dot"></span></span></span><span class="px">16</span></span>
+        </div>
+      </section>
+
+      <!-- ════════ III-B. npm package — inline one-line ════════ -->
+      <section class="section">
+        <div class="section-head">
+          <span class="num">III-B</span>
+          <span class="title">@studio-baeks/studio-ui<span style="color:var(--terra)">.</span></span>
+          <span class="tag">npm · inline · 한 줄</span>
+        </div>
+        <p class="lead" style="margin-bottom: 24px;">
+          inline 형 — 줄바꿈 없이 <strong style="color:var(--ink)">한 줄</strong>. 좁고
+          긴 자리(badge 옆·코드 인접·본문 inline). 같은 사양, line break 만 없음.
+        </p>
+        <div class="logo-card">
+          <div class="logo-hero">
+            <div class="npm" style="font-size: 34px;">
+              <span class="scope">@studio-baeks</span><span class="slash">/</span>studio-ui<span class="dot"></span>
+            </div>
+          </div>
+          <div class="logo-spec">
+            <div class="row"><span class="k">font</span><span class="v">Bricolage Grotesque</span></div>
+            <div class="row"><span class="k">weight</span><span class="v">800 · all</span></div>
+            <div class="row"><span class="k">case</span><span class="v">lowercase</span></div>
+            <div class="row"><span class="k">tracking</span><span class="v">−0.035em</span></div>
+            <div class="row"><span class="k">line break</span><span class="v">none · 한 줄</span></div>
+            <div class="row"><span class="k">scope · slash</span><span class="v">#a8a29e</span></div>
+            <div class="row"><span class="k">period</span><span class="v"><span class="sw"></span>terracotta</span></div>
+          </div>
+        </div>
+        <div class="ladder">
+          <span class="lab">sizes</span>
+          <span class="unit"><span class="npm" style="font-size:24px;"><span class="scope">@studio-baeks</span><span class="slash">/</span>studio-ui<span class="dot"></span></span><span class="px">24</span></span>
+          <span class="unit"><span class="npm" style="font-size:16px;"><span class="scope">@studio-baeks</span><span class="slash">/</span>studio-ui<span class="dot"></span></span><span class="px">16</span></span>
+          <span class="unit"><span class="npm" style="font-size:12px;"><span class="scope">@studio-baeks</span><span class="slash">/</span>studio-ui<span class="dot"></span></span><span class="px">12</span></span>
+        </div>
+      </section>
+
+      <!-- ════════ IV. README banner ════════ -->
+      <section class="section">
+        <div class="section-head">
+          <span class="num">V</span>
+          <span class="title">README Banner</span>
+          <span class="tag">V6 · Light · Glow Dual</span>
+        </div>
+        <p class="lead">
+          세 워드마크를 중앙정렬 lockup 으로, 짧은 hairline 구분선으로 나눈다. cream
+          바탕에 terracotta glow 2 개(좌상단 + 우하단, 각 10%). 비율
+          <code>3.2 : 1</code>. <code>1280×400</code> 또는 <code>2560×800</code> 으로
+          export.
+        </p>
+
+        <div class="banner">
+          <div class="lockup v6">
+            <span class="wm">Studio Baeks<span class="dot"></span></span>
+            <span class="div"></span>
+            <span class="wm"><span class="studio">Studio </span>UI<span class="dot"></span></span>
+            <span class="div"></span>
+            <span class="npm">
+              <span class="line"><span class="scope">@studio-baeks</span><span class="slash">/</span></span>
+              <span class="line">studio-ui<span class="dot"></span></span>
+            </span>
+          </div>
+        </div>
+        <div class="banner-spec">
+          <span class="s"><span class="k">ratio</span><span class="v">3.2 : 1</span></span>
+          <span class="s"><span class="k">align</span><span class="v">center · symmetric</span></span>
+          <span class="s"><span class="k">padding</span><span class="v">0 9cqw</span></span>
+          <span class="s"><span class="k">divider</span><span class="v">1px · 6.2cqw</span></span>
+          <span class="s"><span class="k">glow</span><span class="v">terra 10% · TL + BR</span></span>
+          <span class="s"><span class="k">bg</span><span class="v">cream #faf9f7</span></span>
+        </div>
+
+        <p class="lead" style="margin-bottom: 20px; font-size: 13px; color: var(--muted);">
+          다크 모드 README 자리 짝 — 같은 lockup, warm dark + 우측 terracotta glow.
+        </p>
+        <div class="banner">
+          <div class="lockup v5">
+            <span class="wm">Studio Baeks<span class="dot"></span></span>
+            <span class="div"></span>
+            <span class="wm"><span class="studio">Studio </span>UI<span class="dot"></span></span>
+            <span class="div"></span>
+            <span class="npm">
+              <span class="line"><span class="scope">@studio-baeks</span><span class="slash">/</span></span>
+              <span class="line">studio-ui<span class="dot"></span></span>
+            </span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ════════ V. Usage ════════ -->
+      <section class="section">
+        <div class="section-head">
+          <span class="num">VI</span>
+          <span class="title">Usage</span>
+          <span class="tag">where each mark lives</span>
+        </div>
+        <div class="usage">
+          <div class="col">
+            <div class="mk"><span class="wm" style="font-size:18px;">Studio Baeks<span class="dot"></span></span></div>
+            <ul>
+              <li>스튜디오 사이트</li>
+              <li>product footer · attribution</li>
+              <li>SNS profile · 명함</li>
+              <li>email signature</li>
+              <li class="no">UI 컴포넌트 안에 직접</li>
+            </ul>
+          </div>
+          <div class="col">
+            <div class="mk"><span class="wm" style="font-size:18px;"><span class="studio">Studio </span>UI<span class="dot"></span></span></div>
+            <ul>
+              <li>studio-ui.bsiku.dev</li>
+              <li>docs · explorer · demo</li>
+              <li>app navbar · footer</li>
+              <li>OG image · 마케팅</li>
+              <li class="no">npm 페이지 hero</li>
+            </ul>
+          </div>
+          <div class="col">
+            <div class="mk"><span class="npm" style="font-size:14px;"><span class="scope">@studio-baeks</span><span class="slash">/</span>studio-ui<span class="dot"></span></span></div>
+            <ul>
+              <li>npm 페이지 · README hero <span style="color:var(--faint)">→ 2줄</span></li>
+              <li>install snippet 인접 <span style="color:var(--faint)">→ inline</span></li>
+              <li>API reference · code <span style="color:var(--faint)">→ inline</span></li>
+              <li>badge 옆 좁은 자리 <span style="color:var(--faint)">→ inline</span></li>
+              <li class="no">소셜 · 마케팅</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <footer>
+        <span>brand identity · confirmed</span>
+        <span>2026.05.23 · pending: 1:1 square mark</span>
+      </footer>
+    </div>
+  </body>
+</html>

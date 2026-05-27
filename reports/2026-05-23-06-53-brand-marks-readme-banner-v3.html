@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>README Banner — Round 3 (Lockup + Background)</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=JetBrains+Mono:wght@300;400;500&family=Inter:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+      html { -webkit-font-smoothing: antialiased; text-rendering: geometricPrecision; }
+
+      :root {
+        --terra: oklch(0.56 0.165 30);
+        --terra-dark: oklch(0.66 0.158 30);
+        --ink: #1a1a1a;
+        --cream: #faf9f7;
+        --subtle: #f2efea;
+        --paper: #ffffff;
+        --border: #d6d3d1;
+        --border-soft: #e7e5e4;
+        --muted: #78716c;
+        --faint: #a8a29e;
+        --canvas-dark: #1a1a1a;
+        --fg-dark: #ede8e0;
+        --muted-dark: #9b918a;
+        --border-dark: #2c2c2c;
+      }
+
+      body {
+        background: #e9e7e3;
+        color: var(--ink);
+        font-family: "Inter", system-ui, sans-serif;
+        line-height: 1.55;
+        font-size: 14px;
+        padding: 72px 48px 96px;
+        background-image:
+          radial-gradient(circle at 1px 1px, rgba(40,30,20,0.022) 1px, transparent 0);
+        background-size: 22px 22px;
+      }
+      .page { max-width: 1180px; margin: 0 auto; }
+
+      header {
+        margin-bottom: 14px;
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        border-bottom: 1.5px solid var(--ink);
+        padding-bottom: 18px;
+      }
+      header .ttl {
+        font-family: "Bricolage Grotesque", system-ui;
+        font-variation-settings: "opsz" 48, "wght" 600;
+        font-size: 19px;
+        letter-spacing: -0.02em;
+      }
+      header .ttl .accent { color: var(--terra); }
+      header .meta {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 10.5px;
+        letter-spacing: 0.06em;
+        color: var(--muted);
+        text-transform: uppercase;
+      }
+      .subhead {
+        display: flex;
+        justify-content: space-between;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 10px;
+        letter-spacing: 0.08em;
+        color: var(--faint);
+        text-transform: uppercase;
+        margin-bottom: 56px;
+      }
+
+      .block { margin-bottom: 64px; opacity: 0; transform: translateY(14px); animation: rise 0.7s cubic-bezier(0.2,0.7,0.2,1) forwards; }
+      .block:nth-child(1) { animation-delay: 0.05s; }
+      .block:nth-child(2) { animation-delay: 0.12s; }
+      .block:nth-child(3) { animation-delay: 0.19s; }
+      .block:nth-child(4) { animation-delay: 0.26s; }
+      .block:nth-child(5) { animation-delay: 0.33s; }
+      @keyframes rise { to { opacity: 1; transform: translateY(0); } }
+      @media (prefers-reduced-motion: reduce) { .block { opacity: 1; transform: none; animation: none; } }
+
+      .cap { display: flex; align-items: baseline; gap: 14px; margin-bottom: 14px; }
+      .cap .id { font-family: "JetBrains Mono", monospace; font-size: 11px; font-weight: 500; color: var(--terra); letter-spacing: 0.06em; }
+      .cap .nm { font-family: "Bricolage Grotesque", system-ui; font-variation-settings: "opsz" 36, "wght" 600; font-size: 15px; letter-spacing: -0.015em; }
+      .cap .nt { font-size: 12px; color: var(--muted); margin-left: auto; }
+
+      .banner {
+        width: 100%;
+        aspect-ratio: 3.2 / 1;
+        border: 1px solid var(--border);
+        overflow: hidden;
+        container-type: inline-size;
+        position: relative;
+        box-shadow: 0 1px 0 rgba(255,255,255,0.6) inset, 0 14px 40px -28px rgba(40,30,20,0.4);
+      }
+
+      /* ═══════ Shared marks ═══════ */
+      .wm {
+        font-family: "Bricolage Grotesque", system-ui;
+        font-variation-settings: "opsz" 96, "wdth" 100;
+        font-weight: 800;
+        letter-spacing: -0.045em;
+        line-height: 0.95;
+        color: var(--ink);
+        white-space: nowrap;
+      }
+      .wm .studio { font-weight: 450; }
+      .dot {
+        display: inline-block;
+        width: 0.2em; height: 0.2em;
+        background: var(--terra);
+        border-radius: 50%;
+        margin-left: 0.03em;
+        vertical-align: baseline;
+      }
+      .npm {
+        font-family: "Bricolage Grotesque", system-ui;
+        font-variation-settings: "opsz" 96, "wdth" 100;
+        font-weight: 800;
+        letter-spacing: -0.035em;
+        line-height: 0.95;
+        text-transform: lowercase;
+        color: var(--ink);
+        white-space: nowrap;
+      }
+      .npm .scope, .npm .slash { color: var(--faint); }
+      .npm .line { display: block; }
+
+      /* short hairline divider */
+      .div { width: 1px; background: var(--border); align-self: center; flex: none; }
+
+      /* ═══════ Base lockup — centered, wide L/R breathing room ═══════ */
+      .lockup {
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;          /* 중앙정렬 → 좌우 대칭 보장 */
+        gap: 4.4cqw;
+        padding: 0 9cqw;                  /* << 넓은 좌우 안전 여백 (대칭) */
+        position: relative;
+      }
+      .lockup .wm { font-size: 4.6cqw; position: relative; z-index: 1; }
+      .lockup .npm { font-size: 3cqw; position: relative; z-index: 1; }
+      .lockup .div { height: 6.2cqw; position: relative; z-index: 1; }
+
+      /* ═══════ V1 — Ghost period right (Baseline 모티프) ═══════ */
+      .v1 { background: var(--cream); }
+      .v1::after {
+        content: "";
+        position: absolute;
+        right: -7cqw; top: 50%;
+        width: 30cqw; height: 30cqw;
+        transform: translateY(-50%);
+        border-radius: 50%;
+        background: radial-gradient(circle, color-mix(in oklch, var(--terra) 15%, transparent), transparent 68%);
+        pointer-events: none;
+        z-index: 0;
+      }
+
+      /* ═══════ V2 — Twin ghost periods (양쪽) ═══════ */
+      .v2 { background: var(--cream); }
+      .v2::before, .v2::after {
+        content: "";
+        position: absolute;
+        top: 50%;
+        width: 32cqw; height: 32cqw;
+        transform: translateY(-50%);
+        border-radius: 50%;
+        pointer-events: none;
+        z-index: 0;
+      }
+      .v2::before {
+        left: -10cqw;
+        background: radial-gradient(circle, color-mix(in oklch, var(--ink) 14%, transparent), transparent 64%);
+      }
+      .v2::after {
+        right: -10cqw;
+        background: radial-gradient(circle, color-mix(in oklch, var(--terra) 20%, transparent), transparent 64%);
+      }
+
+      /* ═══════ V3 — Soft diagonal wash ═══════ */
+      .v3 {
+        background:
+          linear-gradient(108deg, var(--cream) 52%, color-mix(in oklch, var(--terra) 9%, var(--cream)) 100%);
+      }
+      .v3::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background:
+          radial-gradient(60% 120% at 88% 50%, color-mix(in oklch, var(--terra) 10%, transparent), transparent 60%);
+        pointer-events: none;
+        z-index: 0;
+      }
+
+      /* ═══════ V4 — Centered baseline + ghost (정중앙 + 베이스라인) ═══════ */
+      .v4 { background: var(--cream); }
+      .v4::before {
+        content: "";
+        position: absolute;
+        left: 9cqw; right: 9cqw;
+        top: 62%;
+        height: 1px;
+        background: linear-gradient(90deg, transparent, var(--border) 10%, var(--border) 90%, transparent);
+        z-index: 0;
+      }
+      .v4::after {
+        content: "";
+        position: absolute;
+        left: 50%; top: 50%;
+        width: 44cqw; height: 44cqw;
+        transform: translate(-50%,-50%);
+        border-radius: 50%;
+        background: radial-gradient(circle, color-mix(in oklch, var(--terra) 8%, transparent), transparent 62%);
+        pointer-events: none;
+        z-index: 0;
+      }
+
+      /* ═══════ V6 — Light + glow left ═══════ */
+      .v6 {
+        background:
+          radial-gradient(90% 150% at 6% 8%, color-mix(in oklch, var(--terra) 10%, transparent) 0%, transparent 52%),
+          radial-gradient(90% 150% at 94% 92%, color-mix(in oklch, var(--terra) 10%, transparent) 0%, transparent 52%),
+          var(--cream);
+      }
+
+      /* ═══════ V5 — Dark + glow ═══════ */
+      .v5 {
+        background:
+          radial-gradient(130% 200% at 92% 50%, color-mix(in oklch, var(--terra-dark) 26%, var(--canvas-dark)) 0%, var(--canvas-dark) 52%);
+      }
+      .v5 .wm { color: var(--fg-dark); }
+      .v5 .wm .studio { color: var(--fg-dark); }
+      .v5 .npm { color: var(--fg-dark); }
+      .v5 .npm .scope, .v5 .npm .slash { color: var(--muted-dark); }
+      .v5 .dot { background: var(--terra-dark); }
+      .v5 .div { background: var(--border-dark); }
+
+      footer {
+        margin-top: 24px;
+        padding-top: 20px;
+        border-top: 1px solid var(--border);
+        display: flex;
+        justify-content: space-between;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 10.5px;
+        letter-spacing: 0.06em;
+        color: var(--muted);
+        text-transform: uppercase;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="page">
+      <header>
+        <div class="ttl">README Banner <span class="accent">/</span> Round 3</div>
+        <div class="meta">2026.05.23 · 06:53</div>
+      </header>
+      <div class="subhead">
+        <span>The Lockup · wide padding + background</span>
+        <span>3.2 : 1 — 1280 × 400</span>
+        <span>five backgrounds</span>
+      </div>
+
+      <!-- V1 — Ghost period right -->
+      <div class="block">
+        <div class="cap">
+          <span class="id">V1</span>
+          <span class="nm">Ghost Period · Right</span>
+          <span class="nt">우측 terracotta 잔상 · 넓은 좌우 패딩</span>
+        </div>
+        <div class="banner">
+          <div class="lockup v1">
+            <span class="wm">Studio Baeks<span class="dot"></span></span>
+            <span class="div"></span>
+            <span class="wm"><span class="studio">Studio </span>UI<span class="dot"></span></span>
+            <span class="div"></span>
+            <span class="npm">
+              <span class="line"><span class="scope">@studio-baeks</span><span class="slash">/</span></span>
+              <span class="line">studio-ui<span class="dot"></span></span>
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- V2 — Twin ghost -->
+      <div class="block">
+        <div class="cap">
+          <span class="id">V2</span>
+          <span class="nm">Twin Ghost</span>
+          <span class="nt">좌 ink · 우 terracotta 양쪽 잔상</span>
+        </div>
+        <div class="banner">
+          <div class="lockup v2">
+            <span class="wm">Studio Baeks<span class="dot"></span></span>
+            <span class="div"></span>
+            <span class="wm"><span class="studio">Studio </span>UI<span class="dot"></span></span>
+            <span class="div"></span>
+            <span class="npm">
+              <span class="line"><span class="scope">@studio-baeks</span><span class="slash">/</span></span>
+              <span class="line">studio-ui<span class="dot"></span></span>
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- V3 — Diagonal wash -->
+      <div class="block">
+        <div class="cap">
+          <span class="id">V3</span>
+          <span class="nm">Diagonal Wash</span>
+          <span class="nt">대각 cream→terracotta 그라데이션</span>
+        </div>
+        <div class="banner">
+          <div class="lockup v3">
+            <span class="wm">Studio Baeks<span class="dot"></span></span>
+            <span class="div"></span>
+            <span class="wm"><span class="studio">Studio </span>UI<span class="dot"></span></span>
+            <span class="div"></span>
+            <span class="npm">
+              <span class="line"><span class="scope">@studio-baeks</span><span class="slash">/</span></span>
+              <span class="line">studio-ui<span class="dot"></span></span>
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- V4 — Centered baseline + central glow -->
+      <div class="block">
+        <div class="cap">
+          <span class="id">V4</span>
+          <span class="nm">Center Baseline</span>
+          <span class="nt">중앙 정렬 · 베이스라인 + 중앙 glow</span>
+        </div>
+        <div class="banner">
+          <div class="lockup v4">
+            <span class="wm">Studio Baeks<span class="dot"></span></span>
+            <span class="div"></span>
+            <span class="wm"><span class="studio">Studio </span>UI<span class="dot"></span></span>
+            <span class="div"></span>
+            <span class="npm">
+              <span class="line"><span class="scope">@studio-baeks</span><span class="slash">/</span></span>
+              <span class="line">studio-ui<span class="dot"></span></span>
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- V5 — Dark + glow -->
+      <div class="block">
+        <div class="cap">
+          <span class="id">V5</span>
+          <span class="nm">Dark · Glow</span>
+          <span class="nt">warm dark · 우측 terracotta glow</span>
+        </div>
+        <div class="banner">
+          <div class="lockup v5">
+            <span class="wm">Studio Baeks<span class="dot"></span></span>
+            <span class="div"></span>
+            <span class="wm"><span class="studio">Studio </span>UI<span class="dot"></span></span>
+            <span class="div"></span>
+            <span class="npm">
+              <span class="line"><span class="scope">@studio-baeks</span><span class="slash">/</span></span>
+              <span class="line">studio-ui<span class="dot"></span></span>
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- V6 — Light + glow left -->
+      <div class="block">
+        <div class="cap">
+          <span class="id">V6</span>
+          <span class="nm">Light · Glow Left</span>
+          <span class="nt">cream · 좌측 terracotta glow</span>
+        </div>
+        <div class="banner">
+          <div class="lockup v6">
+            <span class="wm">Studio Baeks<span class="dot"></span></span>
+            <span class="div"></span>
+            <span class="wm"><span class="studio">Studio </span>UI<span class="dot"></span></span>
+            <span class="div"></span>
+            <span class="npm">
+              <span class="line"><span class="scope">@studio-baeks</span><span class="slash">/</span></span>
+              <span class="line">studio-ui<span class="dot"></span></span>
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <footer>
+        <span>brand marks · readme banner · round 3</span>
+        <span>2026.05.23</span>
+      </footer>
+    </div>
+  </body>
+</html>

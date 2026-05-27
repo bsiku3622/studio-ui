@@ -1,0 +1,32 @@
+{
+  "name": "studio-ui-monorepo",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "pnpm --filter @studio-ui/app dev",
+    "build": "pnpm --filter @studio-baeks/studio-ui build",
+    "build:publish": "pnpm --filter @studio-baeks/studio-ui build:publish",
+    "typecheck": "pnpm -r typecheck",
+    "lint": "eslint packages app --max-warnings 0",
+    "test": "pnpm -r test",
+    "banners": "node scripts/banner/export.mjs"
+  },
+  "devDependencies": {
+    "@typescript-eslint/eslint-plugin": "^8.0.0",
+    "@typescript-eslint/parser": "^8.0.0",
+    "eslint": "^9.0.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "playwright": "^1.60.0"
+  },
+  "packageManager": "pnpm@11.0.9",
+  "engines": {
+    "node": ">=20",
+    "pnpm": ">=11"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild"
+    ]
+  }
+}

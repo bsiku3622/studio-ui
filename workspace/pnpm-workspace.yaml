@@ -1,0 +1,7 @@
+packages:
+  - "packages/*"
+  - "app"
+allowBuilds:
+  '@swc/core': false
+  esbuild: true
+  msw: false

@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Brand Marks — Dot Sizing</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=JetBrains+Mono:wght@300;400;500&family=Inter:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html {
+        -webkit-font-smoothing: antialiased;
+        text-rendering: geometricPrecision;
+      }
+
+      body {
+        background: #f5f5f4;
+        color: #1a1a1a;
+        font-family: "Inter", system-ui, sans-serif;
+        line-height: 1.5;
+        font-size: 14px;
+        padding: 56px 48px;
+      }
+
+      .page {
+        max-width: 1400px;
+        margin: 0 auto;
+      }
+
+      header {
+        margin-bottom: 32px;
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        border-bottom: 1px solid #d6d3d1;
+        padding-bottom: 24px;
+      }
+
+      header h1 {
+        font-family: "Inter", system-ui;
+        font-weight: 500;
+        font-size: 16px;
+        letter-spacing: -0.01em;
+      }
+
+      header .meta {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 11px;
+        letter-spacing: 0.04em;
+        color: #78716c;
+      }
+
+      .intro {
+        background: #ffffff;
+        border: 1px solid #d6d3d1;
+        padding: 32px 40px;
+        margin-bottom: 40px;
+        font-size: 13.5px;
+        line-height: 1.7;
+        color: #44403c;
+      }
+      .intro strong { color: #1a1a1a; font-weight: 600; }
+      .intro code {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 12px;
+        background: #f5f5f4;
+        padding: 1px 6px;
+        border-radius: 3px;
+      }
+
+      /* ─────────── Comparison table ─────────── */
+      .table {
+        border: 1px solid #d6d3d1;
+        background: #d6d3d1;
+        display: grid;
+        grid-template-columns: 100px repeat(3, 1fr);
+        gap: 1px;
+      }
+
+      .th {
+        background: #fafaf9;
+        padding: 14px 16px;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 10px;
+        letter-spacing: 0.04em;
+        color: #78716c;
+        text-transform: uppercase;
+        display: flex;
+        align-items: center;
+      }
+      .th.col {
+        justify-content: center;
+        text-align: center;
+        flex-direction: column;
+        gap: 4px;
+      }
+      .th .col-name {
+        color: #1a1a1a;
+        font-weight: 500;
+      }
+
+      .row-label {
+        background: #fafaf9;
+        padding: 24px 16px;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 10px;
+        letter-spacing: 0.04em;
+        color: #78716c;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 4px;
+      }
+      .row-label .size {
+        color: #1a1a1a;
+        font-weight: 500;
+        font-size: 12px;
+      }
+
+      .cell {
+        background: #ffffff;
+        padding: 32px 24px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 110px;
+      }
+
+      /* ─────────── Shared DNA ─────────── */
+      .mk-sb,
+      .mk-01c,
+      .mk-08b {
+        font-family: "Bricolage Grotesque", system-ui;
+        line-height: 0.95;
+        color: #1a1a1a;
+      }
+
+      /* ─── Studio Baeks (parent) — all 800 ─── */
+      .mk-sb {
+        font-variation-settings: "opsz" 72, "wdth" 100, "wght" 800;
+        font-size: 36px;
+        letter-spacing: -0.04em;
+      }
+
+      /* ─── 01.C — Studio 450 + UI 800 ─── */
+      .mk-01c .studio {
+        font-variation-settings: "opsz" 72, "wdth" 100, "wght" 450;
+      }
+      .mk-01c .ui {
+        font-variation-settings: "opsz" 72, "wdth" 100, "wght" 800;
+      }
+      .mk-01c {
+        font-size: 36px;
+        letter-spacing: -0.04em;
+      }
+
+      /* ─── 08.B — npm break-after-slash ─── */
+      .mk-08b {
+        font-variation-settings: "opsz" 72, "wdth" 100, "wght" 800;
+        font-size: 26px;
+        letter-spacing: -0.035em;
+        text-transform: lowercase;
+        line-height: 0.95;
+      }
+      .mk-08b .scope { color: #a8a29e; }
+      .mk-08b .slash { color: #a8a29e; }
+      .mk-08b .line { display: block; }
+
+      /* ─────────── Dot variants ─────────── */
+      /* A — default period glyph (current) */
+      .dot-A {
+        color: #c7553a;
+      }
+
+      /* B/C/D — CSS-drawn circles in increasing size */
+      .dot-B,
+      .dot-C,
+      .dot-D {
+        display: inline-block;
+        background: #c7553a;
+        border-radius: 50%;
+        vertical-align: baseline;
+        margin-left: 0.04em;
+      }
+      .dot-B {
+        width: 0.16em;
+        height: 0.16em;
+        transform: translateY(-0.04em);
+      }
+      .dot-C {
+        width: 0.2em;
+        height: 0.2em;
+        transform: translateY(-0.04em);
+      }
+      .dot-D {
+        width: 0.24em;
+        height: 0.24em;
+        transform: translateY(-0.04em);
+      }
+
+      /* ─────────── Final showcase ─────────── */
+      .showcase {
+        margin-top: 56px;
+        background: #ffffff;
+        border: 1px solid #d6d3d1;
+        padding: 56px 48px;
+      }
+      .showcase-title {
+        font-family: "Bricolage Grotesque", system-ui;
+        font-variation-settings: "wght" 500;
+        font-size: 20px;
+        letter-spacing: -0.015em;
+        margin-bottom: 8px;
+      }
+      .showcase-desc {
+        font-size: 13px;
+        color: #57534e;
+        margin-bottom: 40px;
+      }
+      .showcase-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 32px;
+      }
+      .showcase-cell {
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+      }
+      .showcase-cell .label {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 10px;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        color: #78716c;
+      }
+      .showcase-cell .mark {
+        font-family: "Bricolage Grotesque", system-ui;
+        font-size: 56px;
+        line-height: 0.95;
+        letter-spacing: -0.045em;
+        color: #1a1a1a;
+      }
+
+      footer {
+        margin-top: 56px;
+        padding-top: 24px;
+        border-top: 1px solid #d6d3d1;
+        display: flex;
+        justify-content: space-between;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 11px;
+        letter-spacing: 0.04em;
+        color: #78716c;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="page">
+      <header>
+        <h1>brand marks — dot sizing</h1>
+        <div class="meta">2026.05.23 · 01.C + 08.B · dot 4 단계</div>
+      </header>
+
+      <div class="intro">
+        <strong>문제</strong> — Bricolage Grotesque 의 <code>.</code> 글리프 자체가
+        작아서, 800 무게 글자 옆에서 점이 시각적으로 약함. <strong>해결</strong> —
+        CSS 로 dot 을 <code>border-radius: 50%</code> 원으로 그려서 직접 사이즈
+        컨트롤. <code>em</code> 단위라 hero · navbar · favicon 어디서나 *글자 비례
+        유지*. 모든 마크에 같은 dot 적용 (Studio Baeks 부모 마크도 동일).
+      </div>
+
+      <!-- ═══════════════════════ Comparison table ═══════════════════════ -->
+      <div class="table">
+        <!-- Header row -->
+        <div class="th">&nbsp;</div>
+        <div class="th col">
+          <span>Parent</span>
+          <span class="col-name">Studio Baeks</span>
+        </div>
+        <div class="th col">
+          <span>01.C</span>
+          <span class="col-name">Studio UI · 450/800</span>
+        </div>
+        <div class="th col">
+          <span>08.B</span>
+          <span class="col-name">npm · break after /</span>
+        </div>
+
+        <!-- A — default glyph -->
+        <div class="row-label">
+          <span>A</span>
+          <span class="size">default .</span>
+          <span>font glyph</span>
+        </div>
+        <div class="cell">
+          <div class="mk-sb">Studio Baeks<span class="dot-A">.</span></div>
+        </div>
+        <div class="cell">
+          <div class="mk-01c"><span class="studio">Studio </span><span class="ui">UI</span><span class="dot-A">.</span></div>
+        </div>
+        <div class="cell">
+          <div class="mk-08b">
+            <span class="line"><span class="scope">@studio-baeks</span><span class="slash">/</span></span>
+            <span class="line">studio-ui<span class="dot-A">.</span></span>
+          </div>
+        </div>
+
+        <!-- B — 0.16em circle -->
+        <div class="row-label">
+          <span>B</span>
+          <span class="size">0.16em</span>
+          <span>subtle</span>
+        </div>
+        <div class="cell">
+          <div class="mk-sb">Studio Baeks<span class="dot-B"></span></div>
+        </div>
+        <div class="cell">
+          <div class="mk-01c"><span class="studio">Studio </span><span class="ui">UI</span><span class="dot-B"></span></div>
+        </div>
+        <div class="cell">
+          <div class="mk-08b">
+            <span class="line"><span class="scope">@studio-baeks</span><span class="slash">/</span></span>
+            <span class="line">studio-ui<span class="dot-B"></span></span>
+          </div>
+        </div>
+
+        <!-- C — 0.20em circle -->
+        <div class="row-label">
+          <span>C</span>
+          <span class="size">0.20em</span>
+          <span>balanced</span>
+        </div>
+        <div class="cell">
+          <div class="mk-sb">Studio Baeks<span class="dot-C"></span></div>
+        </div>
+        <div class="cell">
+          <div class="mk-01c"><span class="studio">Studio </span><span class="ui">UI</span><span class="dot-C"></span></div>
+        </div>
+        <div class="cell">
+          <div class="mk-08b">
+            <span class="line"><span class="scope">@studio-baeks</span><span class="slash">/</span></span>
+            <span class="line">studio-ui<span class="dot-C"></span></span>
+          </div>
+        </div>
+
+        <!-- D — 0.24em circle -->
+        <div class="row-label">
+          <span>D</span>
+          <span class="size">0.24em</span>
+          <span>strong</span>
+        </div>
+        <div class="cell">
+          <div class="mk-sb">Studio Baeks<span class="dot-D"></span></div>
+        </div>
+        <div class="cell">
+          <div class="mk-01c"><span class="studio">Studio </span><span class="ui">UI</span><span class="dot-D"></span></div>
+        </div>
+        <div class="cell">
+          <div class="mk-08b">
+            <span class="line"><span class="scope">@studio-baeks</span><span class="slash">/</span></span>
+            <span class="line">studio-ui<span class="dot-D"></span></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══════════════════════ Showcase at hero size — best candidate ═══════════════════════ -->
+      <div class="showcase">
+        <div class="showcase-title">Hero 사이즈 · 0.20em (C) 적용</div>
+        <div class="showcase-desc">
+          중간 자리(C)가 가장 자연스러움. hero 자리(56px) 에서 세 마크 비교.
+        </div>
+        <div class="showcase-grid">
+          <div class="showcase-cell">
+            <span class="label">Studio Baeks · parent</span>
+            <div class="mark" style="font-variation-settings: 'opsz' 96, 'wdth' 100, 'wght' 800;">Studio Baeks<span style="display:inline-block;width:0.2em;height:0.2em;background:#c7553a;border-radius:50%;vertical-align:baseline;margin-left:0.04em;transform:translateY(-0.04em);"></span></div>
+          </div>
+          <div class="showcase-cell">
+            <span class="label">Studio UI · 01.C</span>
+            <div class="mark">
+              <span style="font-variation-settings: 'opsz' 96, 'wdth' 100, 'wght' 450;">Studio </span><span style="font-variation-settings: 'opsz' 96, 'wdth' 100, 'wght' 800;">UI</span><span style="display:inline-block;width:0.2em;height:0.2em;background:#c7553a;border-radius:50%;vertical-align:baseline;margin-left:0.04em;transform:translateY(-0.04em);"></span>
+            </div>
+          </div>
+          <div class="showcase-cell">
+            <span class="label">@studio-baeks/studio-ui · 08.B</span>
+            <div class="mark" style="font-size: 36px; font-variation-settings: 'opsz' 96, 'wdth' 100, 'wght' 800; letter-spacing: -0.035em; text-transform: lowercase; line-height: 0.95;">
+              <span style="display:block;"><span style="color:#a8a29e;">@studio-baeks</span><span style="color:#a8a29e;">/</span></span>
+              <span style="display:block;">studio-ui<span style="display:inline-block;width:0.2em;height:0.2em;background:#c7553a;border-radius:50%;vertical-align:baseline;margin-left:0.04em;transform:translateY(-0.04em);"></span></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer>
+        <span>brand marks · dot sizing</span>
+        <span>2026.05.23 — round 04</span>
+      </footer>
+    </div>
+  </body>
+</html>

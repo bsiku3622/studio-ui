@@ -1,0 +1,525 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Brand Mark — 1:1 Square SVG (시안 트라이얼)</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      :root {
+        --terra: oklch(0.56 0.165 30);
+        --ink: #1a1a1a;
+        --cream: #faf9f7;
+        --paper: #ffffff;
+        --subtle: #f2efea;
+        --border: #d6d3d1;
+        --border-soft: #e7e5e4;
+        --muted: #78716c;
+        --faint: #a8a29e;
+      }
+
+      body {
+        background: #e9e7e3;
+        background-image: radial-gradient(
+          circle at 1px 1px,
+          rgba(40, 30, 20, 0.022) 1px,
+          transparent 0
+        );
+        background-size: 22px 22px;
+        color: var(--ink);
+        font-family: "Inter", system-ui, sans-serif;
+        font-size: 14px;
+        line-height: 1.55;
+        padding: 64px 48px 96px;
+      }
+      .page {
+        max-width: 1180px;
+        margin: 0 auto;
+      }
+
+      header {
+        margin-bottom: 14px;
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        border-bottom: 1.5px solid var(--ink);
+        padding-bottom: 18px;
+      }
+      header .ttl {
+        font-family: "Bricolage Grotesque", system-ui;
+        font-variation-settings: "opsz" 48, "wght" 600;
+        font-size: 19px;
+        letter-spacing: -0.02em;
+      }
+      header .ttl .accent {
+        color: var(--terra);
+      }
+      header .meta {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 10.5px;
+        letter-spacing: 0.06em;
+        color: var(--muted);
+        text-transform: uppercase;
+      }
+      .subhead {
+        display: flex;
+        justify-content: space-between;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 10px;
+        letter-spacing: 0.08em;
+        color: var(--faint);
+        text-transform: uppercase;
+        margin-bottom: 40px;
+      }
+
+      .intro {
+        max-width: 720px;
+        margin-bottom: 56px;
+      }
+      .intro p {
+        color: var(--muted);
+        margin-bottom: 10px;
+        font-size: 13.5px;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 32px;
+      }
+
+      .card {
+        background: var(--paper);
+        border: 1px solid var(--border-soft);
+        border-radius: 16px;
+        padding: 28px 24px 22px;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+      }
+
+      .cap {
+        display: flex;
+        align-items: baseline;
+        gap: 12px;
+      }
+      .cap .id {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 11px;
+        font-weight: 500;
+        color: var(--terra);
+        letter-spacing: 0.06em;
+      }
+      .cap .nm {
+        font-family: "Bricolage Grotesque", system-ui;
+        font-variation-settings: "opsz" 36, "wght" 600;
+        font-size: 14.5px;
+        letter-spacing: -0.015em;
+      }
+
+      .mark-frame {
+        aspect-ratio: 1;
+        background: var(--cream);
+        border: 1px solid var(--border-soft);
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 18px;
+      }
+      .mark-frame svg {
+        width: 100%;
+        height: 100%;
+        display: block;
+      }
+
+      .nt {
+        font-size: 12px;
+        color: var(--muted);
+        line-height: 1.5;
+      }
+
+      .row {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-top: 4px;
+      }
+      .row .swatch {
+        width: 36px;
+        height: 36px;
+        border-radius: 8px;
+        background: var(--cream);
+        border: 1px solid var(--border-soft);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .row .swatch.sm {
+        width: 22px;
+        height: 22px;
+        border-radius: 6px;
+      }
+      .row .swatch.dark {
+        background: var(--ink);
+      }
+      .row .swatch svg {
+        width: 70%;
+        height: 70%;
+        display: block;
+      }
+      .row .label {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 10px;
+        color: var(--muted);
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+      }
+
+      .ref {
+        margin-top: 56px;
+        padding: 28px;
+        background: var(--paper);
+        border: 1px solid var(--border-soft);
+        border-radius: 16px;
+        display: grid;
+        grid-template-columns: 220px 1fr;
+        gap: 28px;
+        align-items: center;
+      }
+      .ref h3 {
+        font-family: "Bricolage Grotesque", system-ui;
+        font-variation-settings: "opsz" 36, "wght" 600;
+        font-size: 14px;
+        letter-spacing: -0.015em;
+        margin-bottom: 8px;
+      }
+      .ref p {
+        font-size: 13px;
+        color: var(--muted);
+      }
+
+      footer {
+        margin-top: 56px;
+        padding-top: 20px;
+        border-top: 1px solid var(--border);
+        display: flex;
+        justify-content: space-between;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 10.5px;
+        letter-spacing: 0.06em;
+        color: var(--muted);
+        text-transform: uppercase;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <header>
+        <div class="ttl">
+          Brand Mark <span class="accent">/</span> 1:1 Square SVG
+        </div>
+        <div class="meta">2026.05.23 · 17:14</div>
+      </header>
+      <div class="subhead">
+        <span>round 13 · sb monogram svg</span>
+        <span>cream · ink · terracotta</span>
+      </div>
+
+      <div class="intro">
+        <p>
+          사용자 시안(Gemini 생성 raster)을 SVG 로 옮긴 시안 6 종. raster 의
+          정확한 trace 는 도구 없이 어렵기에, 핵심 컨셉(SB 모노그램 ·
+          terracotta period · 정사각 silhouette)을 보존하면서 시스템 토큰 위에
+          재구성. 모든 SVG 는 viewBox 0 0 100 100 정수 좌표계 + 토큰 색
+          (#1a1a1a · cream · terracotta oklch).
+        </p>
+        <p>
+          각 카드 하단의 작은 swatch 는 favicon 자리 — 16/24/32 자리에서의
+          가독성과 cream/ink 배경 동시 확인.
+        </p>
+      </div>
+
+      <div class="grid">
+        <!-- ═══════ V1 — Solid SB. (Bricolage filled) ═══════ -->
+        <div class="card">
+          <div class="cap">
+            <span class="id">V1</span>
+            <span class="nm">Solid SB.</span>
+          </div>
+          <div class="mark-frame">
+            <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-label="Studio Baeks">
+              <text
+                x="50" y="74"
+                text-anchor="middle"
+                font-family="Bricolage Grotesque, system-ui"
+                font-weight="800"
+                font-size="72"
+                letter-spacing="-6"
+                fill="#1a1a1a"
+              >SB</text>
+              <circle cx="84" cy="68" r="6" fill="oklch(0.56 0.165 30)" />
+            </svg>
+          </div>
+          <div class="nt">
+            가장 단순. Bricolage 800 SB + terracotta period. 워드마크
+            (Studio Baeks.) 의 압축형 — 같은 폰트/weight/마침표 컨벤션.
+          </div>
+          <div class="row">
+            <div class="swatch sm">
+              <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                <text x="50" y="74" text-anchor="middle" font-family="Bricolage Grotesque, system-ui" font-weight="800" font-size="72" letter-spacing="-6" fill="#1a1a1a">SB</text>
+                <circle cx="84" cy="68" r="6" fill="oklch(0.56 0.165 30)" />
+              </svg>
+            </div>
+            <div class="swatch dark sm">
+              <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                <text x="50" y="74" text-anchor="middle" font-family="Bricolage Grotesque, system-ui" font-weight="800" font-size="72" letter-spacing="-6" fill="#ede8e0">SB</text>
+                <circle cx="84" cy="68" r="6" fill="oklch(0.66 0.158 30)" />
+              </svg>
+            </div>
+            <span class="label">favicon 22px</span>
+          </div>
+        </div>
+
+        <!-- ═══════ V2 — Outlined SB. (stroke only) ═══════ -->
+        <div class="card">
+          <div class="cap">
+            <span class="id">V2</span>
+            <span class="nm">Outlined SB.</span>
+          </div>
+          <div class="mark-frame">
+            <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-label="Studio Baeks">
+              <text
+                x="50" y="74"
+                text-anchor="middle"
+                font-family="Bricolage Grotesque, system-ui"
+                font-weight="800"
+                font-size="72"
+                letter-spacing="-6"
+                fill="none"
+                stroke="#1a1a1a"
+                stroke-width="3"
+                paint-order="stroke fill"
+              >SB</text>
+              <circle cx="84" cy="68" r="6" fill="oklch(0.56 0.165 30)" />
+            </svg>
+          </div>
+          <div class="nt">
+            사용자 시안의 stroke-outline 모티프. 글자 안이 빔 — 더 모노그램
+            느낌. 작은 크기에서는 stroke 가능 (3px).
+          </div>
+          <div class="row">
+            <div class="swatch sm">
+              <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                <text x="50" y="74" text-anchor="middle" font-family="Bricolage Grotesque, system-ui" font-weight="800" font-size="72" letter-spacing="-6" fill="none" stroke="#1a1a1a" stroke-width="3" paint-order="stroke fill">SB</text>
+                <circle cx="84" cy="68" r="6" fill="oklch(0.56 0.165 30)" />
+              </svg>
+            </div>
+            <div class="swatch dark sm">
+              <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                <text x="50" y="74" text-anchor="middle" font-family="Bricolage Grotesque, system-ui" font-weight="800" font-size="72" letter-spacing="-6" fill="none" stroke="#ede8e0" stroke-width="3" paint-order="stroke fill">SB</text>
+                <circle cx="84" cy="68" r="6" fill="oklch(0.66 0.158 30)" />
+              </svg>
+            </div>
+            <span class="label">favicon 22px</span>
+          </div>
+        </div>
+
+        <!-- ═══════ V3 — Framed SB. (rounded square frame) ═══════ -->
+        <div class="card">
+          <div class="cap">
+            <span class="id">V3</span>
+            <span class="nm">Framed SB.</span>
+          </div>
+          <div class="mark-frame">
+            <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-label="Studio Baeks">
+              <rect x="6" y="6" width="88" height="88" rx="20" fill="#1a1a1a" />
+              <text
+                x="50" y="68"
+                text-anchor="middle"
+                font-family="Bricolage Grotesque, system-ui"
+                font-weight="800"
+                font-size="56"
+                letter-spacing="-5"
+                fill="#faf9f7"
+              >SB</text>
+              <circle cx="78" cy="62" r="4.5" fill="oklch(0.56 0.165 30)" />
+            </svg>
+          </div>
+          <div class="nt">
+            둥근 사각 ink frame + cream SB + terracotta dot. 시안의
+            *둥근 사각 silhouette* 의도를 frame 으로 명시 — favicon 자리에서
+            마크가 항상 self-contained.
+          </div>
+          <div class="row">
+            <div class="swatch sm">
+              <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                <rect x="6" y="6" width="88" height="88" rx="20" fill="#1a1a1a" />
+                <text x="50" y="68" text-anchor="middle" font-family="Bricolage Grotesque, system-ui" font-weight="800" font-size="56" letter-spacing="-5" fill="#faf9f7">SB</text>
+                <circle cx="78" cy="62" r="4.5" fill="oklch(0.56 0.165 30)" />
+              </svg>
+            </div>
+            <span class="label">favicon 22px</span>
+          </div>
+        </div>
+
+        <!-- ═══════ V4 — Cream frame + ink stroke (시안에 가장 가까움) ═══════ -->
+        <div class="card">
+          <div class="cap">
+            <span class="id">V4</span>
+            <span class="nm">Outlined Frame</span>
+          </div>
+          <div class="mark-frame">
+            <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-label="Studio Baeks">
+              <rect x="8" y="8" width="84" height="84" rx="18" fill="none" stroke="#1a1a1a" stroke-width="4" />
+              <text
+                x="50" y="68"
+                text-anchor="middle"
+                font-family="Bricolage Grotesque, system-ui"
+                font-weight="800"
+                font-size="54"
+                letter-spacing="-5"
+                fill="#1a1a1a"
+              >SB</text>
+              <circle cx="80" cy="80" r="4" fill="oklch(0.56 0.165 30)" />
+            </svg>
+          </div>
+          <div class="nt">
+            사용자 시안에 가장 가까운 형태 — ink stroke 둥근 frame + 안에
+            solid SB + 우하단 terracotta period. frame 의 둥근 모서리가
+            S/B 의 외곽 곡선 의도와 호응.
+          </div>
+          <div class="row">
+            <div class="swatch sm">
+              <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                <rect x="8" y="8" width="84" height="84" rx="18" fill="none" stroke="#1a1a1a" stroke-width="4" />
+                <text x="50" y="68" text-anchor="middle" font-family="Bricolage Grotesque, system-ui" font-weight="800" font-size="54" letter-spacing="-5" fill="#1a1a1a">SB</text>
+                <circle cx="80" cy="80" r="4" fill="oklch(0.56 0.165 30)" />
+              </svg>
+            </div>
+            <div class="swatch dark sm">
+              <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                <rect x="8" y="8" width="84" height="84" rx="18" fill="none" stroke="#ede8e0" stroke-width="4" />
+                <text x="50" y="68" text-anchor="middle" font-family="Bricolage Grotesque, system-ui" font-weight="800" font-size="54" letter-spacing="-5" fill="#ede8e0">SB</text>
+                <circle cx="80" cy="80" r="4" fill="oklch(0.66 0.158 30)" />
+              </svg>
+            </div>
+            <span class="label">favicon 22px</span>
+          </div>
+        </div>
+
+        <!-- ═══════ V5 — Tight overlap SB. ═══════ -->
+        <div class="card">
+          <div class="cap">
+            <span class="id">V5</span>
+            <span class="nm">Tight Overlap</span>
+          </div>
+          <div class="mark-frame">
+            <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-label="Studio Baeks">
+              <text
+                x="50" y="78"
+                text-anchor="middle"
+                font-family="Bricolage Grotesque, system-ui"
+                font-weight="800"
+                font-size="86"
+                letter-spacing="-12"
+                fill="#1a1a1a"
+              >SB</text>
+              <circle cx="84" cy="72" r="5.5" fill="oklch(0.56 0.165 30)" />
+            </svg>
+          </div>
+          <div class="nt">
+            S 와 B 가 negative tracking 으로 겹침 — 시안의 *overlay
+            monogram* 느낌. 단일 silhouette 으로 읽힘 (별개 글자 < 모노그램).
+          </div>
+          <div class="row">
+            <div class="swatch sm">
+              <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                <text x="50" y="78" text-anchor="middle" font-family="Bricolage Grotesque, system-ui" font-weight="800" font-size="86" letter-spacing="-12" fill="#1a1a1a">SB</text>
+                <circle cx="84" cy="72" r="5.5" fill="oklch(0.56 0.165 30)" />
+              </svg>
+            </div>
+            <span class="label">favicon 22px</span>
+          </div>
+        </div>
+
+        <!-- ═══════ V6 — Solid square + reversed (Apple-style app icon) ═══════ -->
+        <div class="card">
+          <div class="cap">
+            <span class="id">V6</span>
+            <span class="nm">Terracotta Tile</span>
+          </div>
+          <div class="mark-frame">
+            <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-label="Studio Baeks">
+              <rect x="6" y="6" width="88" height="88" rx="20" fill="oklch(0.56 0.165 30)" />
+              <text
+                x="50" y="68"
+                text-anchor="middle"
+                font-family="Bricolage Grotesque, system-ui"
+                font-weight="800"
+                font-size="56"
+                letter-spacing="-5"
+                fill="#faf9f7"
+              >SB</text>
+              <circle cx="78" cy="62" r="4.5" fill="#1a1a1a" />
+            </svg>
+          </div>
+          <div class="nt">
+            terracotta 면 (시스템 primary) + cream SB + ink dot — 색 역할
+            반전. app icon · social avatar 자리에서 *브랜드 색 자체* 가
+            대표성.
+          </div>
+          <div class="row">
+            <div class="swatch sm">
+              <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                <rect x="6" y="6" width="88" height="88" rx="20" fill="oklch(0.56 0.165 30)" />
+                <text x="50" y="68" text-anchor="middle" font-family="Bricolage Grotesque, system-ui" font-weight="800" font-size="56" letter-spacing="-5" fill="#faf9f7">SB</text>
+                <circle cx="78" cy="62" r="4.5" fill="#1a1a1a" />
+              </svg>
+            </div>
+            <span class="label">favicon 22px</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="ref">
+        <div class="mark-frame" style="aspect-ratio: 1; max-width: 100%; min-width: 0;">
+          <img
+            src="../app/public/favicon.svg"
+            alt="현재 favicon (임시 terracotta 정원)"
+            style="width: 100%; height: 100%; object-fit: contain;"
+          />
+        </div>
+        <div>
+          <h3>현재 자리 (임시)</h3>
+          <p>
+            현재 <code>app/public/favicon.svg</code> 는 워드마크 마침표의 환원형
+            (terracotta 정원 하나). 1:1 마크 확정 시 위 시안 중 하나로 교체. 자산은 SVG 그대로
+            가능 (모든 모던 브라우저 + favicon).
+          </p>
+        </div>
+      </div>
+
+      <footer>
+        <span>brand mark · 1:1 square svg · round 13</span>
+        <span>2026.05.23</span>
+      </footer>
+    </div>
+  </body>
+</html>

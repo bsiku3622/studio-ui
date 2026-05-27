@@ -1,0 +1,514 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Brand Marks — Studio Baeks Graphic Marks</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=JetBrains+Mono:wght@300;400;500&family=Inter:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      html { -webkit-font-smoothing: antialiased; text-rendering: geometricPrecision; }
+
+      :root {
+        --terra: oklch(0.56 0.165 30);
+        --ink: #1a1a1a;
+        --cream: #faf9f7;
+        --paper: #ffffff;
+        --bg: #f5f5f4;
+        --border: #d6d3d1;
+        --border-soft: #e7e5e4;
+        --muted: #78716c;
+        --faint: #a8a29e;
+      }
+
+      body {
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Inter", system-ui, sans-serif;
+        line-height: 1.5;
+        font-size: 14px;
+        padding: 56px 48px;
+      }
+      .page { max-width: 1400px; margin: 0 auto; }
+
+      header {
+        margin-bottom: 40px;
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        border-bottom: 1px solid var(--border);
+        padding-bottom: 24px;
+      }
+      header h1 { font-weight: 500; font-size: 16px; letter-spacing: -0.01em; }
+      header .meta {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 11px;
+        letter-spacing: 0.04em;
+        color: var(--muted);
+      }
+
+      /* ─── Anchor ─── */
+      .anchor {
+        background: var(--paper);
+        border: 1px solid var(--border);
+        padding: 36px 48px;
+        margin-bottom: 44px;
+        display: flex;
+        align-items: center;
+        gap: 40px;
+      }
+      .anchor .label {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 10px;
+        color: var(--muted);
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        margin-bottom: 12px;
+      }
+      .anchor .wm {
+        font-family: "Bricolage Grotesque", system-ui;
+        font-variation-settings: "opsz" 96, "wdth" 100;
+        font-weight: 800;
+        font-size: 48px;
+        letter-spacing: -0.045em;
+        line-height: 0.95;
+      }
+      .dot {
+        display: inline-block;
+        width: 0.2em;
+        height: 0.2em;
+        background: var(--terra);
+        border-radius: 50%;
+        margin-left: 0.03em;
+        vertical-align: baseline;
+      }
+      .anchor .note {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 10px;
+        line-height: 1.8;
+        color: var(--muted);
+        margin-left: auto;
+        text-align: right;
+      }
+
+      .section-title {
+        margin-top: 56px;
+        margin-bottom: 6px;
+        font-family: "Bricolage Grotesque", system-ui;
+        font-weight: 600;
+        font-size: 22px;
+        letter-spacing: -0.02em;
+      }
+      .section-desc {
+        margin-bottom: 24px;
+        font-size: 13px;
+        line-height: 1.65;
+        color: #57534e;
+        max-width: 680px;
+      }
+      .section-desc code {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 11.5px;
+        background: #ece9e4;
+        padding: 1px 6px;
+        border-radius: 3px;
+      }
+
+      /* ─── Mark grid ─── */
+      .mark-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1px;
+        background: var(--border);
+        border: 1px solid var(--border);
+      }
+      .mark-grid + .mark-grid { margin-top: 1px; }
+      .mark-cell {
+        background: var(--paper);
+        padding: 44px 32px 52px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 22px;
+        position: relative;
+      }
+      .mark-cell .id {
+        position: absolute;
+        top: 14px;
+        left: 14px;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 10px;
+        color: var(--faint);
+        letter-spacing: 0.04em;
+      }
+      .mark-cell .kind {
+        position: absolute;
+        top: 14px;
+        right: 14px;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 9px;
+        color: var(--faint);
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+      }
+      .mark-cell .name {
+        font-family: "Bricolage Grotesque", system-ui;
+        font-weight: 600;
+        font-size: 15px;
+        letter-spacing: -0.01em;
+      }
+      .mark-cell .desc {
+        font-size: 12px;
+        line-height: 1.55;
+        color: #57534e;
+        text-align: center;
+        min-height: 34px;
+      }
+      .hero-mark svg { display: block; }
+      .mark-scales {
+        display: flex;
+        align-items: flex-end;
+        gap: 18px;
+        padding-top: 18px;
+        border-top: 1px solid var(--border-soft);
+        width: 100%;
+        justify-content: center;
+      }
+      .mark-scales .s {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 7px;
+      }
+      .mark-scales .s span {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 9px;
+        color: var(--faint);
+      }
+      .mark-scales .s svg { display: block; }
+
+      footer {
+        margin-top: 56px;
+        padding-top: 24px;
+        border-top: 1px solid var(--border);
+        display: flex;
+        justify-content: space-between;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 11px;
+        letter-spacing: 0.04em;
+        color: var(--muted);
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- ═══ SYMBOL DEFS — 마크는 여기 한 번 정의, <use> 로 크기별 재사용 ═══ -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <defs>
+        <!-- ───── A. Constructed B — stem + 2 bowls ───── -->
+        <symbol id="m-a" viewBox="0 0 100 100">
+          <rect width="100" height="100" rx="24" fill="#1a1a1a" />
+          <circle cx="52" cy="63" r="20" fill="oklch(0.56 0.165 30)" />
+          <circle cx="56" cy="63" r="8.5" fill="#1a1a1a" />
+          <circle cx="50" cy="37" r="15" fill="#faf9f7" />
+          <circle cx="53" cy="37" r="6" fill="#1a1a1a" />
+          <rect x="27" y="22" width="13" height="56" rx="2.5" fill="#faf9f7" />
+        </symbol>
+
+        <!-- ───── B. Stacked bowls — abstract B ───── -->
+        <symbol id="m-b" viewBox="0 0 100 100">
+          <rect width="100" height="100" rx="24" fill="#1a1a1a" />
+          <circle cx="47" cy="35" r="19" fill="#faf9f7" />
+          <circle cx="47" cy="35" r="8" fill="#1a1a1a" />
+          <circle cx="53" cy="66" r="24" fill="oklch(0.56 0.165 30)" />
+          <circle cx="53" cy="66" r="10" fill="#1a1a1a" />
+        </symbol>
+
+        <!-- ───── C. Cropped B — editorial bleed ───── -->
+        <symbol id="m-c" viewBox="0 0 100 100">
+          <clipPath id="m-c-clip"><rect width="100" height="100" rx="24" /></clipPath>
+          <g clip-path="url(#m-c-clip)">
+            <rect width="100" height="100" fill="#1a1a1a" />
+            <text x="14" y="55" font-family="Bricolage Grotesque, sans-serif" font-size="124" text-anchor="start" dominant-baseline="central" fill="#faf9f7" style="font-variation-settings: 'wght' 800; letter-spacing: -0.04em;">B</text>
+            <circle cx="80" cy="80" r="11" fill="oklch(0.56 0.165 30)" />
+          </g>
+        </symbol>
+
+        <!-- ───── D. Disc-bowl b — lowercase b reduced ───── -->
+        <symbol id="m-d" viewBox="0 0 100 100">
+          <rect width="100" height="100" rx="24" fill="#1a1a1a" />
+          <circle cx="59" cy="58" r="21" fill="oklch(0.56 0.165 30)" />
+          <rect x="28" y="20" width="14" height="58" rx="3" fill="#faf9f7" />
+        </symbol>
+
+        <!-- ───── E. Concentric period — magnified dot ───── -->
+        <symbol id="m-e" viewBox="0 0 100 100">
+          <rect width="100" height="100" rx="24" fill="#1a1a1a" />
+          <circle cx="50" cy="50" r="34" fill="oklch(0.56 0.165 30)" />
+          <circle cx="50" cy="50" r="21" fill="#1a1a1a" />
+          <circle cx="50" cy="50" r="10" fill="oklch(0.56 0.165 30)" />
+        </symbol>
+
+        <!-- ───── F. Aperture — crescent / lens ───── -->
+        <symbol id="m-f" viewBox="0 0 100 100">
+          <mask id="m-f-mask">
+            <rect width="100" height="100" fill="#fff" />
+            <circle cx="63" cy="40" r="29" fill="#000" />
+          </mask>
+          <rect width="100" height="100" rx="24" fill="#1a1a1a" />
+          <circle cx="47" cy="55" r="32" fill="oklch(0.56 0.165 30)" mask="url(#m-f-mask)" />
+        </symbol>
+
+        <!-- ───── G. Quarter-turn B — geometric block construction ───── -->
+        <symbol id="m-g" viewBox="0 0 100 100">
+          <rect width="100" height="100" rx="24" fill="#1a1a1a" />
+          <!-- stem block -->
+          <rect x="26" y="24" width="16" height="52" fill="#faf9f7" />
+          <!-- top arm — half-disc opening right -->
+          <path d="M 42 24 A 16 16 0 0 1 42 56 Z" fill="#faf9f7" />
+          <!-- bottom arm — bigger half-disc, terracotta -->
+          <path d="M 42 44 A 22 22 0 0 1 42 88 Z" fill="oklch(0.56 0.165 30)" />
+          <!-- counters -->
+          <circle cx="44" cy="40" r="6" fill="#1a1a1a" />
+          <circle cx="46" cy="66" r="9" fill="#1a1a1a" />
+        </symbol>
+
+        <!-- ───── H. Orbit — dot + ring (studio = system) ───── -->
+        <symbol id="m-h" viewBox="0 0 100 100">
+          <rect width="100" height="100" rx="24" fill="#1a1a1a" />
+          <circle cx="50" cy="50" r="30" fill="none" stroke="#faf9f7" stroke-width="7" />
+          <circle cx="50" cy="20" r="11" fill="oklch(0.56 0.165 30)" />
+        </symbol>
+
+        <!-- ───── I. Split square — diagonal field ───── -->
+        <symbol id="m-i" viewBox="0 0 100 100">
+          <clipPath id="m-i-clip"><rect width="100" height="100" rx="24" /></clipPath>
+          <g clip-path="url(#m-i-clip)">
+            <rect width="100" height="100" fill="#1a1a1a" />
+            <path d="M 0 100 L 100 0 L 100 100 Z" fill="oklch(0.56 0.165 30)" />
+            <circle cx="34" cy="34" r="13" fill="#faf9f7" />
+          </g>
+        </symbol>
+
+        <!-- ───── J. Notch — bitten corner ───── -->
+        <symbol id="m-j" viewBox="0 0 100 100">
+          <mask id="m-j-mask">
+            <rect width="100" height="100" rx="24" fill="#fff" />
+            <circle cx="100" cy="50" r="26" fill="#000" />
+          </mask>
+          <g mask="url(#m-j-mask)">
+            <rect width="100" height="100" rx="24" fill="#1a1a1a" />
+          </g>
+          <circle cx="74" cy="50" r="13" fill="oklch(0.56 0.165 30)" />
+        </symbol>
+
+        <!-- ───── K. Stack bars — building / studio ───── -->
+        <symbol id="m-k" viewBox="0 0 100 100">
+          <rect width="100" height="100" rx="24" fill="#1a1a1a" />
+          <rect x="26" y="30" width="48" height="12" rx="6" fill="#faf9f7" />
+          <rect x="26" y="50" width="34" height="12" rx="6" fill="#faf9f7" />
+          <circle cx="72" cy="68" r="8" fill="oklch(0.56 0.165 30)" />
+          <rect x="26" y="70" width="34" height="12" rx="6" fill="#faf9f7" />
+        </symbol>
+
+        <!-- ───── L. Eclipse — two discs overlapping ───── -->
+        <symbol id="m-l" viewBox="0 0 100 100">
+          <rect width="100" height="100" rx="24" fill="#1a1a1a" />
+          <circle cx="40" cy="50" r="26" fill="#faf9f7" />
+          <circle cx="62" cy="50" r="26" fill="oklch(0.56 0.165 30)" />
+          <path d="M 51 28.5 A 26 26 0 0 1 51 71.5 A 26 26 0 0 0 51 28.5 Z" fill="#1a1a1a" opacity="0.0" />
+        </symbol>
+      </defs>
+    </svg>
+
+    <div class="page">
+      <header>
+        <h1>brand marks — studio baeks graphic marks</h1>
+        <div class="meta">2026.05.23 · typographic 변형 + 순수 그래픽 · 12 concepts</div>
+      </header>
+
+      <!-- ─── Anchor ─── -->
+      <div class="anchor">
+        <div>
+          <div class="label">Confirmed wordmark · parent</div>
+          <div class="wm">Studio Baeks<span class="dot"></span></div>
+        </div>
+        <div class="note">
+          Bricolage 800 · terracotta circle<br />
+          black rounded square · cream form<br />
+          initials → S · B
+        </div>
+      </div>
+
+      <!-- ═══════════════════════ I. Typographic — letterform 변형 ═══════════════════════ -->
+      <div class="section-title">I. Letterform 변형 — 글자를 구조로 해체</div>
+      <p class="section-desc">
+        B · b 를 *기하 구조* 로 재구성. 글자에서 출발하되 텍스트로 안 읽고 형태로
+        본다. <code>A</code> 줄기+두 그릇 · <code>B</code> 추상 두 그릇 ·
+        <code>C</code> 거대 B 크롭 · <code>D</code> 소문자 b 환원 ·
+        <code>G</code> 반원 블록 B.
+      </p>
+      <div class="mark-grid">
+        <div class="mark-cell">
+          <span class="id">A</span><span class="kind">typo</span>
+          <div class="hero-mark"><svg width="128" height="128"><use href="#m-a" /></svg></div>
+          <div class="name">Constructed B</div>
+          <div class="desc">줄기 + 위·아래 두 그릇. B 를 원·막대로 조립</div>
+          <div class="mark-scales">
+            <div class="s"><svg width="48" height="48"><use href="#m-a"/></svg><span>48</span></div>
+            <div class="s"><svg width="32" height="32"><use href="#m-a"/></svg><span>32</span></div>
+            <div class="s"><svg width="16" height="16"><use href="#m-a"/></svg><span>16</span></div>
+          </div>
+        </div>
+        <div class="mark-cell">
+          <span class="id">B</span><span class="kind">typo</span>
+          <div class="hero-mark"><svg width="128" height="128"><use href="#m-b" /></svg></div>
+          <div class="name">Stacked Bowls</div>
+          <div class="desc">B 의 두 그릇만 — 줄기 없이 추상. 크림 링 + 터라코타 링</div>
+          <div class="mark-scales">
+            <div class="s"><svg width="48" height="48"><use href="#m-b"/></svg><span>48</span></div>
+            <div class="s"><svg width="32" height="32"><use href="#m-b"/></svg><span>32</span></div>
+            <div class="s"><svg width="16" height="16"><use href="#m-b"/></svg><span>16</span></div>
+          </div>
+        </div>
+        <div class="mark-cell">
+          <span class="id">C</span><span class="kind">typo</span>
+          <div class="hero-mark"><svg width="128" height="128"><use href="#m-c" /></svg></div>
+          <div class="name">Cropped B</div>
+          <div class="desc">거대한 B 글리프를 사각이 자름. 에디토리얼 블리드 + 터라코타 점</div>
+          <div class="mark-scales">
+            <div class="s"><svg width="48" height="48"><use href="#m-c"/></svg><span>48</span></div>
+            <div class="s"><svg width="32" height="32"><use href="#m-c"/></svg><span>32</span></div>
+            <div class="s"><svg width="16" height="16"><use href="#m-c"/></svg><span>16</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="mark-grid">
+        <div class="mark-cell">
+          <span class="id">D</span><span class="kind">typo</span>
+          <div class="hero-mark"><svg width="128" height="128"><use href="#m-d" /></svg></div>
+          <div class="name">Disc-bowl b</div>
+          <div class="desc">소문자 b 를 막대+원 하나로 환원. 가장 단순한 letterform</div>
+          <div class="mark-scales">
+            <div class="s"><svg width="48" height="48"><use href="#m-d"/></svg><span>48</span></div>
+            <div class="s"><svg width="32" height="32"><use href="#m-d"/></svg><span>32</span></div>
+            <div class="s"><svg width="16" height="16"><use href="#m-d"/></svg><span>16</span></div>
+          </div>
+        </div>
+        <div class="mark-cell">
+          <span class="id">G</span><span class="kind">typo</span>
+          <div class="hero-mark"><svg width="128" height="128"><use href="#m-g" /></svg></div>
+          <div class="name">Half-disc B</div>
+          <div class="desc">B 의 두 팔을 반원 블록으로. 아래 팔이 터라코타 — 묵직한 B</div>
+          <div class="mark-scales">
+            <div class="s"><svg width="48" height="48"><use href="#m-g"/></svg><span>48</span></div>
+            <div class="s"><svg width="32" height="32"><use href="#m-g"/></svg><span>32</span></div>
+            <div class="s"><svg width="16" height="16"><use href="#m-g"/></svg><span>16</span></div>
+          </div>
+        </div>
+        <div class="mark-cell">
+          <span class="id">K</span><span class="kind">typo</span>
+          <div class="hero-mark"><svg width="128" height="128"><use href="#m-k" /></svg></div>
+          <div class="name">Stack Bars</div>
+          <div class="desc">B 의 가로획 3 단 — 막대 쌓기. 한 단에 터라코타 점. 'studio = 짓다'</div>
+          <div class="mark-scales">
+            <div class="s"><svg width="48" height="48"><use href="#m-k"/></svg><span>48</span></div>
+            <div class="s"><svg width="32" height="32"><use href="#m-k"/></svg><span>32</span></div>
+            <div class="s"><svg width="16" height="16"><use href="#m-k"/></svg><span>16</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══════════════════════ II. Graphic — 글자 없는 순수 도형 ═══════════════════════ -->
+      <div class="section-title">II. 순수 그래픽 — 글자 없이 도형만</div>
+      <p class="section-desc">
+        letterform 을 버리고 도형으로만. 워드마크의 *마침표 시그니처* (터라코타 정원)
+        를 구조 요소로 키운다. <code>E</code> 동심원 · <code>F</code> 초승달 ·
+        <code>H</code> 궤도 · <code>I</code> 분할 · <code>J</code> 노치 ·
+        <code>L</code> 이클립스.
+      </p>
+      <div class="mark-grid">
+        <div class="mark-cell">
+          <span class="id">E</span><span class="kind">graphic</span>
+          <div class="hero-mark"><svg width="128" height="128"><use href="#m-e" /></svg></div>
+          <div class="name">Concentric</div>
+          <div class="desc">마침표를 확대한 동심원. 과녁 · 조리개 — 가장 환원적</div>
+          <div class="mark-scales">
+            <div class="s"><svg width="48" height="48"><use href="#m-e"/></svg><span>48</span></div>
+            <div class="s"><svg width="32" height="32"><use href="#m-e"/></svg><span>32</span></div>
+            <div class="s"><svg width="16" height="16"><use href="#m-e"/></svg><span>16</span></div>
+          </div>
+        </div>
+        <div class="mark-cell">
+          <span class="id">F</span><span class="kind">graphic</span>
+          <div class="hero-mark"><svg width="128" height="128"><use href="#m-f" /></svg></div>
+          <div class="name">Aperture</div>
+          <div class="desc">터라코타 원이 초승달로 깎임. 렌즈 · 빛 — 만드는 스튜디오</div>
+          <div class="mark-scales">
+            <div class="s"><svg width="48" height="48"><use href="#m-f"/></svg><span>48</span></div>
+            <div class="s"><svg width="32" height="32"><use href="#m-f"/></svg><span>32</span></div>
+            <div class="s"><svg width="16" height="16"><use href="#m-f"/></svg><span>16</span></div>
+          </div>
+        </div>
+        <div class="mark-cell">
+          <span class="id">H</span><span class="kind">graphic</span>
+          <div class="hero-mark"><svg width="128" height="128"><use href="#m-h" /></svg></div>
+          <div class="name">Orbit</div>
+          <div class="desc">크림 링 + 궤도 위 터라코타 점. 시스템 · 공전</div>
+          <div class="mark-scales">
+            <div class="s"><svg width="48" height="48"><use href="#m-h"/></svg><span>48</span></div>
+            <div class="s"><svg width="32" height="32"><use href="#m-h"/></svg><span>32</span></div>
+            <div class="s"><svg width="16" height="16"><use href="#m-h"/></svg><span>16</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="mark-grid">
+        <div class="mark-cell">
+          <span class="id">I</span><span class="kind">graphic</span>
+          <div class="hero-mark"><svg width="128" height="128"><use href="#m-i" /></svg></div>
+          <div class="name">Split Field</div>
+          <div class="desc">대각 분할 — 검정/터라코타 두 면 + 크림 점</div>
+          <div class="mark-scales">
+            <div class="s"><svg width="48" height="48"><use href="#m-i"/></svg><span>48</span></div>
+            <div class="s"><svg width="32" height="32"><use href="#m-i"/></svg><span>32</span></div>
+            <div class="s"><svg width="16" height="16"><use href="#m-i"/></svg><span>16</span></div>
+          </div>
+        </div>
+        <div class="mark-cell">
+          <span class="id">J</span><span class="kind">graphic</span>
+          <div class="hero-mark"><svg width="128" height="128"><use href="#m-j" /></svg></div>
+          <div class="name">Notch</div>
+          <div class="desc">오른쪽 원형으로 베어 문 사각 + 터라코타 점이 물린 자리에</div>
+          <div class="mark-scales">
+            <div class="s"><svg width="48" height="48"><use href="#m-j"/></svg><span>48</span></div>
+            <div class="s"><svg width="32" height="32"><use href="#m-j"/></svg><span>32</span></div>
+            <div class="s"><svg width="16" height="16"><use href="#m-j"/></svg><span>16</span></div>
+          </div>
+        </div>
+        <div class="mark-cell">
+          <span class="id">L</span><span class="kind">graphic</span>
+          <div class="hero-mark"><svg width="128" height="128"><use href="#m-l" /></svg></div>
+          <div class="name">Eclipse</div>
+          <div class="desc">크림 원 · 터라코타 원이 겹침. 두 디스크가 만나는 자리</div>
+          <div class="mark-scales">
+            <div class="s"><svg width="48" height="48"><use href="#m-l"/></svg><span>48</span></div>
+            <div class="s"><svg width="32" height="32"><use href="#m-l"/></svg><span>32</span></div>
+            <div class="s"><svg width="16" height="16"><use href="#m-l"/></svg><span>16</span></div>
+          </div>
+        </div>
+      </div>
+
+      <footer>
+        <span>brand marks · studio baeks graphic marks</span>
+        <span>2026.05.23 — round 09</span>
+      </footer>
+    </div>
+  </body>
+</html>

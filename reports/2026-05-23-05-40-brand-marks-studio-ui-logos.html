@@ -1,0 +1,624 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Studio UI — Logo Concepts (DNA: Concept 02)</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=JetBrains+Mono:wght@300;400;500&family=Inter:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html {
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        text-rendering: geometricPrecision;
+      }
+
+      body {
+        background: #f5f5f4;
+        color: #1a1a1a;
+        font-family: "Inter", system-ui, sans-serif;
+        line-height: 1.5;
+        font-size: 14px;
+        padding: 64px 48px;
+      }
+
+      .page {
+        max-width: 1400px;
+        margin: 0 auto;
+      }
+
+      header {
+        margin-bottom: 48px;
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        border-bottom: 1px solid #d6d3d1;
+        padding-bottom: 24px;
+      }
+
+      header h1 {
+        font-family: "Inter", system-ui;
+        font-weight: 500;
+        font-size: 16px;
+        letter-spacing: -0.01em;
+      }
+
+      header .meta {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 11px;
+        letter-spacing: 0.04em;
+        color: #78716c;
+      }
+
+      /* ─────────── DNA anchor — Studio Baeks confirmed mark ─────────── */
+      .anchor {
+        background: #ffffff;
+        border: 1px solid #d6d3d1;
+        padding: 64px 48px;
+        margin-bottom: 48px;
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 32px;
+        align-items: center;
+      }
+
+      .anchor .label {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 10px;
+        color: #78716c;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        margin-bottom: 12px;
+      }
+
+      .anchor .mark-confirmed {
+        font-family: "Bricolage Grotesque", system-ui;
+        font-variation-settings: "opsz" 96, "wdth" 100, "wght" 800;
+        font-size: 64px;
+        letter-spacing: -0.045em;
+        color: #1a1a1a;
+        line-height: 0.95;
+      }
+      .anchor .mark-confirmed .dot {
+        color: #c7553a;
+      }
+
+      .anchor .dna {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 11px;
+        line-height: 1.7;
+        color: #57534e;
+        text-align: right;
+        white-space: pre-line;
+      }
+
+      .anchor .dna .key {
+        color: #a8a29e;
+      }
+
+      /* ─────────── Section divider ─────────── */
+      .section {
+        margin-top: 32px;
+        margin-bottom: 16px;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 11px;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        color: #78716c;
+        padding-bottom: 8px;
+        border-bottom: 1px solid #d6d3d1;
+      }
+
+      /* ─────────── Grid ─────────── */
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1px;
+        background: #d6d3d1;
+        border: 1px solid #d6d3d1;
+      }
+
+      @media (min-width: 1100px) {
+        .grid {
+          grid-template-columns: repeat(3, 1fr);
+        }
+      }
+
+      .cell {
+        background: #ffffff;
+        padding: 56px 40px;
+        display: flex;
+        flex-direction: column;
+        gap: 0;
+        min-height: 280px;
+        position: relative;
+      }
+
+      .cell-num {
+        position: absolute;
+        top: 16px;
+        left: 16px;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 10px;
+        color: #a8a29e;
+        letter-spacing: 0.04em;
+      }
+
+      .cell-tag {
+        position: absolute;
+        bottom: 16px;
+        left: 16px;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 10px;
+        color: #78716c;
+        letter-spacing: 0.04em;
+        text-transform: lowercase;
+      }
+
+      .cell-mark {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 24px 0;
+      }
+
+      /* ─────────── Shared DNA base ─────────── */
+      .dna-base {
+        font-family: "Bricolage Grotesque", system-ui;
+        font-variation-settings: "opsz" 96, "wdth" 100, "wght" 800;
+        letter-spacing: -0.045em;
+        color: #1a1a1a;
+        line-height: 0.95;
+      }
+      .dot {
+        color: #c7553a;
+      }
+
+      /* ─────────── 01 — Direct mirror ─────────── */
+      .l-01 {
+        font-family: "Bricolage Grotesque", system-ui;
+        font-variation-settings: "opsz" 96, "wdth" 100, "wght" 800;
+        font-size: 48px;
+        letter-spacing: -0.045em;
+        line-height: 0.95;
+      }
+
+      /* ─────────── 02 — UI only ─────────── */
+      .l-02 {
+        font-family: "Bricolage Grotesque", system-ui;
+        font-variation-settings: "opsz" 96, "wdth" 100, "wght" 800;
+        font-size: 88px;
+        letter-spacing: -0.05em;
+        line-height: 0.9;
+      }
+
+      /* ─────────── 03 — Studio UI smaller version ─────────── */
+      .l-03 {
+        font-family: "Bricolage Grotesque", system-ui;
+        font-variation-settings: "opsz" 48, "wdth" 100, "wght" 800;
+        font-size: 36px;
+        letter-spacing: -0.04em;
+        line-height: 0.95;
+      }
+
+      /* ─────────── 04 — All caps ─────────── */
+      .l-04 {
+        font-family: "Bricolage Grotesque", system-ui;
+        font-variation-settings: "opsz" 96, "wdth" 100, "wght" 800;
+        font-size: 36px;
+        letter-spacing: 0.02em;
+        text-transform: uppercase;
+        line-height: 0.95;
+      }
+
+      /* ─────────── 05 — All lowercase ─────────── */
+      .l-05 {
+        font-family: "Bricolage Grotesque", system-ui;
+        font-variation-settings: "opsz" 96, "wdth" 100, "wght" 800;
+        font-size: 48px;
+        letter-spacing: -0.045em;
+        text-transform: lowercase;
+        line-height: 0.95;
+      }
+
+      /* ─────────── 06 — Middle dot interpunct ─────────── */
+      .l-06 {
+        font-family: "Bricolage Grotesque", system-ui;
+        font-variation-settings: "opsz" 96, "wdth" 100, "wght" 800;
+        font-size: 48px;
+        letter-spacing: -0.04em;
+        line-height: 0.95;
+        display: inline-flex;
+        align-items: center;
+      }
+      .l-06 .mid {
+        display: inline-block;
+        width: 8px;
+        height: 8px;
+        background: #c7553a;
+        border-radius: 50%;
+        margin: 0 0.3em;
+        transform: translateY(-0.05em);
+      }
+
+      /* ─────────── 07 — Slash namespace ─────────── */
+      .l-07 {
+        font-family: "Bricolage Grotesque", system-ui;
+        font-variation-settings: "opsz" 96, "wdth" 100, "wght" 800;
+        font-size: 36px;
+        letter-spacing: -0.04em;
+        line-height: 0.95;
+        text-transform: lowercase;
+      }
+      .l-07 .slash {
+        color: #a8a29e;
+      }
+
+      /* ─────────── 08 — npm-style scope ─────────── */
+      .l-08 {
+        font-family: "Bricolage Grotesque", system-ui;
+        font-variation-settings: "opsz" 72, "wdth" 100, "wght" 800;
+        font-size: 30px;
+        letter-spacing: -0.035em;
+        line-height: 0.95;
+        text-transform: lowercase;
+      }
+      .l-08 .scope {
+        color: #a8a29e;
+      }
+      .l-08 .slash {
+        color: #a8a29e;
+      }
+
+      /* ─────────── 09 — Family lockup (paired) ─────────── */
+      .l-09 {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+      }
+      .l-09 .parent {
+        font-family: "Bricolage Grotesque", system-ui;
+        font-variation-settings: "opsz" 36, "wdth" 100, "wght" 800;
+        font-size: 22px;
+        letter-spacing: -0.03em;
+        color: #a8a29e;
+        line-height: 0.95;
+      }
+      .l-09 .parent .dot {
+        color: #a8a29e;
+      }
+      .l-09 .child {
+        font-family: "Bricolage Grotesque", system-ui;
+        font-variation-settings: "opsz" 96, "wdth" 100, "wght" 800;
+        font-size: 48px;
+        letter-spacing: -0.045em;
+        line-height: 0.95;
+      }
+
+      /* ─────────── 10 — Compressed wdth ─────────── */
+      .l-10 {
+        font-family: "Bricolage Grotesque", system-ui;
+        font-variation-settings: "opsz" 96, "wdth" 75, "wght" 800;
+        font-size: 52px;
+        letter-spacing: -0.02em;
+        line-height: 0.95;
+      }
+
+      /* ─────────── 11 — Two-line stacked ─────────── */
+      .l-11 {
+        font-family: "Bricolage Grotesque", system-ui;
+        font-variation-settings: "opsz" 96, "wdth" 100, "wght" 800;
+        font-size: 44px;
+        letter-spacing: -0.04em;
+        line-height: 0.88;
+      }
+
+      /* ─────────── 12 — Versioned ─────────── */
+      .l-12 {
+        font-family: "Bricolage Grotesque", system-ui;
+        font-variation-settings: "opsz" 96, "wdth" 100, "wght" 800;
+        font-size: 40px;
+        letter-spacing: -0.04em;
+        line-height: 0.95;
+        display: inline-flex;
+        align-items: baseline;
+        gap: 0.2em;
+      }
+      .l-12 .ver {
+        font-variation-settings: "opsz" 36, "wdth" 100, "wght" 500;
+        font-size: 0.4em;
+        color: #a8a29e;
+        letter-spacing: 0;
+      }
+
+      /* ─────────── 13 — Sibling marks side by side ─────────── */
+      .l-13 {
+        display: flex;
+        align-items: center;
+        gap: 24px;
+      }
+      .l-13 .a,
+      .l-13 .b {
+        font-family: "Bricolage Grotesque", system-ui;
+        font-variation-settings: "opsz" 48, "wdth" 100, "wght" 800;
+        font-size: 24px;
+        letter-spacing: -0.035em;
+        line-height: 0.95;
+      }
+      .l-13 .a {
+        color: #a8a29e;
+      }
+      .l-13 .a .dot {
+        color: #a8a29e;
+      }
+      .l-13 .sep {
+        width: 1px;
+        height: 36px;
+        background: #d6d3d1;
+      }
+
+      /* ─────────── 14 — Compressed all caps ─────────── */
+      .l-14 {
+        font-family: "Bricolage Grotesque", system-ui;
+        font-variation-settings: "opsz" 96, "wdth" 75, "wght" 800;
+        font-size: 38px;
+        letter-spacing: 0.01em;
+        text-transform: uppercase;
+        line-height: 0.95;
+      }
+
+      /* ─────────── 15 — Just "UI." compressed ─────────── */
+      .l-15 {
+        font-family: "Bricolage Grotesque", system-ui;
+        font-variation-settings: "opsz" 96, "wdth" 75, "wght" 800;
+        font-size: 96px;
+        letter-spacing: -0.02em;
+        line-height: 0.9;
+        text-transform: uppercase;
+      }
+
+      /* ─────────── 16 — Studio UI with subtitle ─────────── */
+      .l-16 {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+      }
+      .l-16 .name {
+        font-family: "Bricolage Grotesque", system-ui;
+        font-variation-settings: "opsz" 96, "wdth" 100, "wght" 800;
+        font-size: 44px;
+        letter-spacing: -0.045em;
+        line-height: 0.95;
+      }
+      .l-16 .sub {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 10px;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: #78716c;
+      }
+
+      footer {
+        margin-top: 64px;
+        padding-top: 24px;
+        border-top: 1px solid #d6d3d1;
+        display: flex;
+        justify-content: space-between;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 11px;
+        letter-spacing: 0.04em;
+        color: #78716c;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <header>
+        <h1>studio ui — logo concepts</h1>
+        <div class="meta">2026.05.23 · DNA: Concept 02 · 16 variants</div>
+      </header>
+
+      <!-- ═══════════════════════ ANCHOR — Studio Baeks confirmed mark ═══════════════════════ -->
+      <div class="anchor">
+        <div>
+          <div class="label">CONFIRMED PARENT MARK · Studio Baeks</div>
+          <div class="mark-confirmed">Studio Baeks<span class="dot">.</span></div>
+        </div>
+        <div class="dna">
+          <span class="key">font</span>     Bricolage Grotesque
+          <span class="key">opsz</span>     96
+          <span class="key">wdth</span>     100
+          <span class="key">wght</span>     800
+          <span class="key">track</span>    −0.045em
+          <span class="key">period</span>   #c7553a (terracotta)
+        </div>
+      </div>
+
+      <!-- ═══════════════════════ SECTION 1 — Direct application ═══════════════════════ -->
+      <div class="section">I. Direct application — same DNA, different name</div>
+      <div class="grid">
+        <!-- 01 -->
+        <div class="cell">
+          <span class="cell-num">01</span>
+          <div class="cell-mark">
+            <div class="l-01">Studio UI<span class="dot">.</span></div>
+          </div>
+          <span class="cell-tag">direct mirror</span>
+        </div>
+
+        <!-- 02 — UI only -->
+        <div class="cell">
+          <span class="cell-num">02</span>
+          <div class="cell-mark">
+            <div class="l-02">UI<span class="dot">.</span></div>
+          </div>
+          <span class="cell-tag">product label only</span>
+        </div>
+
+        <!-- 03 — smaller scale for product chrome -->
+        <div class="cell">
+          <span class="cell-num">03</span>
+          <div class="cell-mark">
+            <div class="l-03">Studio UI<span class="dot">.</span></div>
+          </div>
+          <span class="cell-tag">smaller chrome size</span>
+        </div>
+
+        <!-- 04 — All caps -->
+        <div class="cell">
+          <span class="cell-num">04</span>
+          <div class="cell-mark">
+            <div class="l-04">Studio UI<span class="dot">.</span></div>
+          </div>
+          <span class="cell-tag">caps · open tracking</span>
+        </div>
+
+        <!-- 05 — All lowercase -->
+        <div class="cell">
+          <span class="cell-num">05</span>
+          <div class="cell-mark">
+            <div class="l-05">studio ui<span class="dot">.</span></div>
+          </div>
+          <span class="cell-tag">lowercase</span>
+        </div>
+
+        <!-- 06 — Middle dot interpunct -->
+        <div class="cell">
+          <span class="cell-num">06</span>
+          <div class="cell-mark">
+            <div class="l-06">Studio<span class="mid"></span>UI</div>
+          </div>
+          <span class="cell-tag">interpunct · no terminal</span>
+        </div>
+      </div>
+
+      <!-- ═══════════════════════ SECTION 2 — Namespace / structure ═══════════════════════ -->
+      <div class="section">II. Namespace — Studio UI as part of Studio Baeks</div>
+      <div class="grid">
+        <!-- 07 — Slash namespace -->
+        <div class="cell">
+          <span class="cell-num">07</span>
+          <div class="cell-mark">
+            <div class="l-07">studio<span class="slash">/</span>ui<span class="dot">.</span></div>
+          </div>
+          <span class="cell-tag">slash namespace</span>
+        </div>
+
+        <!-- 08 — npm-style scope -->
+        <div class="cell">
+          <span class="cell-num">08</span>
+          <div class="cell-mark">
+            <div class="l-08"><span class="scope">@studio-baeks</span><span class="slash">/</span>studio-ui<span class="dot">.</span></div>
+          </div>
+          <span class="cell-tag">npm package style</span>
+        </div>
+
+        <!-- 09 — Family lockup -->
+        <div class="cell">
+          <span class="cell-num">09</span>
+          <div class="cell-mark">
+            <div class="l-09">
+              <div class="parent">Studio Baeks<span class="dot">.</span></div>
+              <div class="child">Studio UI<span class="dot">.</span></div>
+            </div>
+          </div>
+          <span class="cell-tag">parent + child stacked</span>
+        </div>
+
+        <!-- 13 — Sibling side-by-side -->
+        <div class="cell">
+          <span class="cell-num">10</span>
+          <div class="cell-mark">
+            <div class="l-13">
+              <div class="a">Studio Baeks<span class="dot">.</span></div>
+              <div class="sep"></div>
+              <div class="b">Studio UI<span class="dot">.</span></div>
+            </div>
+          </div>
+          <span class="cell-tag">sibling lockup · horizontal</span>
+        </div>
+
+        <!-- 16 — Subtitle -->
+        <div class="cell">
+          <span class="cell-num">11</span>
+          <div class="cell-mark">
+            <div class="l-16">
+              <div class="name">Studio UI<span class="dot">.</span></div>
+              <div class="sub">by Studio Baeks</div>
+            </div>
+          </div>
+          <span class="cell-tag">name + subtitle attribution</span>
+        </div>
+
+        <!-- 12 — Versioned -->
+        <div class="cell">
+          <span class="cell-num">12</span>
+          <div class="cell-mark">
+            <div class="l-12">Studio UI<span class="dot">.</span><span class="ver">0.1.0</span></div>
+          </div>
+          <span class="cell-tag">with semver</span>
+        </div>
+      </div>
+
+      <!-- ═══════════════════════ SECTION 3 — Tighter constructions ═══════════════════════ -->
+      <div class="section">III. Compressed — width axis · stacked · caps</div>
+      <div class="grid">
+        <!-- 10 — Compressed wdth -->
+        <div class="cell">
+          <span class="cell-num">13</span>
+          <div class="cell-mark">
+            <div class="l-10">Studio UI<span class="dot">.</span></div>
+          </div>
+          <span class="cell-tag">wdth 75 · narrow</span>
+        </div>
+
+        <!-- 11 — Two-line stacked -->
+        <div class="cell">
+          <span class="cell-num">14</span>
+          <div class="cell-mark">
+            <div class="l-11">Studio<br />UI<span class="dot">.</span></div>
+          </div>
+          <span class="cell-tag">two-line stacked</span>
+        </div>
+
+        <!-- 14 — Compressed all caps -->
+        <div class="cell">
+          <span class="cell-num">15</span>
+          <div class="cell-mark">
+            <div class="l-14">Studio UI<span class="dot">.</span></div>
+          </div>
+          <span class="cell-tag">compressed caps</span>
+        </div>
+
+        <!-- 15 — Just "UI." compressed -->
+        <div class="cell">
+          <span class="cell-num">16</span>
+          <div class="cell-mark">
+            <div class="l-15">UI<span class="dot">.</span></div>
+          </div>
+          <span class="cell-tag">monogram · compressed caps</span>
+        </div>
+      </div>
+
+      <footer>
+        <span>studio ui · logo studies · DNA-locked to concept 02</span>
+        <span>2026.05.23 — round 02</span>
+      </footer>
+    </div>
+  </body>
+</html>

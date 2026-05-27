@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Studio UI — Display 서체 시안 비교</title>
+
+<!-- Pretendard (현재 body·sans 정체성 — 충실 재현) -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+<!-- Fraunces (표현적 old-style serif — editorial 후보) -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,600;9..144,900&display=swap" />
+
+<style>
+  /* Gmarket Sans — noonnu webfont (실패 시 Pretendard fallback) */
+  @font-face{font-family:'GmarketSans';font-weight:300;
+    src:url('https://fastly.jsdelivr.net/gh/projectnoonnu/noonfonts_2001@1.1/GmarketSansLight.woff') format('woff');font-display:swap;}
+  @font-face{font-family:'GmarketSans';font-weight:500;
+    src:url('https://fastly.jsdelivr.net/gh/projectnoonnu/noonfonts_2001@1.1/GmarketSansMedium.woff') format('woff');font-display:swap;}
+  @font-face{font-family:'GmarketSans';font-weight:700;
+    src:url('https://fastly.jsdelivr.net/gh/projectnoonnu/noonfonts_2001@1.1/GmarketSansBold.woff') format('woff');font-display:swap;}
+
+  :root{
+    /* studio-ui 실제 토큰 (values.md) */
+    --bg:#faf9f7; --fg:#1a1a1a; --fg-muted:#8a8580; --border:#e5e1da; --border-strong:#cfcabf;
+    --subtle:#f2efea; --elevated:#fdfcfa;
+    --terracotta-500:oklch(0.56 0.165 30);
+    --terracotta-600:oklch(0.46 0.158 30);
+    --terracotta-100:oklch(0.95 0.022 30);
+    --sans:'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    /* 옛 디자인 에너지 토큰 */
+    --dark-bg:#1a1a1a; --dark-elev:#242424; --lime:#cdee5a; --violet:#3a2d6b; --violet-fg:#b9a7ff;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{font-size:16px}
+  body{
+    background:var(--dark-bg); color:#ede8e0; font-family:var(--sans);
+    font-size:13px; line-height:1.5; -webkit-font-smoothing:antialiased;
+  }
+
+  /* ---------- 페이지 chrome (해설 프레임) ---------- */
+  .doc-head{
+    max-width:1080px;margin:0 auto;padding:64px 40px 40px;
+  }
+  .doc-kicker{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#9b918a;margin-bottom:16px}
+  .doc-title{font-family:var(--sans);font-size:clamp(1.75rem,3vw,2.25rem);font-weight:700;letter-spacing:-.02em;line-height:1.2}
+  .doc-sub{margin-top:14px;max-width:62ch;color:#9b918a;font-size:14px;line-height:1.65}
+  .doc-sub b{color:#ede8e0;font-weight:600}
+
+  /* ---------- 시안 패널 ---------- */
+  .panel{max-width:1080px;margin:0 auto 28px;border:1px solid #2c2c2c;border-radius:14px;overflow:hidden;background:var(--dark-elev)}
+  .panel__bar{
+    display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;
+    padding:18px 28px;border-bottom:1px solid #2c2c2c;background:#1f1f1f;
+  }
+  .panel__id{font-size:12px;font-weight:700;letter-spacing:.06em;color:var(--lime);
+    background:rgba(205,238,90,.08);padding:4px 10px;border-radius:6px}
+  .panel__name{font-size:15px;font-weight:600;color:#ede8e0}
+  .panel__meta{font-size:12px;color:#9b918a;margin-left:auto;text-align:right;line-height:1.55;max-width:46ch}
+  .panel__meta b{color:# d6cfc4}
+
+  /* 시안 렌더 면 — 실제 cream 캔버스 (D만 dark) */
+  .stage{background:var(--bg);color:var(--fg);padding:72px 64px}
+  .stage--dark{background:var(--dark-bg);color:#ede8e0}
+
+  .overline{font-family:var(--sans);font-size:11px;font-weight:600;letter-spacing:.08em;
+    text-transform:uppercase;color:var(--fg-muted);margin-bottom:24px}
+  .stage--dark .overline{color:#9b918a}
+
+  .lede{margin:28px 0 0;max-width:60ch;font-family:var(--sans);font-size:14px;line-height:1.7;color:var(--fg)}
+  .stage--dark .lede{color:#cfc7ba}
+
+  .ladder{margin-top:40px;border-top:1px solid var(--border);padding-top:28px;
+    display:flex;flex-direction:column;gap:18px}
+  .stage--dark .ladder{border-color:#2c2c2c}
+  .ladder .h1{font-size:clamp(1.5rem,3.5vw,2rem)}
+  .ladder .h2{font-size:clamp(1.25rem,2.5vw,1.5rem)}
+  .ladder .h3{font-size:clamp(1.125rem,2vw,1.25rem);font-weight:600}
+  .ladder small{display:block;font-family:var(--sans);font-size:11px;font-weight:600;
+    letter-spacing:.06em;color:var(--fg-muted);margin-bottom:4px;text-transform:uppercase}
+  .stage--dark .ladder small{color:#7c736b}
+
+  .cta{display:inline-flex;align-items:center;gap:8px;margin-top:36px;
+    font-family:var(--sans);font-size:13px;font-weight:500;
+    height:36px;padding:0 18px;border-radius:6px;border:none;cursor:pointer;
+    background:var(--terracotta-500);color:#fff}
+  .stage--dark .cta{background:var(--lime);color:#1a1a1a;font-weight:600}
+
+  /* ====== 시안별 display 처리 ====== */
+
+  /* 0 — 현재(baseline): Pretendard 700, display max 40px */
+  .s0 .display{font-family:var(--sans);font-weight:700;letter-spacing:-.03em;line-height:1.15;
+    font-size:clamp(2rem,4.5vw,2.5rem)}
+
+  /* A — Gmarket Sans, 거대 Bold */
+  .sa .display{font-family:'GmarketSans',var(--sans);font-weight:700;letter-spacing:-.02em;
+    line-height:1.05;font-size:clamp(3rem,8.5vw,6.5rem)}
+  .sa .ladder .h1,.sa .ladder .h2,.sa .ladder .h3{font-family:'GmarketSans',var(--sans);font-weight:700}
+
+  /* B — Gmarket Sans, 거대 Light (옛 화면의 thin-giant 무브를 cream 위에서) */
+  .sb .display{font-family:'GmarketSans',var(--sans);font-weight:300;letter-spacing:-.01em;
+    line-height:1.04;font-size:clamp(3rem,9vw,7rem)}
+  .sb .ladder .h1{font-family:'GmarketSans',var(--sans);font-weight:300}
+  .sb .ladder .h2{font-family:'GmarketSans',var(--sans);font-weight:500}
+  .sb .ladder .h3{font-family:'GmarketSans',var(--sans);font-weight:500}
+
+  /* C — 표현적 serif(Fraunces) display + 한글은 Pretendard fallback (이중 인격 정직 노출) */
+  .sc .display{font-family:'Fraunces',var(--sans);font-weight:900;letter-spacing:-.02em;
+    line-height:1.08;font-size:clamp(2.5rem,6.5vw,5rem);font-optical-sizing:auto}
+  .sc .ladder .h1{font-family:'Fraunces',var(--sans);font-weight:600}
+  .sc .ladder .h2{font-family:'Fraunces',var(--sans);font-weight:600}
+  .sc .ladder .h3{font-family:'Fraunces',var(--sans);font-weight:600}
+
+  /* D — 옛 에너지 전체 복원: dark + lime/violet + 거대 thin sans (정체성 재정의 시뮬) */
+  .sd .overline{color:var(--lime)}
+  .sd .display{font-family:'GmarketSans',var(--sans);font-weight:300;letter-spacing:-.01em;
+    line-height:1.02;font-size:clamp(3rem,9.5vw,7.5rem)}
+  .sd .display .pop{color:var(--lime)}
+  .sd .ladder .h1,.sd .ladder .h2{font-family:'GmarketSans',var(--sans);font-weight:300;color:#ede8e0}
+  .sd .ladder .h3{font-family:'GmarketSans',var(--sans);font-weight:700;color:var(--lime)}
+  .sd .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+  .sd .chip{font-family:var(--sans);font-size:12px;font-weight:600;color:var(--violet-fg);
+    background:var(--violet);padding:7px 14px;border-radius:8px}
+
+  .foot{max-width:1080px;margin:48px auto 80px;padding:0 40px;color:#7c736b;font-size:12px;line-height:1.7}
+  .foot code{font-family:'JetBrains Mono','SF Mono',Menlo,monospace;font-size:11px;color:#9b918a;background:#1f1f1f;padding:2px 6px;border-radius:4px}
+</style>
+</head>
+<body>
+
+  <div class="doc-head">
+    <div class="doc-kicker">Studio UI · 2026-05-17 · 탐색용 (시스템 미반영)</div>
+    <h1 class="doc-title">Display 서체 방향 — 5 시안</h1>
+    <p class="doc-sub">
+      같은 콘텐츠를 실제 studio-ui 토큰(warm cream <b>#faf9f7</b>, fg <b>#1a1a1a</b>, terracotta,
+      body Pretendard 13px) 위에서 display 처리만 바꿔 깐다. 헤드라인은
+      <b>영문+한글 혼용</b>이라 한글 렌더·이중 인격이 그대로 보인다. 결정해야 할 갈림길:
+      <b>(§3)</b> 타입 무브만(cream 유지)인가 옛 lime/violet 에너지 전체인가 ·
+      <b>(§4)</b> 거대 thin인가 거대 bold인가 · 폰트 후보(Gmarket Sans vs serif).
+    </p>
+  </div>
+
+  <!-- 0 BASELINE -->
+  <section class="panel s0">
+    <div class="panel__bar">
+      <span class="panel__id">0 · 현재</span>
+      <span class="panel__name">Pretendard 700 / display max 40px</span>
+      <span class="panel__meta">기준점. 평가에서 지적한 “에디토리얼이라기엔 작고 목소리 없음”을 <b>눈으로</b> 확인하는 자리.</span>
+    </div>
+    <div class="stage">
+      <div class="overline">Studio Baeks — Design System</div>
+      <h2 class="display">Editorial breathing, 한 호흡으로</h2>
+      <p class="lede">Cream과 neutral dark, 두 톤의 약속. 8 색 팔레트가 적게, 결정적으로 등장한다. 본문은 Pretendard 13px Notion 인격을 유지한다.</p>
+      <div class="ladder">
+        <div><small>h1</small><div class="h1">Cream과 neutral dark, 두 톤의 약속</div></div>
+        <div><small>h2</small><div class="h2">8 색 팔레트가 적게, 결정적으로</div></div>
+        <div><small>h3</small><div class="h3">Perceptual lightness, hand-tuned OKLCH</div></div>
+      </div>
+      <button class="cta">시작하기 →</button>
+    </div>
+  </section>
+
+  <!-- A -->
+  <section class="panel sa">
+    <div class="panel__bar">
+      <span class="panel__id">A · Gmarket Bold</span>
+      <span class="panel__name">거대 Bold · cream 유지 (§3-i, §4-bold)</span>
+      <span class="panel__meta">현 weight 원칙(클수록 무겁게)과 일치. 묵직한 한국형 모던. 한글·영문 한 가족 → 이중 인격 없음.</span>
+    </div>
+    <div class="stage">
+      <div class="overline">Studio Baeks — Design System</div>
+      <h2 class="display">Editorial breathing, 한 호흡으로</h2>
+      <p class="lede">Cream과 neutral dark, 두 톤의 약속. 8 색 팔레트가 적게, 결정적으로 등장한다. 본문은 Pretendard 13px Notion 인격을 유지한다.</p>
+      <div class="ladder">
+        <div><small>h1</small><div class="h1">Cream과 neutral dark, 두 톤의 약속</div></div>
+        <div><small>h2</small><div class="h2">8 색 팔레트가 적게, 결정적으로</div></div>
+        <div><small>h3</small><div class="h3">Perceptual lightness, hand-tuned OKLCH</div></div>
+      </div>
+      <button class="cta">시작하기 →</button>
+    </div>
+  </section>
+
+  <!-- B -->
+  <section class="panel sb">
+    <div class="panel__bar">
+      <span class="panel__id">B · Gmarket Light</span>
+      <span class="panel__name">거대 Light · cream 유지 (§3-i, §4-thin)</span>
+      <span class="panel__meta">옛 화면의 thin-giant 무브를 warm cream 위에서. 현 weight 원칙과 <b>충돌</b>(클수록 가늘게). 가장 “editorial”.</span>
+    </div>
+    <div class="stage">
+      <div class="overline">Studio Baeks — Design System</div>
+      <h2 class="display">Editorial breathing, 한 호흡으로</h2>
+      <p class="lede">Cream과 neutral dark, 두 톤의 약속. 8 색 팔레트가 적게, 결정적으로 등장한다. 본문은 Pretendard 13px Notion 인격을 유지한다.</p>
+      <div class="ladder">
+        <div><small>h1</small><div class="h1">Cream과 neutral dark, 두 톤의 약속</div></div>
+        <div><small>h2</small><div class="h2">8 색 팔레트가 적게, 결정적으로</div></div>
+        <div><small>h3</small><div class="h3">Perceptual lightness, hand-tuned OKLCH</div></div>
+      </div>
+      <button class="cta">시작하기 →</button>
+    </div>
+  </section>
+
+  <!-- C -->
+  <section class="panel sc">
+    <div class="panel__bar">
+      <span class="panel__id">C · Serif (Fraunces)</span>
+      <span class="panel__name">표현적 serif · 한글은 Pretendard fallback</span>
+      <span class="panel__meta">정통 editorial 목소리. 영문은 serif, <b>한글은 중립 Pretendard</b> → 의도된 이중 인격을 받아들이는 길.</span>
+    </div>
+    <div class="stage">
+      <div class="overline">Studio Baeks — Design System</div>
+      <h2 class="display">Editorial breathing, 한 호흡으로</h2>
+      <p class="lede">Cream과 neutral dark, 두 톤의 약속. 8 색 팔레트가 적게, 결정적으로 등장한다. 본문은 Pretendard 13px Notion 인격을 유지한다.</p>
+      <div class="ladder">
+        <div><small>h1</small><div class="h1">Cream과 neutral dark, 두 톤의 약속</div></div>
+        <div><small>h2</small><div class="h2">8 색 팔레트가 적게, 결정적으로</div></div>
+        <div><small>h3</small><div class="h3">Perceptual lightness, hand-tuned OKLCH</div></div>
+      </div>
+      <button class="cta">시작하기 →</button>
+    </div>
+  </section>
+
+  <!-- D -->
+  <section class="panel sd">
+    <div class="panel__bar">
+      <span class="panel__id">D · 옛 에너지 복원</span>
+      <span class="panel__name">dark + lime/violet + 거대 thin (§3-ii · 정체성 재정의)</span>
+      <span class="panel__meta">폰트만이 아니라 <b>색·면 전체</b>를 옛 Studio Baeks로. 이건 display 토론이 아니라 theory § 2 재작성 수준.</span>
+    </div>
+    <div class="stage stage--dark">
+      <div class="overline">Studio Baeks — Design System</div>
+      <h2 class="display">Editorial breathing, <span class="pop">한 호흡으로</span></h2>
+      <p class="lede">A hub of experimental web services. neutral dark 위에 lime과 violet이 결정적으로 친다. 본문은 여전히 Pretendard.</p>
+      <div class="chips"><span class="chip">Figma</span><span class="chip">React</span><span class="chip">OKLCH</span><span class="chip">Design System</span></div>
+      <div class="ladder">
+        <div><small>h1</small><div class="h1">Cream과 neutral dark, 두 톤의 약속</div></div>
+        <div><small>h2</small><div class="h2">8 색 팔레트가 적게, 결정적으로</div></div>
+        <div><small>h3</small><div class="h3">Perceptual lightness, hand-tuned OKLCH</div></div>
+      </div>
+      <button class="cta">시작하기 →</button>
+    </div>
+  </section>
+
+  <p class="foot">
+    파일: <code>reports/2026-05-17-display-font-explore.html</code> · 탐색용 정적 시안 — 시스템(<code>fontTokens</code>·<code>TEXT_VALUES</code>) 미반영.
+    Gmarket Sans·Fraunces·Pretendard는 CDN 로딩(오프라인이면 일부 sans fallback). 결정 후 토큰 작업은 별도.
+  </p>
+
+</body>
+</html>

@@ -1,0 +1,540 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>README Banner — Round 2</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=JetBrains+Mono:wght@300;400;500&family=Inter:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+      html { -webkit-font-smoothing: antialiased; text-rendering: geometricPrecision; }
+
+      :root {
+        --terra: oklch(0.56 0.165 30);
+        --terra-dark: oklch(0.66 0.158 30);
+        --ink: #1a1a1a;
+        --cream: #faf9f7;
+        --subtle: #f2efea;
+        --paper: #ffffff;
+        --border: #d6d3d1;
+        --border-soft: #e7e5e4;
+        --muted: #78716c;
+        --faint: #a8a29e;
+        --canvas-dark: #1a1a1a;
+        --fg-dark: #ede8e0;
+        --muted-dark: #9b918a;
+        --border-dark: #2c2c2c;
+      }
+
+      body {
+        background: #e9e7e3;
+        color: var(--ink);
+        font-family: "Inter", system-ui, sans-serif;
+        line-height: 1.55;
+        font-size: 14px;
+        padding: 72px 48px 96px;
+        background-image:
+          radial-gradient(circle at 1px 1px, rgba(40,30,20,0.022) 1px, transparent 0);
+        background-size: 22px 22px;
+      }
+
+      .page { max-width: 1180px; margin: 0 auto; }
+
+      /* ── Masthead of the showcase itself ── */
+      header {
+        margin-bottom: 14px;
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        border-bottom: 1.5px solid var(--ink);
+        padding-bottom: 18px;
+      }
+      header .ttl {
+        font-family: "Bricolage Grotesque", system-ui;
+        font-variation-settings: "opsz" 48, "wght" 600;
+        font-size: 19px;
+        letter-spacing: -0.02em;
+      }
+      header .ttl .accent { color: var(--terra); }
+      header .meta {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 10.5px;
+        letter-spacing: 0.06em;
+        color: var(--muted);
+        text-transform: uppercase;
+      }
+      .subhead {
+        display: flex;
+        justify-content: space-between;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 10px;
+        letter-spacing: 0.08em;
+        color: var(--faint);
+        text-transform: uppercase;
+        margin-bottom: 56px;
+      }
+
+      /* ── Banner block ── */
+      .block { margin-bottom: 64px; opacity: 0; animation: rise 0.7s cubic-bezier(0.2,0.7,0.2,1) forwards; }
+      .block:nth-child(1) { animation-delay: 0.05s; }
+      .block:nth-child(2) { animation-delay: 0.12s; }
+      .block:nth-child(3) { animation-delay: 0.19s; }
+      .block:nth-child(4) { animation-delay: 0.26s; }
+      .block:nth-child(5) { animation-delay: 0.33s; }
+      .block:nth-child(6) { animation-delay: 0.40s; }
+      @keyframes rise { to { opacity: 1; transform: translateY(0); } }
+      .block { transform: translateY(14px); }
+      @media (prefers-reduced-motion: reduce) {
+        .block { opacity: 1; transform: none; animation: none; }
+      }
+
+      .cap {
+        display: flex;
+        align-items: baseline;
+        gap: 14px;
+        margin-bottom: 14px;
+      }
+      .cap .id {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 11px;
+        font-weight: 500;
+        color: var(--terra);
+        letter-spacing: 0.06em;
+      }
+      .cap .nm {
+        font-family: "Bricolage Grotesque", system-ui;
+        font-variation-settings: "opsz" 36, "wght" 600;
+        font-size: 15px;
+        letter-spacing: -0.015em;
+      }
+      .cap .nt {
+        font-size: 12px;
+        color: var(--muted);
+        margin-left: auto;
+      }
+
+      .banner {
+        width: 100%;
+        aspect-ratio: 3.2 / 1;
+        border: 1px solid var(--border);
+        overflow: hidden;
+        container-type: inline-size;
+        position: relative;
+        box-shadow: 0 1px 0 rgba(255,255,255,0.6) inset, 0 14px 40px -28px rgba(40,30,20,0.4);
+      }
+
+      /* ═══════════ Shared mark styles ═══════════ */
+      .wm {
+        font-family: "Bricolage Grotesque", system-ui;
+        font-variation-settings: "opsz" 96, "wdth" 100;
+        font-weight: 800;
+        letter-spacing: -0.045em;
+        line-height: 0.95;
+        color: var(--ink);
+        white-space: nowrap;
+      }
+      .wm .studio { font-weight: 450; }
+      .dot {
+        display: inline-block;
+        width: 0.2em; height: 0.2em;
+        background: var(--terra);
+        border-radius: 50%;
+        margin-left: 0.03em;
+        vertical-align: baseline;
+      }
+      .npm {
+        font-family: "Bricolage Grotesque", system-ui;
+        font-variation-settings: "opsz" 96, "wdth" 100;
+        font-weight: 800;
+        letter-spacing: -0.035em;
+        line-height: 0.95;
+        text-transform: lowercase;
+        color: var(--ink);
+        white-space: nowrap;
+      }
+      .npm .scope, .npm .slash { color: var(--faint); }
+      .npm .line { display: block; }
+
+      .eyebrow {
+        font-family: "JetBrains Mono", monospace;
+        font-weight: 400;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+
+      /* short hairline divider */
+      .div {
+        width: 1px;
+        background: var(--border);
+        align-self: center;
+        flex: none;
+      }
+
+      /* ═══════════ B1 — The Lockup (primary) ═══════════ */
+      .b-lockup {
+        height: 100%;
+        background: var(--cream);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 5cqw;
+      }
+      .b-lockup .wm { font-size: 5.4cqw; }
+      .b-lockup .npm { font-size: 3.5cqw; }
+      .b-lockup .div { height: 7cqw; }
+
+      /* ═══════════ B2 — Labeled lockup ═══════════ */
+      .b-labeled {
+        height: 100%;
+        background: var(--cream);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 4.4cqw;
+      }
+      .b-labeled .item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 1.5cqw;
+      }
+      .b-labeled .eyebrow { font-size: 1.45cqw; }
+      .b-labeled .wm { font-size: 4.6cqw; }
+      .b-labeled .npm { font-size: 3cqw; text-align: center; }
+      .b-labeled .div { height: 8cqw; }
+
+      /* ═══════════ B3 — UI Hero ═══════════ */
+      .b-hero {
+        height: 100%;
+        background: var(--cream);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 2.4cqw;
+        text-align: center;
+      }
+      .b-hero .topline {
+        display: inline-flex;
+        align-items: baseline;
+        gap: 0.7cqw;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 1.5cqw;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+      .b-hero .topline .wm {
+        font-size: 2.2cqw;
+        text-transform: none;
+        letter-spacing: -0.04em;
+      }
+      .b-hero .big { font-size: 9cqw; }
+      .b-hero .foot {
+        display: inline-flex;
+        align-items: center;
+        gap: 1.6cqw;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 1.5cqw;
+        letter-spacing: 0.06em;
+        color: var(--faint);
+      }
+      .b-hero .foot .pkg { color: var(--muted); }
+      .b-hero .foot .ver { color: var(--terra); }
+      .b-hero .foot .dotsep {
+        width: 4px; height: 4px; border-radius: 50%;
+        background: var(--border); display: inline-block;
+      }
+
+      /* ═══════════ B4 — Dark lockup ═══════════ */
+      .b-dark {
+        height: 100%;
+        background:
+          radial-gradient(120% 180% at 50% -40%, #232220 0%, var(--canvas-dark) 60%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 5cqw;
+      }
+      .b-dark .wm { font-size: 5.4cqw; color: var(--fg-dark); }
+      .b-dark .wm .studio { color: var(--fg-dark); }
+      .b-dark .npm { font-size: 3.5cqw; color: var(--fg-dark); }
+      .b-dark .npm .scope, .b-dark .npm .slash { color: var(--muted-dark); }
+      .b-dark .dot { background: var(--terra-dark); }
+      .b-dark .div { height: 7cqw; background: var(--border-dark); }
+
+      /* ═══════════ B5 — Editorial masthead ═══════════ */
+      .b-mast {
+        height: 100%;
+        background: var(--cream);
+        display: flex;
+        flex-direction: column;
+        padding: 4.2cqw 5cqw;
+      }
+      .b-mast .rule-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 1.35cqw;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--muted);
+        padding-bottom: 2.4cqw;
+        border-bottom: 1px solid var(--ink);
+      }
+      .b-mast .rule-top .accent { color: var(--terra); }
+      .b-mast .core {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 4.4cqw;
+      }
+      .b-mast .core .wm { font-size: 5cqw; }
+      .b-mast .core .npm { font-size: 3.2cqw; }
+      .b-mast .core .div { height: 6.4cqw; }
+      .b-mast .rule-bot {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 1.3cqw;
+        letter-spacing: 0.1em;
+        color: var(--faint);
+        text-transform: uppercase;
+        padding-top: 2.2cqw;
+        border-top: 1px solid var(--border);
+      }
+
+      /* ═══════════ B6 — Dot-motif / baseline rhythm ═══════════ */
+      .b-motif {
+        height: 100%;
+        background: var(--cream);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 4cqw;
+        position: relative;
+        overflow: hidden;
+      }
+      /* faint baseline that the periods sit on */
+      .b-motif::before {
+        content: "";
+        position: absolute;
+        left: 8%; right: 8%;
+        top: 64.5%;
+        height: 1px;
+        background: linear-gradient(90deg, transparent, var(--border) 12%, var(--border) 88%, transparent);
+      }
+      /* oversized ghost period bleeding from the right */
+      .b-motif::after {
+        content: "";
+        position: absolute;
+        right: -6cqw; top: 50%;
+        width: 26cqw; height: 26cqw;
+        transform: translateY(-50%);
+        border-radius: 50%;
+        background: radial-gradient(circle, color-mix(in oklch, var(--terra) 13%, transparent), transparent 68%);
+        pointer-events: none;
+      }
+      .b-motif .item { position: relative; z-index: 1; }
+      .b-motif .wm { font-size: 4.8cqw; }
+      .b-motif .npm { font-size: 3cqw; }
+      .b-motif .div {
+        width: 2px; height: 2px; border-radius: 50%;
+        background: var(--terra);
+        align-self: center; flex: none;
+        position: relative; z-index: 1;
+      }
+
+      footer {
+        margin-top: 24px;
+        padding-top: 20px;
+        border-top: 1px solid var(--border);
+        display: flex;
+        justify-content: space-between;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 10.5px;
+        letter-spacing: 0.06em;
+        color: var(--muted);
+        text-transform: uppercase;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="page">
+      <header>
+        <div class="ttl">README Banner <span class="accent">/</span> Round 2</div>
+        <div class="meta">2026.05.23 · 06:52</div>
+      </header>
+      <div class="subhead">
+        <span>Studio Baeks · brand system</span>
+        <span>3.2 : 1 — 1280 × 400</span>
+        <span>six concepts</span>
+      </div>
+
+      <!-- ════════ B1 — The Lockup (primary requested layout) ════════ -->
+      <div class="block">
+        <div class="cap">
+          <span class="id">B1</span>
+          <span class="nm">The Lockup</span>
+          <span class="nt">tight centered · short hairline dividers · primary</span>
+        </div>
+        <div class="banner">
+          <div class="b-lockup">
+            <span class="wm">Studio Baeks<span class="dot"></span></span>
+            <span class="div"></span>
+            <span class="wm"><span class="studio">Studio </span>UI<span class="dot"></span></span>
+            <span class="div"></span>
+            <span class="npm">
+              <span class="line"><span class="scope">@studio-baeks</span><span class="slash">/</span></span>
+              <span class="line">studio-ui<span class="dot"></span></span>
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ════════ B2 — Labeled lockup ════════ -->
+      <div class="block">
+        <div class="cap">
+          <span class="id">B2</span>
+          <span class="nm">Labeled</span>
+          <span class="nt">mono eyebrows above each mark</span>
+        </div>
+        <div class="banner">
+          <div class="b-labeled">
+            <div class="item">
+              <span class="eyebrow">Studio</span>
+              <span class="wm">Studio Baeks<span class="dot"></span></span>
+            </div>
+            <span class="div"></span>
+            <div class="item">
+              <span class="eyebrow">Design System</span>
+              <span class="wm"><span class="studio">Studio </span>UI<span class="dot"></span></span>
+            </div>
+            <span class="div"></span>
+            <div class="item">
+              <span class="eyebrow">npm</span>
+              <span class="npm">
+                <span class="line"><span class="scope">@studio-baeks</span><span class="slash">/</span></span>
+                <span class="line">studio-ui<span class="dot"></span></span>
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ════════ B3 — UI Hero ════════ -->
+      <div class="block">
+        <div class="cap">
+          <span class="id">B3</span>
+          <span class="nm">UI Hero</span>
+          <span class="nt">Studio UI as hero · parent + npm as supporting meta</span>
+        </div>
+        <div class="banner">
+          <div class="b-hero">
+            <span class="topline">
+              a <span class="wm">Studio Baeks<span class="dot"></span></span> design system
+            </span>
+            <span class="wm big"><span class="studio">Studio </span>UI<span class="dot"></span></span>
+            <span class="foot">
+              <span class="pkg">@studio-baeks/studio-ui</span>
+              <span class="dotsep"></span>
+              <span class="ver">v0.1.0</span>
+              <span class="dotsep"></span>
+              <span>MIT</span>
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ════════ B4 — Dark lockup ════════ -->
+      <div class="block">
+        <div class="cap">
+          <span class="id">B4</span>
+          <span class="nm">Dark</span>
+          <span class="nt">B1 on warm dark · soft top glow</span>
+        </div>
+        <div class="banner">
+          <div class="b-dark">
+            <span class="wm">Studio Baeks<span class="dot"></span></span>
+            <span class="div"></span>
+            <span class="wm"><span class="studio">Studio </span>UI<span class="dot"></span></span>
+            <span class="div"></span>
+            <span class="npm">
+              <span class="line"><span class="scope">@studio-baeks</span><span class="slash">/</span></span>
+              <span class="line">studio-ui<span class="dot"></span></span>
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ════════ B5 — Editorial masthead ════════ -->
+      <div class="block">
+        <div class="cap">
+          <span class="id">B5</span>
+          <span class="nm">Masthead</span>
+          <span class="nt">top + bottom rules · typeset like a journal head</span>
+        </div>
+        <div class="banner">
+          <div class="b-mast">
+            <div class="rule-top">
+              <span>Modern Editorial <span class="accent">&amp;</span> Quiet Cream</span>
+              <span>Est. 2026</span>
+            </div>
+            <div class="core">
+              <span class="wm">Studio Baeks<span class="dot"></span></span>
+              <span class="div"></span>
+              <span class="wm"><span class="studio">Studio </span>UI<span class="dot"></span></span>
+              <span class="div"></span>
+              <span class="npm">
+                <span class="line"><span class="scope">@studio-baeks</span><span class="slash">/</span></span>
+                <span class="line">studio-ui<span class="dot"></span></span>
+              </span>
+            </div>
+            <div class="rule-bot">
+              <span>5 systems · 6 layers · 5 rules</span>
+              <span>React 18+ · OKLCH · v0.1.0</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ════════ B6 — Dot motif / baseline rhythm ════════ -->
+      <div class="block">
+        <div class="cap">
+          <span class="id">B6</span>
+          <span class="nm">Baseline</span>
+          <span class="nt">periods sit on a shared baseline · dot separators · ghost terracotta</span>
+        </div>
+        <div class="banner">
+          <div class="b-motif">
+            <span class="wm item">Studio Baeks<span class="dot"></span></span>
+            <span class="div"></span>
+            <span class="wm item"><span class="studio">Studio </span>UI<span class="dot"></span></span>
+            <span class="div"></span>
+            <span class="npm item">
+              <span class="line"><span class="scope">@studio-baeks</span><span class="slash">/</span></span>
+              <span class="line">studio-ui<span class="dot"></span></span>
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <footer>
+        <span>brand marks · readme banner · round 2</span>
+        <span>2026.05.23</span>
+      </footer>
+    </div>
+  </body>
+</html>

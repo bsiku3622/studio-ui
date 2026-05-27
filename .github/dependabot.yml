@@ -1,0 +1,48 @@
+# Dependabot — npm 의존성 업데이트 자리.
+#
+# weekly schedule + grouped — PR 1 개로 묶여서 churn 감소.
+# pnpm workspace 루트는 workspace/ 폴더, 그 안에 모든 package.json 거주.
+version: 2
+
+updates:
+  - package-ecosystem: "npm"
+    directory: "/workspace"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    open-pull-requests-limit: 5
+    groups:
+      # 모든 minor/patch 를 한 PR 로 묶기 (review 비용 ↓).
+      all-minor-patch:
+        update-types:
+          - "minor"
+          - "patch"
+      # 주요 의존성의 major 는 따로 (review 가 더 필요한 자리).
+      vite-major:
+        patterns:
+          - "vite"
+          - "@vanilla-extract/*"
+          - "vitest"
+        update-types:
+          - "major"
+      react-major:
+        patterns:
+          - "react"
+          - "react-dom"
+          - "@types/react*"
+        update-types:
+          - "major"
+    labels:
+      - "dependencies"
+    commit-message:
+      prefix: "deps"
+
+  # GitHub Actions 자체의 업데이트.
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "monthly"
+    labels:
+      - "ci"
+    commit-message:
+      prefix: "ci"

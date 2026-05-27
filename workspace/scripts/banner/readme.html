@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>README banner — export canvas</title>
+
+    <!--
+      Studio UI README hero banner.
+      V6 (Light · Glow Dual) from reports/2026-05-23-06-53-brand-marks-readme-banner-v3.html.
+      Single 1280×400 canvas. Playwright renders this at 1× and 2× (deviceScaleFactor).
+      Body has no padding — the canvas fills the viewport exactly.
+    -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html {
+        -webkit-font-smoothing: antialiased;
+        text-rendering: geometricPrecision;
+      }
+
+      :root {
+        --terra: oklch(0.56 0.165 30);
+        --ink: #1a1a1a;
+        --cream: #faf9f7;
+        --border: #d6d3d1;
+        --faint: #a8a29e;
+      }
+
+      body {
+        background: var(--cream);
+      }
+
+      .banner {
+        width: 1280px;
+        height: 400px;
+        position: relative;
+        overflow: hidden;
+        container-type: inline-size;
+        background:
+          radial-gradient(
+            90% 150% at 6% 8%,
+            color-mix(in oklch, var(--terra) 10%, transparent) 0%,
+            transparent 52%
+          ),
+          radial-gradient(
+            90% 150% at 94% 92%,
+            color-mix(in oklch, var(--terra) 10%, transparent) 0%,
+            transparent 52%
+          ),
+          var(--cream);
+      }
+
+      /* shared wordmark */
+      .wm {
+        font-family: "Bricolage Grotesque", system-ui;
+        font-variation-settings: "opsz" 96, "wdth" 100;
+        font-weight: 800;
+        letter-spacing: -0.045em;
+        line-height: 0.95;
+        color: var(--ink);
+        white-space: nowrap;
+      }
+      .wm .studio {
+        font-weight: 450;
+      }
+      .dot {
+        display: inline-block;
+        width: 0.2em;
+        height: 0.2em;
+        background: var(--terra);
+        border-radius: 50%;
+        margin-left: 0.03em;
+        vertical-align: baseline;
+      }
+      .npm {
+        font-family: "Bricolage Grotesque", system-ui;
+        font-variation-settings: "opsz" 96, "wdth" 100;
+        font-weight: 800;
+        letter-spacing: -0.035em;
+        line-height: 0.95;
+        text-transform: lowercase;
+        color: var(--ink);
+        white-space: nowrap;
+      }
+      .npm .scope,
+      .npm .slash {
+        color: var(--faint);
+      }
+      .npm .line {
+        display: block;
+      }
+
+      .div {
+        width: 1px;
+        background: var(--border);
+        align-self: center;
+        flex: none;
+        height: 6.2cqw;
+        position: relative;
+        z-index: 1;
+      }
+
+      .lockup {
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 4.4cqw;
+        padding: 0 9cqw;
+        position: relative;
+      }
+      .lockup .wm {
+        font-size: 4.6cqw;
+        position: relative;
+        z-index: 1;
+      }
+      .lockup .npm {
+        font-size: 3cqw;
+        position: relative;
+        z-index: 1;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="banner" id="banner">
+      <div class="lockup">
+        <span class="wm">Studio Baeks<span class="dot"></span></span>
+        <span class="div"></span>
+        <span class="wm"
+          ><span class="studio">Studio </span>UI<span class="dot"></span
+        ></span>
+        <span class="div"></span>
+        <span class="npm">
+          <span class="line"
+            ><span class="scope">@studio-baeks</span><span class="slash">/</span></span
+          >
+          <span class="line">studio-ui<span class="dot"></span></span>
+        </span>
+      </div>
+    </div>
+  </body>
+</html>

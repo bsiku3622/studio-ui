@@ -1,0 +1,418 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Brand Mark — typography SB (thin Bricolage)</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+      :root {
+        --terra: oklch(0.56 0.165 30);
+        --ink: #1a1a1a;
+        --cream: #faf9f7;
+        --subtle: #f2efea;
+        --paper: #ffffff;
+        --border: #d6d3d1;
+        --border-soft: #e7e5e4;
+        --muted: #78716c;
+        --faint: #a8a29e;
+        --grid: rgba(40, 30, 20, 0.08);
+        --bg: #faf9f7;
+      }
+      body {
+        background: #e9e7e3;
+        color: var(--ink);
+        font-family: "Inter", system-ui, sans-serif;
+        font-size: 13.5px;
+        line-height: 1.5;
+        padding: 40px;
+      }
+      .page {
+        max-width: 1340px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 22px;
+        align-items: start;
+      }
+      header {
+        grid-column: 1 / -1;
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        border-bottom: 1.5px solid var(--ink);
+        padding-bottom: 18px;
+      }
+      header .ttl {
+        font-family: "Bricolage Grotesque", system-ui;
+        font-variation-settings: "opsz" 48, "wght" 600;
+        font-size: 19px;
+        letter-spacing: -0.02em;
+      }
+      header .ttl .acc { color: var(--terra); }
+      header .meta {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 10.5px;
+        letter-spacing: 0.06em;
+        color: var(--muted);
+        text-transform: uppercase;
+      }
+      .subhead {
+        grid-column: 1 / -1;
+        display: flex;
+        justify-content: space-between;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 10px;
+        letter-spacing: 0.08em;
+        color: var(--faint);
+        text-transform: uppercase;
+        margin-bottom: 4px;
+      }
+
+      .controls {
+        grid-column: 1 / -1;
+        background: var(--paper);
+        border: 1px solid var(--border-soft);
+        border-radius: 12px;
+        padding: 14px 18px;
+        display: flex;
+        gap: 18px;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+      .controls .label {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 10.5px;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+      .controls .row {
+        display: flex;
+        gap: 6px;
+      }
+      button {
+        font: 500 11px/1 "Inter", system-ui;
+        padding: 6px 10px;
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        background: var(--paper);
+        color: var(--ink);
+        cursor: pointer;
+      }
+      button:hover { background: var(--cream); }
+      button.active {
+        background: var(--ink);
+        color: var(--cream);
+        border-color: var(--ink);
+      }
+
+      .card {
+        background: var(--paper);
+        border: 1px solid var(--border-soft);
+        border-radius: 16px;
+        padding: 22px;
+      }
+      .cap {
+        display: flex;
+        align-items: baseline;
+        gap: 12px;
+        margin-bottom: 12px;
+      }
+      .cap .id {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 11px;
+        font-weight: 500;
+        color: var(--terra);
+        letter-spacing: 0.06em;
+      }
+      .cap .nm {
+        font-family: "Bricolage Grotesque", system-ui;
+        font-variation-settings: "opsz" 36, "wght" 600;
+        font-size: 13.5px;
+        letter-spacing: -0.015em;
+      }
+      .cap .axes {
+        margin-left: auto;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 9.5px;
+        letter-spacing: 0.05em;
+        color: var(--muted);
+        background: var(--subtle);
+        padding: 3px 7px;
+        border-radius: 4px;
+      }
+      .stage {
+        position: relative;
+        aspect-ratio: 1;
+        background: var(--bg);
+        border: 1px solid var(--border-soft);
+        border-radius: 12px;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .stage.grid::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background-image:
+          linear-gradient(to right, var(--grid) 1px, transparent 1px),
+          linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
+        background-size: 10% 10%;
+        pointer-events: none;
+        z-index: 1;
+      }
+      .stage svg {
+        width: 100%;
+        height: 100%;
+        display: block;
+        position: relative;
+        z-index: 2;
+      }
+
+      /* favicon size row */
+      .sizes {
+        margin-top: 14px;
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        padding: 12px;
+        background: var(--cream);
+        border: 1px solid var(--border-soft);
+        border-radius: 10px;
+      }
+      .sizes .swatch {
+        background: var(--paper);
+        border: 1px solid var(--border-soft);
+        border-radius: 6px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .sizes svg { display: block; width: 100%; height: 100%; }
+      .sz-16 { width: 22px; height: 22px; padding: 2px; }
+      .sz-24 { width: 30px; height: 30px; padding: 2px; }
+      .sz-32 { width: 44px; height: 44px; padding: 3px; }
+      .sz-64 { width: 76px; height: 76px; padding: 6px; }
+      .sizes .lbl {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 9.5px;
+        color: var(--muted);
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        margin-left: auto;
+      }
+
+      footer {
+        grid-column: 1 / -1;
+        margin-top: 16px;
+        padding-top: 18px;
+        border-top: 1px solid var(--border);
+        display: flex;
+        justify-content: space-between;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 10.5px;
+        letter-spacing: 0.06em;
+        color: var(--muted);
+        text-transform: uppercase;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <header>
+        <div class="ttl">Brand Mark <span class="acc">/</span> typography SB</div>
+        <div class="meta">2026.05.25 · 00:20</div>
+      </header>
+      <div class="subhead">
+        <span>round 16 · bold bricolage 800 · forced square fill (textLength + tall opsz)</span>
+        <span>viewBox 0 0 100 100 · &lt;text&gt; based</span>
+      </div>
+
+      <div class="controls">
+        <span class="label">Background</span>
+        <div class="row">
+          <button data-bg="cream" class="active">Cream</button>
+          <button data-bg="paper">Paper</button>
+          <button data-bg="subtle">Subtle</button>
+          <button data-bg="ink">Ink</button>
+          <button data-bg="terra">Terra</button>
+        </div>
+        <span class="label" style="margin-left:auto;">Overlay</span>
+        <div class="row">
+          <button data-toggle="grid">Grid 10</button>
+        </div>
+      </div>
+
+      <!-- V1 -->
+      <div class="card">
+        <div class="cap">
+          <span class="id">V1</span>
+          <span class="nm">Fill · open</span>
+          <span class="axes">wght 800 · w=94 · sz=140 · ls 0</span>
+        </div>
+        <div class="stage">
+          <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <text x="50" y="92" text-anchor="middle" textLength="94" lengthAdjust="spacingAndGlyphs" font-family="Bricolage Grotesque, system-ui" font-size="140" letter-spacing="0" style='font-variation-settings: "opsz" 96, "wdth" 100, "wght" 800;'><tspan fill="oklch(0.56 0.165 30)">S</tspan><tspan fill="#1a1a1a">B</tspan></text>
+          </svg>
+        </div>
+        <div class="sizes">
+          <div class="swatch sz-16"><svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><text x="50" y="92" text-anchor="middle" textLength="94" lengthAdjust="spacingAndGlyphs" font-family="Bricolage Grotesque, system-ui" font-size="140" letter-spacing="0" style='font-variation-settings: "opsz" 96, "wdth" 100, "wght" 800;'><tspan fill="oklch(0.56 0.165 30)">S</tspan><tspan fill="#1a1a1a">B</tspan></text></svg></div>
+          <div class="swatch sz-24"><svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><text x="50" y="92" text-anchor="middle" textLength="94" lengthAdjust="spacingAndGlyphs" font-family="Bricolage Grotesque, system-ui" font-size="140" letter-spacing="0" style='font-variation-settings: "opsz" 96, "wdth" 100, "wght" 800;'><tspan fill="oklch(0.56 0.165 30)">S</tspan><tspan fill="#1a1a1a">B</tspan></text></svg></div>
+          <div class="swatch sz-32"><svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><text x="50" y="92" text-anchor="middle" textLength="94" lengthAdjust="spacingAndGlyphs" font-family="Bricolage Grotesque, system-ui" font-size="140" letter-spacing="0" style='font-variation-settings: "opsz" 96, "wdth" 100, "wght" 800;'><tspan fill="oklch(0.56 0.165 30)">S</tspan><tspan fill="#1a1a1a">B</tspan></text></svg></div>
+          <div class="swatch sz-64"><svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><text x="50" y="92" text-anchor="middle" textLength="94" lengthAdjust="spacingAndGlyphs" font-family="Bricolage Grotesque, system-ui" font-size="140" letter-spacing="0" style='font-variation-settings: "opsz" 96, "wdth" 100, "wght" 800;'><tspan fill="oklch(0.56 0.165 30)">S</tspan><tspan fill="#1a1a1a">B</tspan></text></svg></div>
+          <span class="lbl">16/24/32/64</span>
+        </div>
+      </div>
+
+      <!-- V2 -->
+      <div class="card">
+        <div class="cap">
+          <span class="id">V2</span>
+          <span class="nm">Fill · tight</span>
+          <span class="axes">wght 800 · w=96 · sz=140 · ls -8</span>
+        </div>
+        <div class="stage">
+          <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <text x="50" y="92" text-anchor="middle" textLength="96" lengthAdjust="spacingAndGlyphs" font-family="Bricolage Grotesque, system-ui" font-size="140" letter-spacing="-8" style='font-variation-settings: "opsz" 96, "wdth" 100, "wght" 800;'><tspan fill="oklch(0.56 0.165 30)">S</tspan><tspan fill="#1a1a1a">B</tspan></text>
+          </svg>
+        </div>
+        <div class="sizes">
+          <div class="swatch sz-16"><svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><text x="50" y="92" text-anchor="middle" textLength="96" lengthAdjust="spacingAndGlyphs" font-family="Bricolage Grotesque, system-ui" font-size="140" letter-spacing="-8" style='font-variation-settings: "opsz" 96, "wdth" 100, "wght" 800;'><tspan fill="oklch(0.56 0.165 30)">S</tspan><tspan fill="#1a1a1a">B</tspan></text></svg></div>
+          <div class="swatch sz-24"><svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><text x="50" y="92" text-anchor="middle" textLength="96" lengthAdjust="spacingAndGlyphs" font-family="Bricolage Grotesque, system-ui" font-size="140" letter-spacing="-8" style='font-variation-settings: "opsz" 96, "wdth" 100, "wght" 800;'><tspan fill="oklch(0.56 0.165 30)">S</tspan><tspan fill="#1a1a1a">B</tspan></text></svg></div>
+          <div class="swatch sz-32"><svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><text x="50" y="92" text-anchor="middle" textLength="96" lengthAdjust="spacingAndGlyphs" font-family="Bricolage Grotesque, system-ui" font-size="140" letter-spacing="-8" style='font-variation-settings: "opsz" 96, "wdth" 100, "wght" 800;'><tspan fill="oklch(0.56 0.165 30)">S</tspan><tspan fill="#1a1a1a">B</tspan></text></svg></div>
+          <div class="swatch sz-64"><svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><text x="50" y="92" text-anchor="middle" textLength="96" lengthAdjust="spacingAndGlyphs" font-family="Bricolage Grotesque, system-ui" font-size="140" letter-spacing="-8" style='font-variation-settings: "opsz" 96, "wdth" 100, "wght" 800;'><tspan fill="oklch(0.56 0.165 30)">S</tspan><tspan fill="#1a1a1a">B</tspan></text></svg></div>
+          <span class="lbl">16/24/32/64</span>
+        </div>
+      </div>
+
+      <!-- V3 -->
+      <div class="card">
+        <div class="cap">
+          <span class="id">V3</span>
+          <span class="nm">Fill · touching</span>
+          <span class="axes">wght 800 · w=98 · sz=140 · ls -14</span>
+        </div>
+        <div class="stage">
+          <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <text x="50" y="92" text-anchor="middle" textLength="98" lengthAdjust="spacingAndGlyphs" font-family="Bricolage Grotesque, system-ui" font-size="140" letter-spacing="-14" style='font-variation-settings: "opsz" 96, "wdth" 100, "wght" 800;'><tspan fill="oklch(0.56 0.165 30)">S</tspan><tspan fill="#1a1a1a">B</tspan></text>
+          </svg>
+        </div>
+        <div class="sizes">
+          <div class="swatch sz-16"><svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><text x="50" y="92" text-anchor="middle" textLength="98" lengthAdjust="spacingAndGlyphs" font-family="Bricolage Grotesque, system-ui" font-size="140" letter-spacing="-14" style='font-variation-settings: "opsz" 96, "wdth" 100, "wght" 800;'><tspan fill="oklch(0.56 0.165 30)">S</tspan><tspan fill="#1a1a1a">B</tspan></text></svg></div>
+          <div class="swatch sz-24"><svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><text x="50" y="92" text-anchor="middle" textLength="98" lengthAdjust="spacingAndGlyphs" font-family="Bricolage Grotesque, system-ui" font-size="140" letter-spacing="-14" style='font-variation-settings: "opsz" 96, "wdth" 100, "wght" 800;'><tspan fill="oklch(0.56 0.165 30)">S</tspan><tspan fill="#1a1a1a">B</tspan></text></svg></div>
+          <div class="swatch sz-32"><svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><text x="50" y="92" text-anchor="middle" textLength="98" lengthAdjust="spacingAndGlyphs" font-family="Bricolage Grotesque, system-ui" font-size="140" letter-spacing="-14" style='font-variation-settings: "opsz" 96, "wdth" 100, "wght" 800;'><tspan fill="oklch(0.56 0.165 30)">S</tspan><tspan fill="#1a1a1a">B</tspan></text></svg></div>
+          <div class="swatch sz-64"><svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><text x="50" y="92" text-anchor="middle" textLength="98" lengthAdjust="spacingAndGlyphs" font-family="Bricolage Grotesque, system-ui" font-size="140" letter-spacing="-14" style='font-variation-settings: "opsz" 96, "wdth" 100, "wght" 800;'><tspan fill="oklch(0.56 0.165 30)">S</tspan><tspan fill="#1a1a1a">B</tspan></text></svg></div>
+          <span class="lbl">16/24/32/64</span>
+        </div>
+      </div>
+
+      <!-- V4 -->
+      <div class="card">
+        <div class="cap">
+          <span class="id">V4</span>
+          <span class="nm">Fill · overlap</span>
+          <span class="axes">wght 800 · w=100 · sz=140 · ls -20</span>
+        </div>
+        <div class="stage">
+          <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <text x="50" y="92" text-anchor="middle" textLength="100" lengthAdjust="spacingAndGlyphs" font-family="Bricolage Grotesque, system-ui" font-size="140" letter-spacing="-20" style='font-variation-settings: "opsz" 96, "wdth" 100, "wght" 800;'><tspan fill="oklch(0.56 0.165 30)">S</tspan><tspan fill="#1a1a1a">B</tspan></text>
+          </svg>
+        </div>
+        <div class="sizes">
+          <div class="swatch sz-16"><svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><text x="50" y="92" text-anchor="middle" textLength="100" lengthAdjust="spacingAndGlyphs" font-family="Bricolage Grotesque, system-ui" font-size="140" letter-spacing="-20" style='font-variation-settings: "opsz" 96, "wdth" 100, "wght" 800;'><tspan fill="oklch(0.56 0.165 30)">S</tspan><tspan fill="#1a1a1a">B</tspan></text></svg></div>
+          <div class="swatch sz-24"><svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><text x="50" y="92" text-anchor="middle" textLength="100" lengthAdjust="spacingAndGlyphs" font-family="Bricolage Grotesque, system-ui" font-size="140" letter-spacing="-20" style='font-variation-settings: "opsz" 96, "wdth" 100, "wght" 800;'><tspan fill="oklch(0.56 0.165 30)">S</tspan><tspan fill="#1a1a1a">B</tspan></text></svg></div>
+          <div class="swatch sz-32"><svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><text x="50" y="92" text-anchor="middle" textLength="100" lengthAdjust="spacingAndGlyphs" font-family="Bricolage Grotesque, system-ui" font-size="140" letter-spacing="-20" style='font-variation-settings: "opsz" 96, "wdth" 100, "wght" 800;'><tspan fill="oklch(0.56 0.165 30)">S</tspan><tspan fill="#1a1a1a">B</tspan></text></svg></div>
+          <div class="swatch sz-64"><svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><text x="50" y="92" text-anchor="middle" textLength="100" lengthAdjust="spacingAndGlyphs" font-family="Bricolage Grotesque, system-ui" font-size="140" letter-spacing="-20" style='font-variation-settings: "opsz" 96, "wdth" 100, "wght" 800;'><tspan fill="oklch(0.56 0.165 30)">S</tspan><tspan fill="#1a1a1a">B</tspan></text></svg></div>
+          <span class="lbl">16/24/32/64</span>
+        </div>
+      </div>
+
+      <!-- V5 -->
+      <div class="card">
+        <div class="cap">
+          <span class="id">V5</span>
+          <span class="nm">Fill · deep</span>
+          <span class="axes">wght 800 · w=100 · sz=150 · ls -28</span>
+        </div>
+        <div class="stage">
+          <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <text x="50" y="95" text-anchor="middle" textLength="100" lengthAdjust="spacingAndGlyphs" font-family="Bricolage Grotesque, system-ui" font-size="150" letter-spacing="-28" style='font-variation-settings: "opsz" 96, "wdth" 100, "wght" 800;'><tspan fill="oklch(0.56 0.165 30)">S</tspan><tspan fill="#1a1a1a">B</tspan></text>
+          </svg>
+        </div>
+        <div class="sizes">
+          <div class="swatch sz-16"><svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><text x="50" y="95" text-anchor="middle" textLength="100" lengthAdjust="spacingAndGlyphs" font-family="Bricolage Grotesque, system-ui" font-size="150" letter-spacing="-28" style='font-variation-settings: "opsz" 96, "wdth" 100, "wght" 800;'><tspan fill="oklch(0.56 0.165 30)">S</tspan><tspan fill="#1a1a1a">B</tspan></text></svg></div>
+          <div class="swatch sz-24"><svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><text x="50" y="95" text-anchor="middle" textLength="100" lengthAdjust="spacingAndGlyphs" font-family="Bricolage Grotesque, system-ui" font-size="150" letter-spacing="-28" style='font-variation-settings: "opsz" 96, "wdth" 100, "wght" 800;'><tspan fill="oklch(0.56 0.165 30)">S</tspan><tspan fill="#1a1a1a">B</tspan></text></svg></div>
+          <div class="swatch sz-32"><svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><text x="50" y="95" text-anchor="middle" textLength="100" lengthAdjust="spacingAndGlyphs" font-family="Bricolage Grotesque, system-ui" font-size="150" letter-spacing="-28" style='font-variation-settings: "opsz" 96, "wdth" 100, "wght" 800;'><tspan fill="oklch(0.56 0.165 30)">S</tspan><tspan fill="#1a1a1a">B</tspan></text></svg></div>
+          <div class="swatch sz-64"><svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><text x="50" y="95" text-anchor="middle" textLength="100" lengthAdjust="spacingAndGlyphs" font-family="Bricolage Grotesque, system-ui" font-size="150" letter-spacing="-28" style='font-variation-settings: "opsz" 96, "wdth" 100, "wght" 800;'><tspan fill="oklch(0.56 0.165 30)">S</tspan><tspan fill="#1a1a1a">B</tspan></text></svg></div>
+          <span class="lbl">16/24/32/64</span>
+        </div>
+      </div>
+
+      <!-- V6 -->
+      <div class="card">
+        <div class="cap">
+          <span class="id">V6</span>
+          <span class="nm">Fill · narrow</span>
+          <span class="axes">wght 800 · w=100 · sz=140 · ls -12 · wdth 75</span>
+        </div>
+        <div class="stage">
+          <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <text x="50" y="92" text-anchor="middle" textLength="100" lengthAdjust="spacingAndGlyphs" font-family="Bricolage Grotesque, system-ui" font-size="140" letter-spacing="-12" style='font-variation-settings: "opsz" 96, "wdth" 75, "wght" 800;'><tspan fill="oklch(0.56 0.165 30)">S</tspan><tspan fill="#1a1a1a">B</tspan></text>
+          </svg>
+        </div>
+        <div class="sizes">
+          <div class="swatch sz-16"><svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><text x="50" y="92" text-anchor="middle" textLength="100" lengthAdjust="spacingAndGlyphs" font-family="Bricolage Grotesque, system-ui" font-size="140" letter-spacing="-12" style='font-variation-settings: "opsz" 96, "wdth" 75, "wght" 800;'><tspan fill="oklch(0.56 0.165 30)">S</tspan><tspan fill="#1a1a1a">B</tspan></text></svg></div>
+          <div class="swatch sz-24"><svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><text x="50" y="92" text-anchor="middle" textLength="100" lengthAdjust="spacingAndGlyphs" font-family="Bricolage Grotesque, system-ui" font-size="140" letter-spacing="-12" style='font-variation-settings: "opsz" 96, "wdth" 75, "wght" 800;'><tspan fill="oklch(0.56 0.165 30)">S</tspan><tspan fill="#1a1a1a">B</tspan></text></svg></div>
+          <div class="swatch sz-32"><svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><text x="50" y="92" text-anchor="middle" textLength="100" lengthAdjust="spacingAndGlyphs" font-family="Bricolage Grotesque, system-ui" font-size="140" letter-spacing="-12" style='font-variation-settings: "opsz" 96, "wdth" 75, "wght" 800;'><tspan fill="oklch(0.56 0.165 30)">S</tspan><tspan fill="#1a1a1a">B</tspan></text></svg></div>
+          <div class="swatch sz-64"><svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><text x="50" y="92" text-anchor="middle" textLength="100" lengthAdjust="spacingAndGlyphs" font-family="Bricolage Grotesque, system-ui" font-size="140" letter-spacing="-12" style='font-variation-settings: "opsz" 96, "wdth" 75, "wght" 800;'><tspan fill="oklch(0.56 0.165 30)">S</tspan><tspan fill="#1a1a1a">B</tspan></text></svg></div>
+          <span class="lbl">16/24/32/64</span>
+        </div>
+      </div>
+
+            <footer>
+        <span>brand mark · typography SB · round 16</span>
+        <span>2026.05.25</span>
+      </footer>
+    </div>
+
+    <script>
+      const root = document.documentElement;
+      const COLORS = {
+        cream: "#faf9f7",
+        ink: "#1a1a1a",
+        subtle: "#f2efea",
+        paper: "#ffffff",
+        terra: "oklch(0.56 0.165 30)",
+      };
+      const setActive = (group, target) => {
+        document.querySelectorAll(`[data-${group}]`).forEach((b) => {
+          b.classList.toggle("active", b === target);
+        });
+      };
+      document.querySelectorAll("[data-bg]").forEach((b) => {
+        b.addEventListener("click", () => {
+          root.style.setProperty("--bg", COLORS[b.dataset.bg]);
+          setActive("bg", b);
+        });
+      });
+      document.querySelectorAll("[data-toggle]").forEach((b) => {
+        b.addEventListener("click", () => {
+          const cls = b.dataset.toggle;
+          document.querySelectorAll(".stage").forEach((s) => s.classList.toggle(cls));
+          b.classList.toggle("active");
+        });
+      });
+    </script>
+  </body>
+</html>

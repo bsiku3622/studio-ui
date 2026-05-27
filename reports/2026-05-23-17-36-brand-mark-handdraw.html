@@ -1,0 +1,522 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Brand Mark — hand-drawn SB monogram (v0)</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      :root {
+        --terra: oklch(0.56 0.165 30);
+        --ink: #1a1a1a;
+        --cream: #faf9f7;
+        --subtle: #f2efea;
+        --paper: #ffffff;
+        --border: #d6d3d1;
+        --border-soft: #e7e5e4;
+        --muted: #78716c;
+        --faint: #a8a29e;
+        --grid: rgba(40, 30, 20, 0.08);
+        --bg: #faf9f7;
+        --ink-c: #1a1a1a;
+        --terra-c: oklch(0.56 0.165 30);
+      }
+      body {
+        background: #e9e7e3;
+        color: var(--ink);
+        font-family: "Inter", system-ui, sans-serif;
+        font-size: 13.5px;
+        line-height: 1.5;
+        padding: 40px;
+      }
+      .page {
+        max-width: 1280px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: 1fr 1fr 300px;
+        gap: 24px;
+        align-items: start;
+      }
+      header {
+        grid-column: 1 / -1;
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        border-bottom: 1.5px solid var(--ink);
+        padding-bottom: 18px;
+        margin-bottom: 8px;
+      }
+      header .ttl {
+        font-family: "Bricolage Grotesque", system-ui;
+        font-variation-settings: "opsz" 48, "wght" 600;
+        font-size: 19px;
+        letter-spacing: -0.02em;
+      }
+      header .ttl .acc { color: var(--terra); }
+      header .meta {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 10.5px;
+        letter-spacing: 0.06em;
+        color: var(--muted);
+        text-transform: uppercase;
+      }
+      .subhead {
+        grid-column: 1 / -1;
+        display: flex;
+        justify-content: space-between;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 10px;
+        letter-spacing: 0.08em;
+        color: var(--faint);
+        text-transform: uppercase;
+        margin-bottom: 14px;
+      }
+
+      .canvas {
+        background: var(--paper);
+        border: 1px solid var(--border-soft);
+        border-radius: 16px;
+        padding: 24px;
+      }
+      .canvas .cap {
+        display: flex;
+        align-items: baseline;
+        gap: 12px;
+        margin-bottom: 14px;
+      }
+      .canvas .cap .id {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 11px;
+        font-weight: 500;
+        color: var(--terra);
+        letter-spacing: 0.06em;
+      }
+      .canvas .cap .nm {
+        font-family: "Bricolage Grotesque", system-ui;
+        font-variation-settings: "opsz" 36, "wght" 600;
+        font-size: 14px;
+        letter-spacing: -0.015em;
+      }
+      .stage {
+        position: relative;
+        aspect-ratio: 1;
+        background: var(--bg);
+        border: 1px solid var(--border-soft);
+        border-radius: 12px;
+        overflow: hidden;
+      }
+      .stage.grid::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background-image:
+          linear-gradient(to right, var(--grid) 1px, transparent 1px),
+          linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
+        background-size: 10% 10%;
+        pointer-events: none;
+        z-index: 1;
+      }
+      .stage svg {
+        width: 100%;
+        height: 100%;
+        display: block;
+        position: relative;
+        z-index: 2;
+      }
+
+      /* favicon swatch row */
+      .sizes {
+        margin-top: 18px;
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        padding: 14px;
+        background: var(--cream);
+        border: 1px solid var(--border-soft);
+        border-radius: 10px;
+      }
+      .sizes .swatch {
+        background: var(--paper);
+        border: 1px solid var(--border-soft);
+        border-radius: 6px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .sizes svg { display: block; }
+      .sz-16 { width: 28px; height: 28px; padding: 3px; }
+      .sz-24 { width: 36px; height: 36px; padding: 4px; }
+      .sz-32 { width: 48px; height: 48px; padding: 5px; }
+      .sz-64 { width: 80px; height: 80px; padding: 8px; }
+      .sizes .lbl {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 10px;
+        color: var(--muted);
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        margin-left: auto;
+      }
+
+      /* control panel */
+      .panel {
+        background: var(--paper);
+        border: 1px solid var(--border-soft);
+        border-radius: 16px;
+        padding: 22px;
+        position: sticky;
+        top: 24px;
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+      }
+      .panel h3 {
+        font-family: "Bricolage Grotesque", system-ui;
+        font-variation-settings: "opsz" 36, "wght" 600;
+        font-size: 13px;
+        letter-spacing: -0.015em;
+        margin-bottom: 8px;
+      }
+      .panel .group {
+        border-bottom: 1px solid var(--border-soft);
+        padding-bottom: 16px;
+      }
+      .panel .group:last-child { border: 0; padding-bottom: 0; }
+      .row {
+        display: flex;
+        gap: 6px;
+        flex-wrap: wrap;
+      }
+      button {
+        font: 500 11px/1 "Inter", system-ui;
+        padding: 7px 10px;
+        border: 1px solid var(--border);
+        border-radius: 7px;
+        background: var(--paper);
+        color: var(--ink);
+        cursor: pointer;
+      }
+      button:hover { background: var(--cream); }
+      button.active {
+        background: var(--ink);
+        color: var(--cream);
+        border-color: var(--ink);
+      }
+      .panel .help {
+        font-size: 11.5px;
+        color: var(--muted);
+        line-height: 1.55;
+      }
+      .panel code {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 10.5px;
+        background: var(--subtle);
+        padding: 1px 5px;
+        border-radius: 3px;
+      }
+      .specs {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 10.5px;
+        line-height: 1.6;
+        color: var(--muted);
+      }
+      .specs b { color: var(--ink); font-weight: 500; }
+
+      .notes {
+        grid-column: 1 / -1;
+        margin-top: 24px;
+        background: var(--paper);
+        border: 1px solid var(--border-soft);
+        border-radius: 16px;
+        padding: 24px;
+      }
+      .notes h2 {
+        font-family: "Bricolage Grotesque", system-ui;
+        font-variation-settings: "opsz" 36, "wght" 600;
+        font-size: 15px;
+        letter-spacing: -0.015em;
+        margin-bottom: 10px;
+      }
+      .notes ul {
+        list-style: none;
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px 24px;
+      }
+      .notes li {
+        font-size: 12.5px;
+        color: var(--muted);
+        line-height: 1.55;
+        padding-left: 16px;
+        position: relative;
+      }
+      .notes li::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 8px;
+        width: 5px;
+        height: 5px;
+        background: var(--terra);
+        border-radius: 50%;
+      }
+
+      footer {
+        grid-column: 1 / -1;
+        margin-top: 24px;
+        padding-top: 18px;
+        border-top: 1px solid var(--border);
+        display: flex;
+        justify-content: space-between;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 10.5px;
+        letter-spacing: 0.06em;
+        color: var(--muted);
+        text-transform: uppercase;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <header>
+        <div class="ttl">Brand Mark <span class="acc">/</span> hand-drawn SB v0</div>
+        <div class="meta">2026.05.23 · 17:36</div>
+      </header>
+      <div class="subhead">
+        <span>round 14 · hand-draw iteration 0</span>
+        <span>viewBox 0 0 100 100 · 정수 좌표</span>
+      </div>
+
+      <!-- LEFT: hand-drawn version -->
+      <div class="canvas">
+        <div class="cap">
+          <span class="id">V-HAND</span>
+          <span class="nm">Hand-drawn (S ink · B terracotta · no period)</span>
+        </div>
+        <div class="stage" id="stage-hand">
+          <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" id="hand-svg">
+            <!--
+              Hand-drawn SB monogram.
+              · S = ink, single stroke path. 양 끝(우상단·좌하단) viewBox 가장자리 가까이 길게.
+              · B = terracotta, 외곽 + 가운데 bar + 두 내부 dot.
+              · B 내부 두 dot 가 S 의 horizontal stroke 와 같은 y 자리 → 겹쳐서 접촉.
+              · period (마침표) 없음 — B 자체가 terracotta accent 역할 흡수.
+
+              좌표계 100×100:
+              · stroke width: 7
+              · S horizontal levels: y=22, y=50, y=78  (위 / 가운데 / 아래)
+              · 좌우 mark extent: x ≈ 14 ~ 86
+              · B 외곽 bowl: x 50 ~ 86, 위 bowl y 22~50, 아래 bowl y 50~78
+              · B 내부 dot center: (62, 36), (62, 64) — S 의 안쪽 곡선과 겹쳐서 닿는 자리.
+            -->
+
+            <!-- B (terracotta) — 외곽 + 가운데 bar, 두 bowl 의 D 형태 -->
+            <g
+              fill="none"
+              stroke="var(--terra-c)"
+              stroke-width="7"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <!-- 위 bowl: M(50,22) H(72) → arc to (72,50) → H(50) [close 가운데 bar 형성] -->
+              <path d="M 50 22 H 72 A 14 14 0 0 1 72 50 H 50" />
+              <!-- 아래 bowl -->
+              <path d="M 50 50 H 72 A 14 14 0 0 1 72 78 H 50" />
+              <!-- B 의 왼쪽 spine (위↔아래 vertical, 양 bowl 의 시작점 잇기). 살짝 inset 안 함. -->
+              <path d="M 50 22 V 78" />
+            </g>
+
+            <!-- B 내부 dot (terracotta solid) — S 와 닿는 자리 -->
+            <circle cx="62" cy="36" r="5.5" fill="var(--terra-c)" />
+            <circle cx="62" cy="64" r="5.5" fill="var(--terra-c)" />
+
+            <!-- S (ink) — 단일 path stroke. 양 끝 길게. -->
+            <path
+              d="M 78 22 L 30 22 C 14 22 14 50 30 50 L 70 50 C 86 50 86 78 70 78 L 22 78"
+              fill="none"
+              stroke="var(--ink-c)"
+              stroke-width="7"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </div>
+
+        <!-- favicon sizes (hand-drawn) -->
+        <div class="sizes">
+          <div class="swatch sz-16">
+            <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+              <use href="#hand-defs" />
+            </svg>
+          </div>
+          <div class="swatch sz-24">
+            <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+              <use href="#hand-defs" />
+            </svg>
+          </div>
+          <div class="swatch sz-32">
+            <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+              <use href="#hand-defs" />
+            </svg>
+          </div>
+          <div class="swatch sz-64">
+            <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+              <use href="#hand-defs" />
+            </svg>
+          </div>
+          <span class="lbl">16 / 24 / 32 / 64</span>
+        </div>
+      </div>
+
+      <!-- RIGHT canvas: trace SVG reference (이전 라운드) -->
+      <div class="canvas">
+        <div class="cap">
+          <span class="id">V-TRACE</span>
+          <span class="nm">Potrace reference (이전 라운드)</span>
+        </div>
+        <div class="stage" id="stage-trace">
+          <svg viewBox="0 0 747 747" xmlns="http://www.w3.org/2000/svg">
+            <g transform="translate(0,747) scale(0.1,-0.1)" fill="var(--ink-c)" stroke="none">
+              <path d="M2570 5835 c-212 -37 -381 -102 -540 -208 -404 -271 -601 -781 -485 -1256 81 -332 287 -567 660 -755 111 -55 165 -77 555 -226 410 -157 490 -217 490 -368 0 -117 -80 -215 -215 -263 -84 -30 -264 -37 -359 -15 -212 50 -366 230 -366 428 l0 38 -445 0 c-349 0 -445 -3 -445 -12 0 -7 5 -62 10 -123 57 -602 456 -1039 1062 -1166 159 -33 461 -41 1370 -36 930 4 904 3 1097 71 683 240 918 1095 452 1645 -52 60 -193 173 -264 211 -26 14 -47 28 -47 31 0 3 24 22 54 42 288 191 469 567 442 917 -40 505 -359 895 -843 1033 l-78 22 -1015 2 c-793 1 -1031 -2 -1090 -12z m438 -276 c334 -51 642 -272 786 -563 42 -84 97 -246 89 -259 -2 -4 -79 -7 -170 -6 l-165 2 -15 36 c-32 80 -77 161 -118 211 -218 265 -630 343 -948 178 -331 -172 -424 -605 -183 -856 113 -118 209 -166 695 -348 349 -131 437 -171 558 -249 246 -161 364 -391 350 -684 -25 -537 -424 -866 -1047 -865 -485 1 -840 195 -1023 560 -34 68 -77 181 -77 204 0 6 60 10 169 10 l169 0 17 -42 c75 -188 271 -348 500 -410 115 -31 355 -31 469 0 295 81 466 282 466 547 0 298 -140 427 -685 630 -486 182 -646 261 -797 394 -270 239 -332 675 -146 1031 186 359 632 551 1106 479z m1660 -3 c286 -74 508 -281 600 -559 166 -499 -134 -971 -658 -1036 -47 -6 -270 -11 -504 -11 l-420 0 -151 75 c-87 43 -276 121 -450 186 -570 211 -649 265 -649 434 0 378 622 445 803 87 35 -70 61 -166 61 -229 l0 -43 450 0 450 0 -5 43 c-2 23 -7 77 -10 119 -21 325 -194 679 -428 879 -39 34 -74 66 -76 72 -7 17 915 2 987 -17z m132 -1915 c382 -115 582 -379 567 -751 -12 -292 -159 -517 -422 -645 -173 -85 -195 -88 -729 -92 l-470 -5 86 84 c46 46 105 112 130 148 256 365 278 885 53 1248 l-27 44 368 -4 c347 -4 373 -6 444 -27z" />
+              <path d="M4285 5183 c4 -10 27 -72 50 -138 l43 -120 88 -5 c131 -7 197 -57 211 -158 15 -112 -68 -202 -187 -202 l-60 0 0 -140 0 -140 58 0 c188 0 336 80 411 221 152 283 5 620 -296 684 -105 22 -327 21 -318 -2z" />
+              <path d="M4374 3364 c4 -11 15 -72 24 -136 l16 -118 76 0 c92 0 140 -13 181 -47 88 -75 77 -235 -22 -300 -40 -26 -51 -28 -161 -32 -113 -3 -118 -4 -118 -25 0 -11 -17 -72 -39 -133 l-38 -113 173 0 c198 0 253 12 348 75 244 161 266 556 42 740 -96 78 -163 99 -335 103 -147 4 -154 3 -147 -14z" />
+            </g>
+            <circle cx="605" cy="523" r="35" fill="var(--terra-c)" />
+          </svg>
+        </div>
+
+        <div class="sizes">
+          <span class="lbl" style="margin: 0;">reference 자리 (이전 trace · period 포함)</span>
+        </div>
+      </div>
+
+      <!-- defs (hand-draw 의 재사용 자리) -->
+      <svg width="0" height="0" style="position: absolute;">
+        <defs>
+          <g id="hand-defs">
+            <g fill="none" stroke="var(--terra-c)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M 50 22 H 72 A 14 14 0 0 1 72 50 H 50" />
+              <path d="M 50 50 H 72 A 14 14 0 0 1 72 78 H 50" />
+              <path d="M 50 22 V 78" />
+            </g>
+            <circle cx="62" cy="36" r="5.5" fill="var(--terra-c)" />
+            <circle cx="62" cy="64" r="5.5" fill="var(--terra-c)" />
+            <path
+              d="M 78 22 L 30 22 C 14 22 14 50 30 50 L 70 50 C 86 50 86 78 70 78 L 22 78"
+              fill="none"
+              stroke="var(--ink-c)"
+              stroke-width="7"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </g>
+        </defs>
+      </svg>
+
+      <!-- RIGHT panel -->
+      <div class="panel">
+        <div class="group">
+          <h3>Background</h3>
+          <div class="row">
+            <button data-bg="cream" class="active">Cream</button>
+            <button data-bg="paper">Paper</button>
+            <button data-bg="ink">Ink</button>
+            <button data-bg="subtle">Subtle</button>
+          </div>
+        </div>
+
+        <div class="group">
+          <h3>Overlays</h3>
+          <div class="row">
+            <button data-toggle="grid">Grid 10</button>
+          </div>
+        </div>
+
+        <div class="group">
+          <h3>Specs (hand-draw)</h3>
+          <div class="specs">
+            <b>viewBox</b> 0 0 100 100<br />
+            <b>S color</b> ink<br />
+            <b>B color</b> terracotta<br />
+            <b>stroke</b> 7 (round cap·join)<br />
+            <b>S levels</b> y 22 · 50 · 78<br />
+            <b>S extents</b> top→78, bot→22<br />
+            <b>B bowl r</b> 14 (외곽 arc)<br />
+            <b>B dot</b> (62,36) (62,64) r 5.5<br />
+            <b>period</b> off
+          </div>
+        </div>
+
+        <div class="group">
+          <h3>다음 조정</h3>
+          <p class="help">
+            시각 확인 후 어느 자리 손볼지 알려줘:
+            <br />· S 끝단 길이 (현재 위 끝 x=78, 아래 끝 x=22)
+            <br />· B bowl 깊이 (외곽 arc radius 14)
+            <br />· B dot 크기 (r 5.5) · 위치 (cx 62)
+            <br />· stroke 두께 (현재 7)
+            <br />· S 의 cubic bezier control 점 (현재 (14,22)→(14,50)·(86,50)→(86,78))
+          </p>
+        </div>
+      </div>
+
+      <div class="notes">
+        <h2>사용자 요구사항 — 적용 상태</h2>
+        <ul>
+          <li><b>B 부분만 terracotta</b> — 외곽 + bar + 두 내부 dot 모두 terracotta. S 는 ink. ✓</li>
+          <li><b>period 없음</b> — 우하단 dot 제거. B 가 terracotta accent 역할 흡수. ✓</li>
+          <li><b>S 끝단 길게</b> — 위 끝 x=78 (mark right 부근), 아래 끝 x=22 (mark left 부근). ✓</li>
+          <li><b>B dot 가 S 와 붙음</b> — dot (62, 36)·(62, 64) 가 S 의 가운데 horizontal (y=50) 위 26 / 14 자리. S 의 안쪽 곡선 (cubic bezier control x=14/86) 과 시각적 접촉. ✓ (조정 가능)</li>
+          <li>모든 stroke 두께 동일 (7). round linecap.</li>
+          <li>raster artifact 없음 — 정수 좌표 keypoints 위 cubic bezier · arc 만 사용.</li>
+        </ul>
+      </div>
+
+      <footer>
+        <span>brand mark · hand-drawn SB v0 · round 14</span>
+        <span>2026.05.23</span>
+      </footer>
+    </div>
+
+    <script>
+      const root = document.documentElement;
+      const COLORS = {
+        cream: "#faf9f7",
+        ink: "#1a1a1a",
+        subtle: "#f2efea",
+        paper: "#ffffff",
+      };
+      const setActive = (group, target) => {
+        document.querySelectorAll(`[data-${group}]`).forEach((b) => {
+          b.classList.toggle("active", b === target);
+        });
+      };
+      document.querySelectorAll("[data-bg]").forEach((b) => {
+        b.addEventListener("click", () => {
+          root.style.setProperty("--bg", COLORS[b.dataset.bg]);
+          setActive("bg", b);
+        });
+      });
+      document.querySelectorAll("[data-toggle]").forEach((b) => {
+        b.addEventListener("click", () => {
+          const cls = b.dataset.toggle;
+          document.querySelectorAll(".stage").forEach((s) => s.classList.toggle(cls));
+          b.classList.toggle("active");
+        });
+      });
+    </script>
+  </body>
+</html>

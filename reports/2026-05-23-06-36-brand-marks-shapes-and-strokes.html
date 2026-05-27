@@ -1,0 +1,507 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Brand Marks — Shapes & Strokes</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=JetBrains+Mono:wght@300;400;500&family=Inter:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      html { -webkit-font-smoothing: antialiased; text-rendering: geometricPrecision; }
+
+      :root {
+        --terra: oklch(0.56 0.165 30);
+        --ink: #1a1a1a;
+        --cream: #faf9f7;
+        --paper: #ffffff;
+        --bg: #f5f5f4;
+        --border: #d6d3d1;
+        --border-soft: #e7e5e4;
+        --muted: #78716c;
+        --faint: #a8a29e;
+      }
+
+      body {
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Inter", system-ui, sans-serif;
+        line-height: 1.5;
+        font-size: 14px;
+        padding: 56px 48px;
+      }
+      .page { max-width: 1400px; margin: 0 auto; }
+
+      header {
+        margin-bottom: 36px;
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        border-bottom: 1px solid var(--border);
+        padding-bottom: 24px;
+      }
+      header h1 { font-weight: 500; font-size: 16px; letter-spacing: -0.01em; }
+      header .meta {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 11px;
+        letter-spacing: 0.04em;
+        color: var(--muted);
+      }
+
+      /* ─── Anchor ─── */
+      .anchor {
+        background: var(--paper);
+        border: 1px solid var(--border);
+        padding: 32px 40px;
+        margin-bottom: 36px;
+        display: flex;
+        align-items: center;
+        gap: 32px;
+      }
+      .anchor .label {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 10px;
+        color: var(--muted);
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        margin-bottom: 10px;
+      }
+      .anchor .wm {
+        font-family: "Bricolage Grotesque", system-ui;
+        font-variation-settings: "opsz" 96, "wdth" 100;
+        font-weight: 800;
+        font-size: 44px;
+        letter-spacing: -0.045em;
+        line-height: 0.95;
+      }
+      .dot {
+        display: inline-block;
+        width: 0.2em;
+        height: 0.2em;
+        background: var(--terra);
+        border-radius: 50%;
+        margin-left: 0.03em;
+        vertical-align: baseline;
+      }
+      .anchor .note {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 10px;
+        line-height: 1.8;
+        color: var(--muted);
+        margin-left: auto;
+        text-align: right;
+      }
+
+      /* ─── Section ─── */
+      .section { margin-top: 48px; }
+      .section-title {
+        margin-bottom: 6px;
+        font-family: "Bricolage Grotesque", system-ui;
+        font-weight: 600;
+        font-size: 22px;
+        letter-spacing: -0.02em;
+      }
+      .section-desc {
+        margin-bottom: 20px;
+        font-size: 13px;
+        line-height: 1.6;
+        color: #57534e;
+        max-width: 680px;
+      }
+      .section-desc code {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 11.5px;
+        background: #ece9e4;
+        padding: 1px 6px;
+        border-radius: 3px;
+      }
+
+      /* ─── Grid ─── */
+      .mark-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 1px;
+        background: var(--border);
+        border: 1px solid var(--border);
+      }
+      .mark-cell {
+        background: var(--paper);
+        padding: 36px 24px 44px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+        position: relative;
+      }
+      .mark-cell .id {
+        position: absolute;
+        top: 12px;
+        left: 14px;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 10px;
+        color: var(--faint);
+        letter-spacing: 0.04em;
+      }
+      .mark-cell .name {
+        font-family: "Bricolage Grotesque", system-ui;
+        font-weight: 600;
+        font-size: 14px;
+        letter-spacing: -0.01em;
+        text-align: center;
+      }
+      .mark-cell .desc {
+        font-size: 12px;
+        line-height: 1.5;
+        color: #57534e;
+        text-align: center;
+        min-height: 36px;
+      }
+      .hero-mark {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        height: 116px;
+      }
+      .hero-mark svg { display: block; }
+      .mark-scales {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 16px;
+        padding-top: 16px;
+        border-top: 1px solid var(--border-soft);
+        width: 100%;
+      }
+      .mark-scales .s {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+      }
+      .mark-scales .s span {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 9px;
+        color: var(--faint);
+      }
+      .mark-scales .s svg { display: block; }
+
+      footer {
+        margin-top: 56px;
+        padding-top: 20px;
+        border-top: 1px solid var(--border);
+        display: flex;
+        justify-content: space-between;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 11px;
+        letter-spacing: 0.04em;
+        color: var(--muted);
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- ═══════ SYMBOL DEFINITIONS — 12 marks ═══════ -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <defs>
+
+        <!-- ╔═ A. Calligraphic — path 로 직접 그린 typo ═╗ -->
+
+        <!-- A1. Brush B — 3 strokes, 줄기 + 위 그릇 + 아래 그릇 -->
+        <symbol id="m-a1" viewBox="0 0 100 100">
+          <rect width="100" height="100" rx="24" fill="#1a1a1a" />
+          <g transform="translate(-3, 0)" fill="none" stroke-linecap="round" stroke-width="13">
+            <!-- stem -->
+            <path d="M40 18 L40 82" stroke="#faf9f7" />
+            <!-- top bowl -->
+            <path d="M40 18 A 18 16 0 0 1 40 50" stroke="#faf9f7" />
+            <!-- bottom bowl — terracotta -->
+            <path d="M40 50 A 22 17 0 0 1 40 82" stroke="oklch(0.56 0.165 30)" />
+          </g>
+        </symbol>
+
+        <!-- A2. Brush S — single flowing curve -->
+        <symbol id="m-a2" viewBox="0 0 100 100">
+          <rect width="100" height="100" rx="24" fill="#1a1a1a" />
+          <path d="M 68 24 C 30 24 30 50 50 50 C 70 50 70 76 32 76"
+                fill="none" stroke="#faf9f7" stroke-width="13" stroke-linecap="round" />
+          <circle cx="32" cy="76" r="6" fill="oklch(0.56 0.165 30)" />
+        </symbol>
+
+        <!-- A3. Enso — open brush circle -->
+        <symbol id="m-a3" viewBox="0 0 100 100">
+          <rect width="100" height="100" rx="24" fill="#1a1a1a" />
+          <path d="M 64 75.5 A 30 30 0 1 1 75.5 64"
+                fill="none" stroke="oklch(0.56 0.165 30)" stroke-width="11" stroke-linecap="round" />
+        </symbol>
+
+        <!-- A4. Brush b — 소문자 b, 줄기 + 한 그릇 -->
+        <symbol id="m-a4" viewBox="0 0 100 100">
+          <rect width="100" height="100" rx="24" fill="#1a1a1a" />
+          <g fill="none" stroke-linecap="round" stroke-width="12">
+            <path d="M38 16 L38 84" stroke="#faf9f7" />
+            <path d="M38 52 A 20 16 0 0 1 38 84" stroke="oklch(0.56 0.165 30)" />
+          </g>
+        </symbol>
+
+        <!-- ╔═ B. Geometric — 도형 ═╗ -->
+
+        <!-- B1. Triangle + counter dot -->
+        <symbol id="m-b1" viewBox="0 0 100 100">
+          <rect width="100" height="100" rx="24" fill="#1a1a1a" />
+          <polygon points="50,24 26,72 74,72" fill="#faf9f7" />
+          <circle cx="50" cy="56" r="7" fill="oklch(0.56 0.165 30)" />
+        </symbol>
+
+        <!-- B2. Concentric frame — square within square + dot -->
+        <symbol id="m-b2" viewBox="0 0 100 100">
+          <rect width="100" height="100" rx="24" fill="#1a1a1a" />
+          <rect x="22" y="22" width="56" height="56" rx="5" fill="none" stroke="#faf9f7" stroke-width="5" />
+          <circle cx="50" cy="50" r="9" fill="oklch(0.56 0.165 30)" />
+        </symbol>
+
+        <!-- B3. Trio — square + triangle + circle -->
+        <symbol id="m-b3" viewBox="0 0 100 100">
+          <rect width="100" height="100" rx="24" fill="#1a1a1a" />
+          <rect x="14" y="42" width="16" height="16" rx="2" fill="#faf9f7" />
+          <polygon points="50,42 41,58 59,58" fill="#faf9f7" />
+          <circle cx="78" cy="50" r="8" fill="oklch(0.56 0.165 30)" />
+        </symbol>
+
+        <!-- B4. Half-disc + line — dome on rail -->
+        <symbol id="m-b4" viewBox="0 0 100 100">
+          <rect width="100" height="100" rx="24" fill="#1a1a1a" />
+          <path d="M 30 54 A 20 18 0 0 1 70 54 Z" fill="#faf9f7" />
+          <rect x="24" y="60" width="52" height="6" rx="3" fill="oklch(0.56 0.165 30)" />
+        </symbol>
+
+        <!-- ╔═ C. Line / minimal — 선과 미니멀 ═╗ -->
+
+        <!-- C1. Baseline + period — long horizontal -->
+        <symbol id="m-c1" viewBox="0 0 100 100">
+          <rect width="100" height="100" rx="24" fill="#1a1a1a" />
+          <rect x="20" y="46" width="42" height="8" rx="4" fill="#faf9f7" />
+          <circle cx="72" cy="50" r="9" fill="oklch(0.56 0.165 30)" />
+        </symbol>
+
+        <!-- C2. Crosshair + dot -->
+        <symbol id="m-c2" viewBox="0 0 100 100">
+          <rect width="100" height="100" rx="24" fill="#1a1a1a" />
+          <rect x="14" y="48.5" width="72" height="3" rx="1.5" fill="#faf9f7" />
+          <rect x="48.5" y="14" width="3" height="72" rx="1.5" fill="#faf9f7" />
+          <circle cx="50" cy="50" r="9" fill="oklch(0.56 0.165 30)" />
+        </symbol>
+
+        <!-- C3. Period + stem — dot above long line -->
+        <symbol id="m-c3" viewBox="0 0 100 100">
+          <rect width="100" height="100" rx="24" fill="#1a1a1a" />
+          <circle cx="50" cy="22" r="8" fill="oklch(0.56 0.165 30)" />
+          <rect x="46" y="36" width="8" height="50" rx="4" fill="#faf9f7" />
+        </symbol>
+
+        <!-- C4. Pure period — confident dot -->
+        <symbol id="m-c4" viewBox="0 0 100 100">
+          <rect width="100" height="100" rx="24" fill="#1a1a1a" />
+          <circle cx="50" cy="50" r="18" fill="oklch(0.56 0.165 30)" />
+        </symbol>
+
+      </defs>
+    </svg>
+
+    <div class="page">
+      <header>
+        <h1>brand marks — shapes &amp; strokes</h1>
+        <div class="meta">2026.05.23 · 12 concepts · path-built typo + geometric + line</div>
+      </header>
+
+      <!-- ─── Anchor ─── -->
+      <div class="anchor">
+        <div>
+          <div class="label">Confirmed wordmark · parent</div>
+          <div class="wm">Studio Baeks<span class="dot"></span></div>
+        </div>
+        <div class="note">
+          black rounded sq · cream form · terracotta accent<br />
+          no font glyphs in marks — SVG paths only
+        </div>
+      </div>
+
+      <!-- ═══════════════════════ A. Calligraphic ═══════════════════════ -->
+      <section class="section">
+        <h2 class="section-title">A. Calligraphic — SVG path 로 그린 typo</h2>
+        <p class="section-desc">
+          폰트 안 쓰고 <code>&lt;path&gt;</code> stroke 로 글자 모양을 직접 그린다 —
+          줄기·그릇·곡선이 붓 자국처럼. <code>stroke-linecap: round</code> 로 끝이
+          둥근 brush feel.
+        </p>
+        <div class="mark-grid">
+          <div class="mark-cell">
+            <span class="id">A1</span>
+            <div class="hero-mark"><svg width="108" height="108"><use href="#m-a1"/></svg></div>
+            <div class="name">Brush B</div>
+            <div class="desc">3 stroke — 줄기 + 위 그릇 + 아래 그릇(terra)</div>
+            <div class="mark-scales">
+              <div class="s"><svg width="48" height="48"><use href="#m-a1"/></svg><span>48</span></div>
+              <div class="s"><svg width="32" height="32"><use href="#m-a1"/></svg><span>32</span></div>
+              <div class="s"><svg width="16" height="16"><use href="#m-a1"/></svg><span>16</span></div>
+            </div>
+          </div>
+          <div class="mark-cell">
+            <span class="id">A2</span>
+            <div class="hero-mark"><svg width="108" height="108"><use href="#m-a2"/></svg></div>
+            <div class="name">Brush S</div>
+            <div class="desc">한 줄기 cubic bezier 곡선 + 끝점 terra 마침표</div>
+            <div class="mark-scales">
+              <div class="s"><svg width="48" height="48"><use href="#m-a2"/></svg><span>48</span></div>
+              <div class="s"><svg width="32" height="32"><use href="#m-a2"/></svg><span>32</span></div>
+              <div class="s"><svg width="16" height="16"><use href="#m-a2"/></svg><span>16</span></div>
+            </div>
+          </div>
+          <div class="mark-cell">
+            <span class="id">A3</span>
+            <div class="hero-mark"><svg width="108" height="108"><use href="#m-a3"/></svg></div>
+            <div class="name">Enso</div>
+            <div class="desc">한 호흡 brush 원 — 살짝 열린 자리. 선·禪</div>
+            <div class="mark-scales">
+              <div class="s"><svg width="48" height="48"><use href="#m-a3"/></svg><span>48</span></div>
+              <div class="s"><svg width="32" height="32"><use href="#m-a3"/></svg><span>32</span></div>
+              <div class="s"><svg width="16" height="16"><use href="#m-a3"/></svg><span>16</span></div>
+            </div>
+          </div>
+          <div class="mark-cell">
+            <span class="id">A4</span>
+            <div class="hero-mark"><svg width="108" height="108"><use href="#m-a4"/></svg></div>
+            <div class="name">Brush b</div>
+            <div class="desc">소문자 b — 긴 줄기 + 한 그릇(terra)</div>
+            <div class="mark-scales">
+              <div class="s"><svg width="48" height="48"><use href="#m-a4"/></svg><span>48</span></div>
+              <div class="s"><svg width="32" height="32"><use href="#m-a4"/></svg><span>32</span></div>
+              <div class="s"><svg width="16" height="16"><use href="#m-a4"/></svg><span>16</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═══════════════════════ B. Geometric ═══════════════════════ -->
+      <section class="section">
+        <h2 class="section-title">B. Geometric — 도형</h2>
+        <p class="section-desc">
+          세모·네모·원의 합. 글자 없음. 형태 자체가 마크. terra accent 는 하나만.
+        </p>
+        <div class="mark-grid">
+          <div class="mark-cell">
+            <span class="id">B1</span>
+            <div class="hero-mark"><svg width="108" height="108"><use href="#m-b1"/></svg></div>
+            <div class="name">Triangle</div>
+            <div class="desc">크림 삼각 + 내부 terra 점. 'eye'</div>
+            <div class="mark-scales">
+              <div class="s"><svg width="48" height="48"><use href="#m-b1"/></svg><span>48</span></div>
+              <div class="s"><svg width="32" height="32"><use href="#m-b1"/></svg><span>32</span></div>
+              <div class="s"><svg width="16" height="16"><use href="#m-b1"/></svg><span>16</span></div>
+            </div>
+          </div>
+          <div class="mark-cell">
+            <span class="id">B2</span>
+            <div class="hero-mark"><svg width="108" height="108"><use href="#m-b2"/></svg></div>
+            <div class="name">Frame</div>
+            <div class="desc">사각 외곽선 + 중심 terra 점. 액자 + 마침표</div>
+            <div class="mark-scales">
+              <div class="s"><svg width="48" height="48"><use href="#m-b2"/></svg><span>48</span></div>
+              <div class="s"><svg width="32" height="32"><use href="#m-b2"/></svg><span>32</span></div>
+              <div class="s"><svg width="16" height="16"><use href="#m-b2"/></svg><span>16</span></div>
+            </div>
+          </div>
+          <div class="mark-cell">
+            <span class="id">B3</span>
+            <div class="hero-mark"><svg width="108" height="108"><use href="#m-b3"/></svg></div>
+            <div class="name">Trio</div>
+            <div class="desc">네모·세모·원 가로 한 줄. 원이 terra</div>
+            <div class="mark-scales">
+              <div class="s"><svg width="48" height="48"><use href="#m-b3"/></svg><span>48</span></div>
+              <div class="s"><svg width="32" height="32"><use href="#m-b3"/></svg><span>32</span></div>
+              <div class="s"><svg width="16" height="16"><use href="#m-b3"/></svg><span>16</span></div>
+            </div>
+          </div>
+          <div class="mark-cell">
+            <span class="id">B4</span>
+            <div class="hero-mark"><svg width="108" height="108"><use href="#m-b4"/></svg></div>
+            <div class="name">Half-disc</div>
+            <div class="desc">크림 돔 + terra 가로 막대. 일출 · 지평선</div>
+            <div class="mark-scales">
+              <div class="s"><svg width="48" height="48"><use href="#m-b4"/></svg><span>48</span></div>
+              <div class="s"><svg width="32" height="32"><use href="#m-b4"/></svg><span>32</span></div>
+              <div class="s"><svg width="16" height="16"><use href="#m-b4"/></svg><span>16</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═══════════════════════ C. Line / minimal ═══════════════════════ -->
+      <section class="section">
+        <h2 class="section-title">C. Line · Minimal — 선과 환원</h2>
+        <p class="section-desc">
+          긴 선 + 마침표 한 점. 워드마크의 baseline · period 만 남긴 환원형. 마지막
+          C4 는 점 하나 — 가장 적은 정보로 가장 큰 자리.
+        </p>
+        <div class="mark-grid">
+          <div class="mark-cell">
+            <span class="id">C1</span>
+            <div class="hero-mark"><svg width="108" height="108"><use href="#m-c1"/></svg></div>
+            <div class="name">Baseline</div>
+            <div class="desc">긴 크림 가로선 + 끝에 terra 점. 워드마크 환원</div>
+            <div class="mark-scales">
+              <div class="s"><svg width="48" height="48"><use href="#m-c1"/></svg><span>48</span></div>
+              <div class="s"><svg width="32" height="32"><use href="#m-c1"/></svg><span>32</span></div>
+              <div class="s"><svg width="16" height="16"><use href="#m-c1"/></svg><span>16</span></div>
+            </div>
+          </div>
+          <div class="mark-cell">
+            <span class="id">C2</span>
+            <div class="hero-mark"><svg width="108" height="108"><use href="#m-c2"/></svg></div>
+            <div class="name">Crosshair</div>
+            <div class="desc">얇은 두 선 교차 + 중심 terra 점. registration</div>
+            <div class="mark-scales">
+              <div class="s"><svg width="48" height="48"><use href="#m-c2"/></svg><span>48</span></div>
+              <div class="s"><svg width="32" height="32"><use href="#m-c2"/></svg><span>32</span></div>
+              <div class="s"><svg width="16" height="16"><use href="#m-c2"/></svg><span>16</span></div>
+            </div>
+          </div>
+          <div class="mark-cell">
+            <span class="id">C3</span>
+            <div class="hero-mark"><svg width="108" height="108"><use href="#m-c3"/></svg></div>
+            <div class="name">Period + Stem</div>
+            <div class="desc">위 terra 점 + 아래 긴 세로선. 핀 · 깃대</div>
+            <div class="mark-scales">
+              <div class="s"><svg width="48" height="48"><use href="#m-c3"/></svg><span>48</span></div>
+              <div class="s"><svg width="32" height="32"><use href="#m-c3"/></svg><span>32</span></div>
+              <div class="s"><svg width="16" height="16"><use href="#m-c3"/></svg><span>16</span></div>
+            </div>
+          </div>
+          <div class="mark-cell">
+            <span class="id">C4</span>
+            <div class="hero-mark"><svg width="108" height="108"><use href="#m-c4"/></svg></div>
+            <div class="name">Pure Period</div>
+            <div class="desc">terra 점 하나. 워드마크 마침표 그대로</div>
+            <div class="mark-scales">
+              <div class="s"><svg width="48" height="48"><use href="#m-c4"/></svg><span>48</span></div>
+              <div class="s"><svg width="32" height="32"><use href="#m-c4"/></svg><span>32</span></div>
+              <div class="s"><svg width="16" height="16"><use href="#m-c4"/></svg><span>16</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer>
+        <span>brand marks · shapes &amp; strokes</span>
+        <span>2026.05.23 — round 10</span>
+      </footer>
+    </div>
+  </body>
+</html>

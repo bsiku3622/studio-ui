@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Studio UI — 한글 Pretendard 확정 후, display 갈래</title>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700;12..96,800&display=swap" />
+
+<style>
+  :root{
+    --bg:#faf9f7; --fg:#1a1a1a; --fg-muted:#8a8580; --border:#e5e1da;
+    --terracotta-500:oklch(0.56 0.165 30);
+    --sans:'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    --dark-bg:#1a1a1a; --dark-elev:#242424; --lime:#cdee5a;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{font-size:16px}
+  body{background:var(--dark-bg);color:#ede8e0;font-family:var(--sans);font-size:13px;line-height:1.5;-webkit-font-smoothing:antialiased}
+
+  .doc-head{max-width:1180px;margin:0 auto;padding:64px 48px 36px}
+  .doc-kicker{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#9b918a;margin-bottom:14px}
+  .doc-title{font-size:clamp(1.75rem,3vw,2.25rem);font-weight:700;letter-spacing:-.02em;line-height:1.2}
+  .doc-sub{margin-top:14px;max-width:66ch;color:#9b918a;font-size:14px;line-height:1.65}
+  .doc-sub b{color:#ede8e0;font-weight:600}
+
+  .panel{max-width:1180px;margin:0 auto 28px;border:1px solid #2c2c2c;border-radius:14px;overflow:hidden;background:var(--dark-elev)}
+  .panel__bar{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;padding:18px 32px;border-bottom:1px solid #2c2c2c;background:#1f1f1f}
+  .panel__id{font-size:12px;font-weight:700;letter-spacing:.04em;color:var(--lime);background:rgba(205,238,90,.08);padding:4px 11px;border-radius:6px}
+  .panel__name{font-size:15px;font-weight:600;color:#ede8e0}
+  .panel__meta{font-size:12px;color:#9b918a;margin-left:auto;text-align:right;line-height:1.55;max-width:54ch}
+  .panel__meta b{color:#d6cfc4}
+
+  .stage{background:var(--bg);color:var(--fg);padding:80px 64px}
+  .overline{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--fg-muted);margin-bottom:28px}
+
+  .display{line-height:1.04;font-size:clamp(3rem,9vw,7rem);margin:0}
+  .display .pop{color:var(--terracotta-500)}
+  .lede{margin:36px 0 0;max-width:60ch;font-size:14px;line-height:1.7;color:var(--fg)}
+
+  .ladder{margin-top:44px;border-top:1px solid var(--border);padding-top:30px;display:flex;flex-direction:column;gap:20px}
+  .ladder small{display:block;font-size:11px;font-weight:600;letter-spacing:.06em;color:var(--fg-muted);margin-bottom:5px;text-transform:uppercase}
+  .ladder .h2{font-size:clamp(1.25rem,2.5vw,1.5rem);font-weight:700;letter-spacing:-.015em}
+  .ladder .h3{font-size:clamp(1.125rem,2vw,1.25rem);font-weight:600}
+  .cta{display:inline-flex;align-items:center;gap:8px;margin-top:40px;font-size:13px;font-weight:500;height:36px;padding:0 18px;border-radius:6px;border:none;cursor:pointer;background:var(--terracotta-500);color:#fff}
+
+  /* V1 — Pretendard, 거대 + THIN + tight tracking (editorial by restraint) */
+  .v1 .display{font-weight:300;letter-spacing:-.02em}
+  .v1 .ladder .h1{font-size:clamp(1.75rem,4vw,2.75rem);font-weight:300;letter-spacing:-.02em;line-height:1.15}
+
+  /* V2 — Pretendard, 거대 + HEAVY + 강한 음수 tracking (masthead impact) */
+  .v2 .display{font-weight:800;letter-spacing:-.04em}
+  .v2 .ladder .h1{font-size:clamp(1.75rem,4vw,2.75rem);font-weight:800;letter-spacing:-.03em;line-height:1.1}
+
+  /* V3 — 영문 distinctive non-serif(Bricolage) + 한글 Pretendard (dual sans) */
+  .v3 .display{font-family:'Bricolage Grotesque',var(--sans);font-weight:800;letter-spacing:-.02em;font-optical-sizing:auto}
+  .v3 .display .kr{font-family:var(--sans);font-weight:700}
+  .v3 .ladder .h1{font-family:'Bricolage Grotesque',var(--sans);font-size:clamp(1.75rem,4vw,2.75rem);font-weight:700;line-height:1.12}
+  .v3 .ladder .h1 .kr{font-family:var(--sans)}
+
+  .foot{max-width:1180px;margin:48px auto 80px;padding:0 48px;color:#7c736b;font-size:12px;line-height:1.7}
+  .foot code{font-family:'JetBrains Mono','SF Mono',Menlo,monospace;font-size:11px;color:#9b918a;background:#1f1f1f;padding:2px 6px;border-radius:4px}
+  .foot b{color:#d6cfc4}
+</style>
+</head>
+<body>
+
+  <div class="doc-head">
+    <div class="doc-kicker">Studio UI · 2026-05-17 · 탐색용 (시스템 미반영)</div>
+    <h1 class="doc-title">한글=Pretendard · serif 폐기 후, display 갈래 3</h1>
+    <p class="doc-sub">
+      확정: <b>거대 스케일</b> · <b>display 한글 = Pretendard</b> · <b>serif 폐기</b>.
+      남은 질문은 face 가 아니라 <b>editorial 을 무엇이 만드는가</b>. 한글 줄("Cream과…")이
+      세 갈래 모두 Pretendard 로 자연스럽게 붙는지 확인. body·h2·h3 는 항상 Pretendard.
+      V1·V2 = 폰트 1 개(최소 선택 최고 순도), V3 = 영문만 distinctive face(폰트 1 추가, dual sans).
+    </p>
+  </div>
+
+  <section class="panel v1">
+    <div class="panel__bar">
+      <span class="panel__id">V1 · Pretendard Thin</span>
+      <span class="panel__name">거대 + Light(300) + tight</span>
+      <span class="panel__meta">B(Gmarket Light)가 가독성으로 탈락했던 그 “얇은 거대” 무브를, <b>가독성 좋은 Pretendard</b>로. 절제된 editorial. 폰트 1 개.</span>
+    </div>
+    <div class="stage">
+      <div class="overline">Studio Baeks — Design System</div>
+      <h2 class="display">Editorial breathing, <span class="pop">한 호흡으로</span></h2>
+      <p class="lede">Cream과 neutral dark, 두 톤의 약속. 8 색 팔레트가 적게, 결정적으로 등장한다. 본문은 Pretendard 13px Notion 인격을 유지한다.</p>
+      <div class="ladder">
+        <div><small>h1</small><div class="h1">Cream과 neutral dark, 두 톤의 약속</div></div>
+        <div><small>h2 (Pretendard)</small><div class="h2">8 색 팔레트가 적게, 결정적으로</div></div>
+        <div><small>h3 (Pretendard)</small><div class="h3">Perceptual lightness, hand-tuned OKLCH</div></div>
+      </div>
+      <button class="cta">시작하기 →</button>
+    </div>
+  </section>
+
+  <section class="panel v2">
+    <div class="panel__bar">
+      <span class="panel__id">V2 · Pretendard Heavy</span>
+      <span class="panel__name">거대 + Extrabold(800) + 강한 음수 tracking</span>
+      <span class="panel__meta">잡지 masthead 임팩트. 면도날 음수 자간으로 큰 글자 호흡 압축. 가장 단단·현대. 폰트 1 개, 시스템 순도 최고.</span>
+    </div>
+    <div class="stage">
+      <div class="overline">Studio Baeks — Design System</div>
+      <h2 class="display">Editorial breathing, <span class="pop">한 호흡으로</span></h2>
+      <p class="lede">Cream과 neutral dark, 두 톤의 약속. 8 색 팔레트가 적게, 결정적으로 등장한다. 본문은 Pretendard 13px Notion 인격을 유지한다.</p>
+      <div class="ladder">
+        <div><small>h1</small><div class="h1">Cream과 neutral dark, 두 톤의 약속</div></div>
+        <div><small>h2 (Pretendard)</small><div class="h2">8 색 팔레트가 적게, 결정적으로</div></div>
+        <div><small>h3 (Pretendard)</small><div class="h3">Perceptual lightness, hand-tuned OKLCH</div></div>
+      </div>
+      <button class="cta">시작하기 →</button>
+    </div>
+  </section>
+
+  <section class="panel v3">
+    <div class="panel__bar">
+      <span class="panel__id">V3 · Bricolage + Pretendard</span>
+      <span class="panel__name">영문 distinctive sans + 한글 Pretendard</span>
+      <span class="panel__meta">영문만 인격 있는 현대 grotesque, 한글은 Pretendard. serif 와 달리 <b>sans+sans 라 이중 인격이 덜 튄다</b>. 폰트 1 추가.</span>
+    </div>
+    <div class="stage">
+      <div class="overline">Studio Baeks — Design System</div>
+      <h2 class="display">Editorial breathing, <span class="kr pop">한 호흡으로</span></h2>
+      <p class="lede">Cream과 neutral dark, 두 톤의 약속. 8 색 팔레트가 적게, 결정적으로 등장한다. 본문은 Pretendard 13px Notion 인격을 유지한다.</p>
+      <div class="ladder">
+        <div><small>h1</small><div class="h1">Cream과 neutral dark, <span class="kr">두 톤의 약속</span></div></div>
+        <div><small>h2 (Pretendard)</small><div class="h2">8 색 팔레트가 적게, 결정적으로</div></div>
+        <div><small>h3 (Pretendard)</small><div class="h3">Perceptual lightness, hand-tuned OKLCH</div></div>
+      </div>
+      <button class="cta">시작하기 →</button>
+    </div>
+  </section>
+
+  <p class="foot">
+    파일: <code>reports/2026-05-17-display-pretendard-giant.html</code> · 탐색용 — 시스템 미반영.
+    V1/V2 는 <b>새 폰트 0</b> (Pretendard treatment 만 — `TEXT_VALUES` 변경으로 끝). V3 는 영문 face 1 추가(`fontTokens` 확장).
+    셋 다 한글 display 는 Pretendard. 방향 정해지면 시스템 작업 착수.
+  </p>
+
+</body>
+</html>

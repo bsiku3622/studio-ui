@@ -1,0 +1,592 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Studio UI — Finalist Variants</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=JetBrains+Mono:wght@300;400;500&family=Inter:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html {
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        text-rendering: geometricPrecision;
+      }
+
+      body {
+        background: #f5f5f4;
+        color: #1a1a1a;
+        font-family: "Inter", system-ui, sans-serif;
+        line-height: 1.5;
+        font-size: 14px;
+        padding: 64px 48px;
+      }
+
+      .page {
+        max-width: 1400px;
+        margin: 0 auto;
+      }
+
+      header {
+        margin-bottom: 32px;
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        border-bottom: 1px solid #d6d3d1;
+        padding-bottom: 24px;
+      }
+
+      header h1 {
+        font-family: "Inter", system-ui;
+        font-weight: 500;
+        font-size: 16px;
+        letter-spacing: -0.01em;
+      }
+
+      header .meta {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 11px;
+        letter-spacing: 0.04em;
+        color: #78716c;
+      }
+
+      /* ─────────── Anchor — confirmed Studio Baeks ─────────── */
+      .anchor {
+        background: #ffffff;
+        border: 1px solid #d6d3d1;
+        padding: 48px;
+        margin-bottom: 56px;
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 32px;
+        align-items: center;
+      }
+      .anchor .label {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 10px;
+        color: #78716c;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        margin-bottom: 12px;
+      }
+      .anchor .mark {
+        font-family: "Bricolage Grotesque", system-ui;
+        font-variation-settings: "opsz" 96, "wdth" 100, "wght" 800;
+        font-size: 56px;
+        letter-spacing: -0.045em;
+        line-height: 0.95;
+      }
+      .anchor .mark .dot {
+        color: #c7553a;
+      }
+      .anchor .note {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 10px;
+        color: #78716c;
+        letter-spacing: 0.04em;
+        text-align: right;
+        line-height: 1.7;
+      }
+
+      /* ─────────── Section ─────────── */
+      .section-title {
+        margin-top: 56px;
+        margin-bottom: 8px;
+        font-family: "Bricolage Grotesque", system-ui;
+        font-variation-settings: "opsz" 48, "wght" 500;
+        font-size: 22px;
+        letter-spacing: -0.015em;
+        color: #1a1a1a;
+      }
+      .section-desc {
+        margin-bottom: 24px;
+        font-size: 13px;
+        color: #57534e;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1px;
+        background: #d6d3d1;
+        border: 1px solid #d6d3d1;
+      }
+
+      .cell {
+        background: #ffffff;
+        padding: 64px 48px 56px;
+        display: flex;
+        flex-direction: column;
+        gap: 32px;
+        min-height: 360px;
+        position: relative;
+      }
+
+      .cell-id {
+        position: absolute;
+        top: 16px;
+        left: 16px;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 10px;
+        color: #a8a29e;
+        letter-spacing: 0.04em;
+      }
+
+      .cell-tag {
+        position: absolute;
+        bottom: 16px;
+        left: 16px;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 10px;
+        color: #78716c;
+        letter-spacing: 0.04em;
+      }
+
+      .cell-spec {
+        position: absolute;
+        bottom: 16px;
+        right: 16px;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 10px;
+        color: #a8a29e;
+        letter-spacing: 0.02em;
+      }
+
+      .mark-hero {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+      }
+
+      .sizes {
+        display: flex;
+        align-items: center;
+        gap: 32px;
+        padding-top: 16px;
+        border-top: 1px solid #e7e5e4;
+      }
+      .size {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+      }
+      .size-label {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 9px;
+        color: #a8a29e;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+      }
+
+      /* ─────────── Base DNA ─────────── */
+      .dot {
+        color: #c7553a;
+      }
+
+      .br { display: block; }
+
+      /* ─────────── 01 variants — Studio weight ─────────── */
+      .v01 {
+        font-family: "Bricolage Grotesque", system-ui;
+        font-variation-settings: "opsz" 96, "wdth" 100;
+        font-size: 56px;
+        letter-spacing: -0.045em;
+        line-height: 0.95;
+        color: #1a1a1a;
+      }
+      .v01 .studio { font-variation-settings: "opsz" 96, "wdth" 100, "wght" var(--w-studio, 800); }
+      .v01 .ui     { font-variation-settings: "opsz" 96, "wdth" 100, "wght" 800; }
+
+      .v01-nav {
+        font-family: "Bricolage Grotesque", system-ui;
+        font-variation-settings: "opsz" 36, "wdth" 100;
+        font-size: 22px;
+        letter-spacing: -0.035em;
+        line-height: 1;
+        color: #1a1a1a;
+      }
+      .v01-nav .studio { font-variation-settings: "opsz" 36, "wdth" 100, "wght" var(--w-studio, 800); }
+      .v01-nav .ui     { font-variation-settings: "opsz" 36, "wdth" 100, "wght" 800; }
+
+      .v01-fav {
+        font-family: "Bricolage Grotesque", system-ui;
+        font-variation-settings: "opsz" 24, "wdth" 100, "wght" 800;
+        font-size: 16px;
+        letter-spacing: -0.04em;
+        color: #1a1a1a;
+        line-height: 1;
+      }
+
+      /* Per-cell Studio weight override */
+      .v01-A { --w-studio: 800; }
+      .v01-B { --w-studio: 600; }
+      .v01-C { --w-studio: 450; }
+      .v01-D { --w-studio: 300; }
+
+      /* ─────────── 08 variants — npm style ─────────── */
+      .v08 {
+        font-family: "Bricolage Grotesque", system-ui;
+        font-variation-settings: "opsz" 72, "wdth" 100, "wght" 800;
+        font-size: 36px;
+        letter-spacing: -0.035em;
+        line-height: 1;
+        color: #1a1a1a;
+        text-transform: lowercase;
+      }
+      .v08 .scope { color: #a8a29e; }
+      .v08 .slash { color: #a8a29e; }
+
+      .v08-stack {
+        font-family: "Bricolage Grotesque", system-ui;
+        font-variation-settings: "opsz" 72, "wdth" 100, "wght" 800;
+        font-size: 38px;
+        letter-spacing: -0.04em;
+        line-height: 0.92;
+        color: #1a1a1a;
+        text-transform: lowercase;
+      }
+      .v08-stack .scope { color: #a8a29e; }
+      .v08-stack .slash { color: #a8a29e; }
+
+      .v08-nav {
+        font-family: "Bricolage Grotesque", system-ui;
+        font-variation-settings: "opsz" 36, "wdth" 100, "wght" 800;
+        font-size: 14px;
+        letter-spacing: -0.03em;
+        line-height: 1;
+        text-transform: lowercase;
+        color: #1a1a1a;
+      }
+      .v08-nav .scope { color: #a8a29e; }
+      .v08-nav .slash { color: #a8a29e; }
+
+      .v08-fav {
+        font-family: "Bricolage Grotesque", system-ui;
+        font-variation-settings: "opsz" 24, "wdth" 100, "wght" 800;
+        font-size: 14px;
+        letter-spacing: -0.04em;
+        color: #1a1a1a;
+        line-height: 1;
+        text-transform: lowercase;
+      }
+
+      footer {
+        margin-top: 64px;
+        padding-top: 24px;
+        border-top: 1px solid #d6d3d1;
+        display: flex;
+        justify-content: space-between;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 11px;
+        letter-spacing: 0.04em;
+        color: #78716c;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="page">
+      <header>
+        <h1>studio ui — finalist variants</h1>
+        <div class="meta">2026.05.23 · concept 01 (weight) + 08 (npm) variants</div>
+      </header>
+
+      <!-- ═══════════════════════ Anchor ═══════════════════════ -->
+      <div class="anchor">
+        <div>
+          <div class="label">CONFIRMED · Studio Baeks</div>
+          <div class="mark">Studio Baeks<span class="dot">.</span></div>
+        </div>
+        <div class="note">
+          Bricolage 800 · opsz 96 · wdth 100<br />
+          letter-spacing −0.045em · terracotta period
+        </div>
+      </div>
+
+      <!-- ═══════════════════════ I. Concept 01 — Studio weight variants ═══════════════════════ -->
+      <div class="section-title">I. Concept 01 — Studio 자리 weight 변주</div>
+      <div class="section-desc">
+        UI 는 wght 800 고정. Studio 의 weight 만 4 단계로 비교. 800 (baseline) → 300 (light contrast).
+      </div>
+      <div class="grid">
+        <!-- 01.A — both 800 baseline -->
+        <div class="cell">
+          <span class="cell-id">01.A</span>
+          <div class="mark-hero">
+            <div class="v01 v01-A">
+              <span class="studio">Studio </span><span class="ui">UI</span><span class="dot">.</span>
+            </div>
+          </div>
+          <div class="sizes">
+            <div class="size">
+              <span class="size-label">Navbar · 48px</span>
+              <div class="v01-nav v01-A">
+                <span class="studio">Studio </span><span class="ui">UI</span><span class="dot">.</span>
+              </div>
+            </div>
+            <div class="size">
+              <span class="size-label">Favicon · 24px</span>
+              <div class="v01-fav">UI<span class="dot">.</span></div>
+            </div>
+          </div>
+          <span class="cell-tag">baseline · both 800</span>
+          <span class="cell-spec">studio 800 / ui 800</span>
+        </div>
+
+        <!-- 01.B — Studio 600 -->
+        <div class="cell">
+          <span class="cell-id">01.B</span>
+          <div class="mark-hero">
+            <div class="v01 v01-B">
+              <span class="studio">Studio </span><span class="ui">UI</span><span class="dot">.</span>
+            </div>
+          </div>
+          <div class="sizes">
+            <div class="size">
+              <span class="size-label">Navbar · 48px</span>
+              <div class="v01-nav v01-B">
+                <span class="studio">Studio </span><span class="ui">UI</span><span class="dot">.</span>
+              </div>
+            </div>
+            <div class="size">
+              <span class="size-label">Favicon · 24px</span>
+              <div class="v01-fav">UI<span class="dot">.</span></div>
+            </div>
+          </div>
+          <span class="cell-tag">subtle contrast</span>
+          <span class="cell-spec">studio 600 / ui 800</span>
+        </div>
+
+        <!-- 01.C — Studio 450 -->
+        <div class="cell">
+          <span class="cell-id">01.C</span>
+          <div class="mark-hero">
+            <div class="v01 v01-C">
+              <span class="studio">Studio </span><span class="ui">UI</span><span class="dot">.</span>
+            </div>
+          </div>
+          <div class="sizes">
+            <div class="size">
+              <span class="size-label">Navbar · 48px</span>
+              <div class="v01-nav v01-C">
+                <span class="studio">Studio </span><span class="ui">UI</span><span class="dot">.</span>
+              </div>
+            </div>
+            <div class="size">
+              <span class="size-label">Favicon · 24px</span>
+              <div class="v01-fav">UI<span class="dot">.</span></div>
+            </div>
+          </div>
+          <span class="cell-tag">moderate contrast</span>
+          <span class="cell-spec">studio 450 / ui 800</span>
+        </div>
+
+        <!-- 01.D — Studio 300 -->
+        <div class="cell">
+          <span class="cell-id">01.D</span>
+          <div class="mark-hero">
+            <div class="v01 v01-D">
+              <span class="studio">Studio </span><span class="ui">UI</span><span class="dot">.</span>
+            </div>
+          </div>
+          <div class="sizes">
+            <div class="size">
+              <span class="size-label">Navbar · 48px</span>
+              <div class="v01-nav v01-D">
+                <span class="studio">Studio </span><span class="ui">UI</span><span class="dot">.</span>
+              </div>
+            </div>
+            <div class="size">
+              <span class="size-label">Favicon · 24px</span>
+              <div class="v01-fav">UI<span class="dot">.</span></div>
+            </div>
+          </div>
+          <span class="cell-tag">strong contrast</span>
+          <span class="cell-spec">studio 300 / ui 800</span>
+        </div>
+      </div>
+
+      <!-- ═══════════════════════ II. Concept 08 — npm package style variants ═══════════════════════ -->
+      <div class="section-title">II. Concept 08 — npm style 변주 (줄바꿈 · weight)</div>
+      <div class="section-desc">
+        @studio-baeks/studio-ui. 라인 구조 + 스코프/패키지 weight 처리 비교. 회색 scope · slash 는 모두 공통.
+      </div>
+      <div class="grid">
+        <!-- 08.A — single line -->
+        <div class="cell">
+          <span class="cell-id">08.A</span>
+          <div class="mark-hero">
+            <div class="v08">
+              <span class="scope">@studio-baeks</span><span class="slash">/</span>studio-ui<span class="dot">.</span>
+            </div>
+          </div>
+          <div class="sizes">
+            <div class="size">
+              <span class="size-label">Navbar · 48px</span>
+              <div class="v08-nav">
+                <span class="scope">@studio-baeks</span><span class="slash">/</span>studio-ui<span class="dot">.</span>
+              </div>
+            </div>
+            <div class="size">
+              <span class="size-label">Favicon · 24px</span>
+              <div class="v08-fav">/ui<span class="dot">.</span></div>
+            </div>
+          </div>
+          <span class="cell-tag">single line</span>
+          <span class="cell-spec">all on one row</span>
+        </div>
+
+        <!-- 08.B — break after slash -->
+        <div class="cell">
+          <span class="cell-id">08.B</span>
+          <div class="mark-hero">
+            <div class="v08-stack">
+              <div><span class="scope">@studio-baeks</span><span class="slash">/</span></div>
+              <div>studio-ui<span class="dot">.</span></div>
+            </div>
+          </div>
+          <div class="sizes">
+            <div class="size">
+              <span class="size-label">Navbar · 48px</span>
+              <div class="v08-nav">
+                <div><span class="scope">@studio-baeks</span><span class="slash">/</span></div>
+                <div>studio-ui<span class="dot">.</span></div>
+              </div>
+            </div>
+            <div class="size">
+              <span class="size-label">Favicon · 24px</span>
+              <div class="v08-fav">/ui<span class="dot">.</span></div>
+            </div>
+          </div>
+          <span class="cell-tag">break after slash</span>
+          <span class="cell-spec">scope above · package below</span>
+        </div>
+
+        <!-- 08.C — break before slash -->
+        <div class="cell">
+          <span class="cell-id">08.C</span>
+          <div class="mark-hero">
+            <div class="v08-stack">
+              <div><span class="scope">@studio-baeks</span></div>
+              <div><span class="slash">/</span>studio-ui<span class="dot">.</span></div>
+            </div>
+          </div>
+          <div class="sizes">
+            <div class="size">
+              <span class="size-label">Navbar · 48px</span>
+              <div class="v08-nav">
+                <div><span class="scope">@studio-baeks</span></div>
+                <div><span class="slash">/</span>studio-ui<span class="dot">.</span></div>
+              </div>
+            </div>
+            <div class="size">
+              <span class="size-label">Favicon · 24px</span>
+              <div class="v08-fav">/ui<span class="dot">.</span></div>
+            </div>
+          </div>
+          <span class="cell-tag">break before slash</span>
+          <span class="cell-spec">slash leads package line</span>
+        </div>
+
+        <!-- 08.D — scope smaller -->
+        <div class="cell">
+          <span class="cell-id">08.D</span>
+          <div class="mark-hero">
+            <div style="display: flex; flex-direction: column; align-items: flex-start; gap: 4px;">
+              <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #a8a29e; letter-spacing: 0.04em;">@studio-baeks/</div>
+              <div class="v08-stack" style="font-size: 44px;">studio-ui<span class="dot">.</span></div>
+            </div>
+          </div>
+          <div class="sizes">
+            <div class="size">
+              <span class="size-label">Navbar · 48px</span>
+              <div style="display: flex; flex-direction: column; align-items: flex-start; gap: 1px;">
+                <div style="font-family: 'JetBrains Mono', monospace; font-size: 8px; color: #a8a29e; letter-spacing: 0.04em;">@studio-baeks/</div>
+                <div class="v08-nav" style="font-size: 18px;">studio-ui<span class="dot">.</span></div>
+              </div>
+            </div>
+            <div class="size">
+              <span class="size-label">Favicon · 24px</span>
+              <div class="v08-fav">ui<span class="dot">.</span></div>
+            </div>
+          </div>
+          <span class="cell-tag">scope as caption · package as mark</span>
+          <span class="cell-spec">scope mono · package bricolage</span>
+        </div>
+
+        <!-- 08.E — break with leading slash and indent -->
+        <div class="cell">
+          <span class="cell-id">08.E</span>
+          <div class="mark-hero">
+            <div class="v08-stack">
+              <div><span class="scope">@studio-baeks</span></div>
+              <div style="padding-left: 0.4em;"><span class="slash">→</span> studio-ui<span class="dot">.</span></div>
+            </div>
+          </div>
+          <div class="sizes">
+            <div class="size">
+              <span class="size-label">Navbar · 48px</span>
+              <div class="v08-nav">
+                <div><span class="scope">@studio-baeks</span></div>
+                <div style="padding-left: 0.4em;"><span class="slash">→</span> studio-ui<span class="dot">.</span></div>
+              </div>
+            </div>
+            <div class="size">
+              <span class="size-label">Favicon · 24px</span>
+              <div class="v08-fav">ui<span class="dot">.</span></div>
+            </div>
+          </div>
+          <span class="cell-tag">arrow hierarchy</span>
+          <span class="cell-spec">scope → package · indented</span>
+        </div>
+
+        <!-- 08.F — three line break -->
+        <div class="cell">
+          <span class="cell-id">08.F</span>
+          <div class="mark-hero">
+            <div class="v08-stack" style="font-size: 32px;">
+              <div><span class="scope">@studio-baeks</span></div>
+              <div><span class="slash">/</span></div>
+              <div>studio-ui<span class="dot">.</span></div>
+            </div>
+          </div>
+          <div class="sizes">
+            <div class="size">
+              <span class="size-label">Navbar · 48px</span>
+              <div class="v08-nav" style="font-size: 12px;">
+                <div><span class="scope">@studio-baeks</span></div>
+                <div><span class="slash">/</span></div>
+                <div>studio-ui<span class="dot">.</span></div>
+              </div>
+            </div>
+            <div class="size">
+              <span class="size-label">Favicon · 24px</span>
+              <div class="v08-fav">/ui<span class="dot">.</span></div>
+            </div>
+          </div>
+          <span class="cell-tag">three lines · slash as middle</span>
+          <span class="cell-spec">scope · / · package</span>
+        </div>
+      </div>
+
+      <footer>
+        <span>studio ui · finalist variants</span>
+        <span>2026.05.23 — round 03</span>
+      </footer>
+    </div>
+  </body>
+</html>

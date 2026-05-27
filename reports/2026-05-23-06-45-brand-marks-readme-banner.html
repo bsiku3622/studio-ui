@@ -1,0 +1,565 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>README Banner — Concepts</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=JetBrains+Mono:wght@300;400;500;600&family=Inter:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      html { -webkit-font-smoothing: antialiased; text-rendering: geometricPrecision; }
+
+      :root {
+        --terra: oklch(0.56 0.165 30);
+        --terra-dark: oklch(0.66 0.158 30);
+        --ink: #1a1a1a;
+        --cream: #faf9f7;
+        --subtle: #f2efea;
+        --paper: #ffffff;
+        --bg: #e9e7e3;
+        --border: #d6d3d1;
+        --border-soft: #e7e5e4;
+        --muted: #78716c;
+        --faint: #a8a29e;
+        --canvas-dark: #1a1a1a;
+        --subtle-dark: #232220;
+        --fg-dark: #ede8e0;
+        --muted-dark: #9b918a;
+        --border-dark: #2c2c2c;
+      }
+
+      body {
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Inter", system-ui, sans-serif;
+        line-height: 1.5;
+        font-size: 14px;
+        padding: 56px 48px;
+      }
+      .page { max-width: 1200px; margin: 0 auto; }
+
+      header {
+        margin-bottom: 16px;
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        border-bottom: 1px solid var(--border);
+        padding-bottom: 24px;
+      }
+      header h1 { font-weight: 500; font-size: 16px; letter-spacing: -0.01em; }
+      header .meta {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 11px;
+        letter-spacing: 0.04em;
+        color: var(--muted);
+      }
+
+      .intro {
+        font-size: 13.5px;
+        line-height: 1.7;
+        color: #57534e;
+        margin-bottom: 48px;
+        max-width: 720px;
+      }
+      .intro code {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 12px;
+        background: #ddd9d2;
+        padding: 1px 6px;
+        border-radius: 3px;
+      }
+
+      /* ─── Banner block ─── */
+      .banner-block { margin-bottom: 56px; }
+      .banner-label {
+        display: flex;
+        align-items: baseline;
+        gap: 16px;
+        margin-bottom: 16px;
+      }
+      .banner-label .id {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 11px;
+        color: var(--terra);
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+      }
+      .banner-label .name {
+        font-family: "Bricolage Grotesque", system-ui;
+        font-weight: 600;
+        font-size: 16px;
+        letter-spacing: -0.015em;
+      }
+      .banner-label .note {
+        font-size: 12.5px;
+        color: var(--muted);
+        margin-left: auto;
+      }
+
+      /* The banner itself — aspect ratio fixed for README (≈ 1280×400 → 3.2:1) */
+      .banner {
+        width: 100%;
+        aspect-ratio: 3.2 / 1;
+        border: 1px solid var(--border);
+        overflow: hidden;
+        position: relative;
+      }
+
+      /* ─── Shared mark styles ─── */
+      .wm {
+        font-family: "Bricolage Grotesque", system-ui;
+        font-variation-settings: "opsz" 96, "wdth" 100;
+        font-weight: 800;
+        letter-spacing: -0.045em;
+        line-height: 0.95;
+      }
+      .wm .studio { font-weight: 450; }
+      .dot {
+        display: inline-block;
+        width: 0.2em;
+        height: 0.2em;
+        background: var(--terra);
+        border-radius: 50%;
+        margin-left: 0.03em;
+        vertical-align: baseline;
+      }
+      .mono {
+        font-family: "JetBrains Mono", monospace;
+      }
+
+      /* ════════════════════════════════════════════════
+         B1 — Three-column divided (요청안)
+         Studio Baeks. | Studio UI. | npm install
+         ════════════════════════════════════════════════ */
+      .b1 {
+        background: var(--cream);
+        display: grid;
+        grid-template-columns: 1.1fr 1fr 1.2fr;
+        align-items: center;
+        height: 100%;
+      }
+      .b1 .col {
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding: 0 clamp(20px, 4%, 56px);
+        gap: 10px;
+      }
+      .b1 .col + .col { border-left: 1px solid var(--border); }
+      .b1 .eyebrow {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 10px;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+      .b1 .col-1 .mark { color: var(--ink); font-size: clamp(20px, 3.4vw, 38px); }
+      .b1 .col-2 .mark { color: var(--ink); font-size: clamp(20px, 3.4vw, 38px); }
+      .b1 .col-3 .install {
+        font-family: "JetBrains Mono", monospace;
+        font-size: clamp(11px, 1.5vw, 15px);
+        color: var(--ink);
+        font-weight: 500;
+      }
+      .b1 .col-3 .install .prompt { color: var(--terra); }
+      .b1 .col-3 .ver {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 11px;
+        color: var(--muted);
+      }
+
+      /* ════════════════════════════════════════════════
+         B2 — Hero left, meta right (asymmetric)
+         ════════════════════════════════════════════════ */
+      .b2 {
+        background: var(--cream);
+        display: flex;
+        align-items: center;
+        height: 100%;
+        padding: 0 clamp(28px, 5%, 64px);
+        gap: clamp(24px, 5%, 64px);
+        position: relative;
+      }
+      .b2 .left { flex: 1; display: flex; flex-direction: column; gap: 14px; }
+      .b2 .parent-tag {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 10px;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+      .b2 .parent-tag .terra { color: var(--terra); }
+      .b2 .hero { font-size: clamp(28px, 5.5vw, 64px); color: var(--ink); }
+      .b2 .right {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        align-items: flex-end;
+        text-align: right;
+        border-left: 1px solid var(--border);
+        padding-left: clamp(24px, 5%, 56px);
+        align-self: stretch;
+        justify-content: center;
+      }
+      .b2 .right .row {
+        font-family: "JetBrains Mono", monospace;
+        font-size: clamp(10px, 1.3vw, 13px);
+        color: var(--muted);
+      }
+      .b2 .right .row .v { color: var(--ink); }
+
+      /* ════════════════════════════════════════════════
+         B3 — Centered stack, terracotta rule
+         ════════════════════════════════════════════════ */
+      .b3 {
+        background: var(--cream);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        height: 100%;
+        gap: 18px;
+        text-align: center;
+      }
+      .b3 .hero { font-size: clamp(30px, 6vw, 68px); color: var(--ink); }
+      .b3 .rule {
+        width: 64px;
+        height: 3px;
+        background: var(--terra);
+        border-radius: 2px;
+      }
+      .b3 .sub {
+        font-family: "JetBrains Mono", monospace;
+        font-size: clamp(10px, 1.4vw, 13px);
+        letter-spacing: 0.1em;
+        color: var(--muted);
+        display: flex;
+        gap: 16px;
+        align-items: center;
+      }
+      .b3 .sub .sep { color: var(--faint); }
+      .b3 .sub .terra { color: var(--terra); }
+
+      /* ════════════════════════════════════════════════
+         B4 — Dark mode, three-column
+         ════════════════════════════════════════════════ */
+      .b4 {
+        background: var(--canvas-dark);
+        display: grid;
+        grid-template-columns: 1.1fr 1fr 1.2fr;
+        align-items: center;
+        height: 100%;
+      }
+      .b4 .col {
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding: 0 clamp(20px, 4%, 56px);
+        gap: 10px;
+      }
+      .b4 .col + .col { border-left: 1px solid var(--border-dark); }
+      .b4 .eyebrow {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 10px;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--muted-dark);
+      }
+      .b4 .mark { color: var(--fg-dark); font-size: clamp(20px, 3.4vw, 38px); }
+      .b4 .dot { background: var(--terra-dark); }
+      .b4 .install {
+        font-family: "JetBrains Mono", monospace;
+        font-size: clamp(11px, 1.5vw, 15px);
+        color: var(--fg-dark);
+        font-weight: 500;
+      }
+      .b4 .install .prompt { color: var(--terra-dark); }
+      .b4 .ver {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 11px;
+        color: var(--muted-dark);
+      }
+
+      /* ════════════════════════════════════════════════
+         B5 — Editorial: big left, terminal card right
+         ════════════════════════════════════════════════ */
+      .b5 {
+        background: var(--cream);
+        display: grid;
+        grid-template-columns: 1.3fr 1fr;
+        height: 100%;
+      }
+      .b5 .left {
+        padding: 0 clamp(28px, 5%, 56px);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 12px;
+      }
+      .b5 .left .lead {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 10px;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+      .b5 .left .hero { font-size: clamp(26px, 5vw, 56px); color: var(--ink); }
+      .b5 .left .tagline {
+        font-size: clamp(11px, 1.4vw, 14px);
+        color: var(--fg-soft, #57534e);
+        max-width: 30ch;
+        line-height: 1.5;
+      }
+      .b5 .right {
+        background: var(--canvas-dark);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding: 0 clamp(20px, 4%, 40px);
+        gap: 10px;
+      }
+      .b5 .right .titlebar {
+        display: flex;
+        gap: 6px;
+        margin-bottom: 8px;
+      }
+      .b5 .right .titlebar i {
+        width: 9px; height: 9px; border-radius: 50%;
+        background: #3a3a3a;
+        display: block;
+      }
+      .b5 .right .line {
+        font-family: "JetBrains Mono", monospace;
+        font-size: clamp(10px, 1.3vw, 13px);
+        color: var(--fg-dark);
+      }
+      .b5 .right .line .prompt { color: var(--terra-dark); }
+      .b5 .right .line .comment { color: var(--muted-dark); }
+
+      /* ════════════════════════════════════════════════
+         B6 — Minimal: just the family on subtle
+         ════════════════════════════════════════════════ */
+      .b6 {
+        background: var(--cream);
+        display: flex;
+        align-items: center;
+        height: 100%;
+        padding: 0 clamp(32px, 6%, 72px);
+        gap: clamp(20px, 4%, 48px);
+        position: relative;
+      }
+      .b6::after {
+        content: "";
+        position: absolute;
+        right: 0; top: 0; bottom: 0;
+        width: 38%;
+        background: linear-gradient(105deg, transparent, color-mix(in oklch, var(--terra) 9%, transparent));
+        pointer-events: none;
+      }
+      .b6 .item {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        z-index: 1;
+      }
+      .b6 .item .k {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 9px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+      .b6 .item .mark { color: var(--ink); font-size: clamp(18px, 2.8vw, 32px); }
+      .b6 .vsep { width: 1px; align-self: stretch; background: var(--border); margin: 22px 0; }
+
+      footer {
+        margin-top: 24px;
+        padding-top: 20px;
+        border-top: 1px solid var(--border);
+        display: flex;
+        justify-content: space-between;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 11px;
+        letter-spacing: 0.04em;
+        color: var(--muted);
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="page">
+      <header>
+        <h1>readme banner — concepts</h1>
+        <div class="meta">2026.05.23 · 06:45 · 6 layouts · 3.2:1</div>
+      </header>
+
+      <p class="intro">
+        README hero 배너. 비율 <code>3.2:1</code> (≈1280×400) — GitHub README 폭에
+        맞는 가로 직사각형. 확정 워드마크 3 + npm 버전 조합. 최종 선택안은
+        <code>1280×400</code> 또는 <code>2560×800</code> 으로 export (레티나 2x).
+      </p>
+
+      <!-- B1 — Three column divided (요청안) -->
+      <div class="banner-block">
+        <div class="banner-label">
+          <span class="id">B1</span>
+          <span class="name">3-Column Divided</span>
+          <span class="note">요청안 · Studio Baeks. | Studio UI. | install</span>
+        </div>
+        <div class="banner">
+          <div class="b1">
+            <div class="col col-1">
+              <span class="eyebrow">Studio</span>
+              <span class="wm mark">Studio Baeks<span class="dot"></span></span>
+            </div>
+            <div class="col col-2">
+              <span class="eyebrow">Design System</span>
+              <span class="wm mark"><span class="studio">Studio </span>UI<span class="dot"></span></span>
+            </div>
+            <div class="col col-3">
+              <span class="eyebrow">npm · v0.1.0</span>
+              <span class="install"><span class="prompt">$</span> pnpm add @studio-baeks/studio-ui</span>
+              <span class="ver">MIT · React 18+ · zero-runtime CSS</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- B2 — Asymmetric hero -->
+      <div class="banner-block">
+        <div class="banner-label">
+          <span class="id">B2</span>
+          <span class="name">Asymmetric Hero</span>
+          <span class="note">큰 마크 좌 · 메타 우</span>
+        </div>
+        <div class="banner">
+          <div class="b2">
+            <div class="left">
+              <span class="parent-tag">a <span class="terra">Studio Baeks</span> design system</span>
+              <span class="wm hero"><span class="studio">Studio </span>UI<span class="dot"></span></span>
+            </div>
+            <div class="right">
+              <span class="row mono"><span class="v">@studio-baeks/studio-ui</span></span>
+              <span class="row mono">v0.1.0 · MIT</span>
+              <span class="row mono">React 18+ · OKLCH</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- B3 — Centered stack -->
+      <div class="banner-block">
+        <div class="banner-label">
+          <span class="id">B3</span>
+          <span class="name">Centered Stack</span>
+          <span class="note">중앙 정렬 · terracotta rule</span>
+        </div>
+        <div class="banner">
+          <div class="b3">
+            <span class="wm hero"><span class="studio">Studio </span>UI<span class="dot"></span></span>
+            <span class="rule"></span>
+            <span class="sub">
+              <span>by Studio Baeks</span>
+              <span class="sep">·</span>
+              <span class="mono">@studio-baeks/studio-ui</span>
+              <span class="sep">·</span>
+              <span class="terra">v0.1.0</span>
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- B4 — Dark three column -->
+      <div class="banner-block">
+        <div class="banner-label">
+          <span class="id">B4</span>
+          <span class="name">Dark · 3-Column</span>
+          <span class="note">B1 의 다크 버전</span>
+        </div>
+        <div class="banner">
+          <div class="b4">
+            <div class="col">
+              <span class="eyebrow">Studio</span>
+              <span class="wm mark">Studio Baeks<span class="dot"></span></span>
+            </div>
+            <div class="col">
+              <span class="eyebrow">Design System</span>
+              <span class="wm mark"><span class="studio">Studio </span>UI<span class="dot"></span></span>
+            </div>
+            <div class="col">
+              <span class="eyebrow">npm · v0.1.0</span>
+              <span class="install"><span class="prompt">$</span> pnpm add @studio-baeks/studio-ui</span>
+              <span class="ver">MIT · React 18+ · zero-runtime CSS</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- B5 — Editorial + terminal -->
+      <div class="banner-block">
+        <div class="banner-label">
+          <span class="id">B5</span>
+          <span class="name">Editorial + Terminal</span>
+          <span class="note">좌 워드마크·태그라인 / 우 터미널 카드</span>
+        </div>
+        <div class="banner">
+          <div class="b5">
+            <div class="left">
+              <span class="lead">a Studio Baeks design system</span>
+              <span class="wm hero"><span class="studio">Studio </span>UI<span class="dot"></span></span>
+              <span class="tagline">Modern Editorial &amp; Quiet Cream — 5 systems, 6 layers, 5 absolute rules.</span>
+            </div>
+            <div class="right">
+              <div class="titlebar"><i></i><i></i><i></i></div>
+              <span class="line"><span class="prompt">$</span> pnpm add @studio-baeks/studio-ui</span>
+              <span class="line comment"># import "@studio-baeks/studio-ui/styles.css"</span>
+              <span class="line"><span class="prompt">›</span> ready · v0.1.0</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- B6 — Minimal family -->
+      <div class="banner-block">
+        <div class="banner-label">
+          <span class="id">B6</span>
+          <span class="name">Minimal Family</span>
+          <span class="note">부모·자식 나란히 · 은은한 terra glow</span>
+        </div>
+        <div class="banner">
+          <div class="b6">
+            <div class="item">
+              <span class="k">Parent</span>
+              <span class="wm mark">Studio Baeks<span class="dot"></span></span>
+            </div>
+            <div class="vsep"></div>
+            <div class="item">
+              <span class="k">Design System</span>
+              <span class="wm mark"><span class="studio">Studio </span>UI<span class="dot"></span></span>
+            </div>
+            <div class="vsep"></div>
+            <div class="item">
+              <span class="k">npm</span>
+              <span class="mono" style="font-size: clamp(11px,1.5vw,15px); color: var(--ink); font-weight: 500;">@studio-baeks/studio-ui</span>
+              <span class="mono" style="font-size: 11px; color: var(--terra);">v0.1.0</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer>
+        <span>readme banner · concepts</span>
+        <span>2026.05.23 — round 12</span>
+      </footer>
+    </div>
+  </body>
+</html>

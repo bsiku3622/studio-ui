@@ -1,0 +1,455 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Brand Mark — coordinate cleanup attempt</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+      :root {
+        --terra-c: oklch(0.56 0.165 30);
+        --ink-c: #1a1a1a;
+        --cream: #faf9f7;
+        --subtle: #f2efea;
+        --paper: #ffffff;
+        --border: #d6d3d1;
+        --border-soft: #e7e5e4;
+        --muted: #78716c;
+        --faint: #a8a29e;
+        --bg: #faf9f7;
+        --grid: rgba(40, 30, 20, 0.08);
+        --grid-major: rgba(40, 30, 20, 0.18);
+      }
+      body {
+        background: #e9e7e3;
+        color: var(--ink-c);
+        font-family: "Inter", system-ui, sans-serif;
+        font-size: 13.5px;
+        line-height: 1.5;
+        padding: 40px;
+      }
+      .page {
+        max-width: 1340px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr 280px;
+        gap: 22px;
+        align-items: start;
+      }
+      header {
+        grid-column: 1 / -1;
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        border-bottom: 1.5px solid var(--ink-c);
+        padding-bottom: 18px;
+      }
+      header .ttl {
+        font-family: "Bricolage Grotesque", system-ui;
+        font-variation-settings: "opsz" 48, "wght" 600;
+        font-size: 19px;
+        letter-spacing: -0.02em;
+      }
+      header .ttl .acc { color: var(--terra-c); }
+      header .meta {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 10.5px;
+        letter-spacing: 0.06em;
+        color: var(--muted);
+        text-transform: uppercase;
+      }
+      .subhead {
+        grid-column: 1 / -1;
+        display: flex;
+        justify-content: space-between;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 10px;
+        letter-spacing: 0.08em;
+        color: var(--faint);
+        text-transform: uppercase;
+        margin-bottom: 8px;
+      }
+
+      .card {
+        background: var(--paper);
+        border: 1px solid var(--border-soft);
+        border-radius: 16px;
+        padding: 22px;
+      }
+      .cap {
+        display: flex;
+        align-items: baseline;
+        gap: 12px;
+        margin-bottom: 12px;
+      }
+      .cap .id {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 11px;
+        font-weight: 500;
+        color: var(--terra-c);
+        letter-spacing: 0.06em;
+      }
+      .cap .nm {
+        font-family: "Bricolage Grotesque", system-ui;
+        font-variation-settings: "opsz" 36, "wght" 600;
+        font-size: 13.5px;
+        letter-spacing: -0.015em;
+      }
+      .cap .pill {
+        margin-left: auto;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 9.5px;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--muted);
+        background: var(--subtle);
+        padding: 3px 7px;
+        border-radius: 4px;
+      }
+      .stage {
+        position: relative;
+        aspect-ratio: 1;
+        background: var(--bg);
+        border: 1px solid var(--border-soft);
+        border-radius: 12px;
+        overflow: hidden;
+      }
+      /* 8-unit grid (every 64px on 512 canvas = 12.5% step) — major every 4 steps */
+      .stage.grid::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background-image:
+          linear-gradient(to right, var(--grid) 1px, transparent 1px),
+          linear-gradient(to bottom, var(--grid) 1px, transparent 1px),
+          linear-gradient(to right, var(--grid-major) 1px, transparent 1px),
+          linear-gradient(to bottom, var(--grid-major) 1px, transparent 1px);
+        background-size:
+          12.5% 12.5%,
+          12.5% 12.5%,
+          50% 50%,
+          50% 50%;
+        pointer-events: none;
+        z-index: 1;
+      }
+      /* center crosshair */
+      .stage.center::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background-image:
+          linear-gradient(to right, transparent calc(50% - 0.5px), var(--terra-c) calc(50% - 0.5px), var(--terra-c) calc(50% + 0.5px), transparent calc(50% + 0.5px)),
+          linear-gradient(to bottom, transparent calc(50% - 0.5px), var(--terra-c) calc(50% - 0.5px), var(--terra-c) calc(50% + 0.5px), transparent calc(50% + 0.5px));
+        opacity: 0.35;
+        pointer-events: none;
+        z-index: 1;
+      }
+      .stage svg {
+        width: 100%;
+        height: 100%;
+        display: block;
+        position: relative;
+        z-index: 2;
+      }
+
+      .specs {
+        margin-top: 14px;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 10.5px;
+        line-height: 1.6;
+        color: var(--muted);
+      }
+      .specs b { color: var(--ink-c); font-weight: 500; }
+
+      .panel {
+        background: var(--paper);
+        border: 1px solid var(--border-soft);
+        border-radius: 16px;
+        padding: 22px;
+        position: sticky;
+        top: 24px;
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+      }
+      .panel h3 {
+        font-family: "Bricolage Grotesque", system-ui;
+        font-variation-settings: "opsz" 36, "wght" 600;
+        font-size: 13px;
+        letter-spacing: -0.015em;
+        margin-bottom: 8px;
+      }
+      .panel .group {
+        border-bottom: 1px solid var(--border-soft);
+        padding-bottom: 16px;
+      }
+      .panel .group:last-child { border: 0; padding-bottom: 0; }
+      .row { display: flex; gap: 6px; flex-wrap: wrap; }
+      button {
+        font: 500 11px/1 "Inter", system-ui;
+        padding: 7px 10px;
+        border: 1px solid var(--border);
+        border-radius: 7px;
+        background: var(--paper);
+        color: var(--ink-c);
+        cursor: pointer;
+      }
+      button:hover { background: var(--cream); }
+      button.active {
+        background: var(--ink-c);
+        color: var(--cream);
+        border-color: var(--ink-c);
+      }
+      .panel .help {
+        font-size: 11.5px;
+        color: var(--muted);
+        line-height: 1.55;
+      }
+      .panel code {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 10.5px;
+        background: var(--subtle);
+        padding: 1px 5px;
+        border-radius: 3px;
+      }
+
+      .notes {
+        grid-column: 1 / -1;
+        margin-top: 22px;
+        background: var(--paper);
+        border: 1px solid var(--border-soft);
+        border-radius: 16px;
+        padding: 24px;
+      }
+      .notes h2 {
+        font-family: "Bricolage Grotesque", system-ui;
+        font-variation-settings: "opsz" 36, "wght" 600;
+        font-size: 15px;
+        letter-spacing: -0.015em;
+        margin-bottom: 12px;
+      }
+      .notes ul {
+        list-style: none;
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px 28px;
+      }
+      .notes li {
+        font-size: 12.5px;
+        color: var(--muted);
+        line-height: 1.55;
+        padding-left: 16px;
+        position: relative;
+      }
+      .notes li::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 8px;
+        width: 5px;
+        height: 5px;
+        background: var(--terra-c);
+        border-radius: 50%;
+      }
+      .notes li b { color: var(--ink-c); font-weight: 500; }
+      .notes li code {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 11px;
+        background: var(--subtle);
+        padding: 1px 5px;
+        border-radius: 3px;
+        color: var(--ink-c);
+      }
+
+      footer {
+        grid-column: 1 / -1;
+        margin-top: 24px;
+        padding-top: 18px;
+        border-top: 1px solid var(--border);
+        display: flex;
+        justify-content: space-between;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 10.5px;
+        letter-spacing: 0.06em;
+        color: var(--muted);
+        text-transform: uppercase;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <header>
+        <div class="ttl">Brand Mark <span class="acc">/</span> coordinate cleanup</div>
+        <div class="meta">2026.05.25 · 00:02</div>
+      </header>
+      <div class="subhead">
+        <span>round 15 · snap original coords to grid</span>
+        <span>viewBox 0 0 512 512</span>
+      </div>
+
+      <!-- V0 — original -->
+      <div class="card">
+        <div class="cap">
+          <span class="id">V0</span>
+          <span class="nm">Original (figma hand-draw)</span>
+          <span class="pill">unmodified</span>
+        </div>
+        <div class="stage v0">
+          <svg viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg" fill="none">
+            <path d="M384.327 428.483C366.913 434.607 369.259 434.517 285.344 434.877C254.217 435.048 230.979 435.05 213.34 434.825C232.397 434.783 262.305 418.333 274.877 410.113L317.286 409.663C365.469 409.303 367.454 409.032 383.064 401.378C406.795 389.852 420.059 369.59 421.142 343.296C422.495 309.797 404.449 286.024 369.981 275.668C363.574 273.777 361.228 273.597 329.918 273.236L296.713 272.876C291.277 263.367 276.282 252.225 269.463 247.842H307.36C328.474 247.842 348.596 247.392 352.837 246.852C400.118 240.998 427.187 198.494 412.209 153.559C403.908 128.525 383.876 109.885 358.07 103.221C351.574 101.51 268.381 100.159 269.012 101.69C255.836 93.4542 225.373 77.0569 208.508 77.0678C222.785 76.9977 241.822 76.9845 267.117 77.0164L358.702 77.1965L365.74 79.1776C409.412 91.6045 438.195 126.724 441.805 172.2C444.241 203.717 427.909 237.576 401.923 254.776C399.216 256.577 397.05 258.288 397.05 258.558C397.05 258.828 398.945 260.089 401.291 261.35C407.697 264.772 420.42 274.947 425.112 280.35C467.16 329.878 445.955 406.871 384.327 428.483Z" fill="var(--ink-c)"/>
+            <path fill-rule="evenodd" clip-rule="evenodd" d="M168.766 78.097C149.637 81.4289 134.388 87.2822 120.041 96.8275C83.5876 121.231 65.8121 167.157 76.2789 209.931C83.5876 239.828 102.175 260.99 135.831 277.919C145.847 282.872 150.719 284.853 185.91 298.27C222.904 312.408 230.123 317.811 230.123 331.409C230.123 341.945 222.904 350.77 210.723 355.092C203.144 357.794 186.902 358.424 178.33 356.443C159.201 351.94 145.306 335.731 145.306 317.901V314.479H105.153C73.6622 314.479 65 314.75 65 315.56C65 316.19 65.4512 321.143 65.9023 326.636C71.0455 380.847 107.048 420.199 161.728 431.635C170.63 433.479 184.5 434.456 213.34 434.825C232.397 434.783 262.305 418.333 274.877 410.113L282.637 402.549C286.788 398.407 292.111 392.463 294.367 389.221C317.466 356.353 319.451 309.527 299.149 276.838L296.713 272.876C291.277 263.367 276.282 252.225 269.463 247.842L255.839 241.088C247.988 237.216 230.935 230.192 215.235 224.339C163.803 205.338 156.675 200.476 156.675 185.257C156.675 151.218 212.798 145.185 229.13 177.423C232.288 183.726 234.634 192.371 234.634 198.044V201.916H275.238H315.842L315.391 198.044C315.211 195.973 314.759 191.11 314.489 187.328C312.594 158.062 296.984 126.184 275.87 108.174C272.351 105.112 269.193 102.231 269.012 101.69C255.778 93.4181 225.106 76.913 208.287 77.069C182.342 77.1979 172.198 77.5165 168.766 78.097ZM279.208 153.649C266.215 127.445 238.424 107.544 208.287 102.951C165.517 96.4673 125.274 113.757 108.491 146.085C91.7084 178.143 97.3027 217.405 121.665 238.927C135.29 250.904 149.727 258.018 193.579 274.407C242.755 292.687 255.387 304.304 255.387 331.139C255.387 355.002 239.958 373.102 213.34 380.396C203.053 383.188 181.398 383.188 171.021 380.396C150.359 374.813 132.673 360.405 125.906 343.476L124.372 339.694H109.123C99.2878 339.694 93.8739 340.054 93.8739 340.594C93.8739 342.665 97.7539 352.841 100.822 358.964C117.334 391.833 149.366 409.303 193.128 409.393C249.342 409.483 285.344 379.856 287.6 331.499C288.863 305.114 278.216 284.403 256.019 269.905C245.101 262.881 237.161 259.279 205.67 247.482C161.818 231.093 153.156 226.77 142.96 216.144C121.214 193.542 129.605 154.55 159.472 139.061C188.165 124.203 225.34 131.227 245.011 155.09C248.71 159.593 252.771 166.887 255.658 174.091L257.012 177.333L271.9 177.513C280.111 177.603 287.058 177.333 287.239 176.972C287.961 175.802 282.998 161.214 279.208 153.649Z" fill="var(--terra-c)"/>
+            <path d="M323.512 136.81C323.873 137.71 325.948 143.294 328.023 149.237L331.903 160.043L339.844 160.493C351.664 161.124 357.619 165.626 358.882 174.721C360.236 184.807 352.747 192.911 342.009 192.911H336.595V205.518V218.125H341.829C358.792 218.125 372.146 210.921 378.914 198.224C392.629 172.74 379.365 142.393 352.205 136.63C342.731 134.649 322.7 134.739 323.512 136.81Z" fill="var(--ink-c)"/>
+            <path d="M331.542 300.612C331.903 301.602 332.896 307.095 333.708 312.859L335.152 323.485H342.009C350.31 323.485 354.641 324.655 358.341 327.717C366.281 334.471 365.289 348.879 356.356 354.732C352.747 357.073 351.754 357.253 341.829 357.614C331.633 357.884 331.181 357.974 331.181 359.865C331.181 360.855 329.648 366.349 327.662 371.842L324.234 382.017H339.844C357.709 382.017 362.672 380.937 371.244 375.264C393.26 360.765 395.245 325.195 375.034 308.626C366.372 301.602 360.326 299.711 344.806 299.351C331.542 298.991 330.911 299.081 331.542 300.612Z" fill="var(--ink-c)"/>
+          </svg>
+        </div>
+        <div class="specs">
+          <b>coords</b> 모두 fractional (e.g. <code>168.766</code>·<code>78.097</code>)<br />
+          <b>endpoint</b> 자리 미세 어긋남 — close 후 별도 좌표<br />
+          <b>대칭</b> 없음 — top·bottom path 가 독립
+        </div>
+      </div>
+
+      <!-- V1 — grid 4 -->
+      <div class="card">
+        <div class="cap">
+          <span class="id">V1</span>
+          <span class="nm">Grid-4 snap (권장)</span>
+          <span class="pill">2 px 안 이동</span>
+        </div>
+        <div class="stage v1">
+          <svg viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg" fill="none">
+            <path d="M 384 428 C 368 436 368 436 284 436 C 256 436 232 436 212 436 C 232 436 264 420 276 412 L 316 408 C 364 408 368 408 384 400 C 408 388 420 368 420 344 C 424 308 404 288 368 276 C 364 272 360 272 328 272 L 296 272 C 292 264 276 252 268 248 H 308 C 328 248 348 248 352 248 C 400 240 428 200 412 152 C 404 128 384 108 360 104 C 352 100 268 100 268 100 C 256 92 224 76 208 76 C 224 76 240 76 268 76 L 360 76 L 364 80 C 408 92 440 128 440 172 C 444 204 428 236 400 256 C 400 256 396 260 396 260 C 396 260 400 260 400 260 C 408 264 420 276 424 280 C 468 328 444 408 384 428 Z" fill="var(--ink-c)"/>
+            <path fill-rule="evenodd" clip-rule="evenodd" d="M 168 80 C 148 80 136 88 120 96 C 84 120 64 168 76 208 C 84 240 104 260 136 276 C 144 284 152 284 184 300 C 224 312 232 316 232 332 C 232 340 224 352 212 356 C 204 356 188 360 180 356 C 160 352 144 336 144 316 V 316 H 104 C 72 316 64 316 64 316 C 64 316 64 320 64 328 C 72 380 108 420 160 432 C 172 432 184 436 212 436 C 232 436 264 420 276 412 L 284 404 C 288 400 292 392 296 388 C 316 356 320 308 300 276 L 296 272 C 292 264 276 252 268 248 L 256 240 C 248 236 232 232 216 224 C 164 204 156 200 156 184 C 156 152 212 144 228 176 C 232 184 236 192 236 200 V 200 H 276 H 316 L 316 200 C 316 196 316 192 316 188 C 312 160 296 128 276 108 C 272 104 268 104 268 100 C 256 92 224 76 208 76 C 184 76 172 76 168 80 Z M 280 152 C 268 128 240 108 208 104 C 164 96 124 112 108 148 C 92 180 96 216 120 240 C 136 252 148 260 192 276 C 244 292 256 304 256 332 C 256 356 240 372 212 380 C 204 384 180 384 172 380 C 152 376 132 360 124 344 L 124 340 H 108 C 100 340 92 340 92 340 C 92 344 96 352 100 360 C 116 392 148 408 192 408 C 248 408 284 380 288 332 C 288 304 280 284 256 268 C 244 264 236 260 204 248 C 160 232 152 228 144 216 C 120 192 128 156 160 140 C 188 124 224 132 244 156 C 248 160 252 168 256 176 L 256 176 L 272 176 C 280 176 288 176 288 176 C 288 176 284 160 280 152 Z" fill="var(--terra-c)"/>
+            <path d="M 324 136 C 324 136 324 144 328 148 L 332 160 L 340 160 C 352 160 356 164 360 176 C 360 184 352 192 344 192 H 336 V 204 V 220 H 340 C 360 220 372 212 380 200 C 392 172 380 144 352 136 C 344 136 324 136 324 136 Z" fill="var(--ink-c)"/>
+            <path d="M 332 300 C 332 300 332 308 332 312 L 336 324 H 344 C 352 324 356 324 360 328 C 368 336 364 348 356 356 C 352 356 352 356 340 356 C 332 356 332 356 332 360 C 332 360 328 368 328 372 L 324 384 H 340 C 356 384 364 380 372 376 C 392 360 396 324 376 308 C 368 300 360 300 344 300 C 332 300 332 300 332 300 Z" fill="var(--ink-c)"/>
+          </svg>
+        </div>
+        <div class="specs">
+          <b>coords</b> 모두 정수 + 4 의 배수<br />
+          <b>endpoint</b> 정렬 (close 좌표 일치)<br />
+          <b>대칭</b> 강제 없음 — 시각 차이 거의 없음
+        </div>
+      </div>
+
+      <!-- V2 — grid 8 -->
+      <div class="card">
+        <div class="cap">
+          <span class="id">V2</span>
+          <span class="nm">Grid-8 snap (더 거친 정리)</span>
+          <span class="pill">최대 4 px 이동</span>
+        </div>
+        <div class="stage v2">
+          <svg viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg" fill="none">
+            <path d="M 384 432 C 368 432 368 432 288 432 C 256 432 232 432 216 432 C 232 432 264 416 272 408 L 320 408 C 368 408 368 408 384 400 C 408 392 424 368 424 344 C 424 312 408 288 368 272 C 360 272 360 272 328 272 L 296 272 C 288 264 280 256 272 248 H 304 C 328 248 352 248 352 248 C 400 240 424 200 416 152 C 400 128 384 112 360 104 C 352 104 272 104 272 104 C 256 96 224 80 208 80 C 224 80 240 80 264 80 L 360 80 L 368 80 C 408 88 440 128 440 176 C 448 200 424 240 400 256 C 400 256 400 256 400 256 C 400 256 400 264 400 264 C 408 264 424 272 424 280 C 464 328 448 408 384 432 Z" fill="var(--ink-c)"/>
+            <path fill-rule="evenodd" clip-rule="evenodd" d="M 168 80 C 152 80 136 88 120 96 C 80 120 64 168 80 208 C 80 240 104 264 136 280 C 144 280 152 288 184 296 C 224 312 232 320 232 328 C 232 344 224 352 208 352 C 200 360 184 360 176 360 C 160 352 144 336 144 320 V 312 H 104 C 72 312 64 312 64 312 C 64 320 64 320 64 328 C 72 384 104 424 160 432 C 168 432 184 432 216 432 C 232 432 264 416 272 408 L 280 400 C 288 400 296 392 296 392 C 320 360 320 312 296 280 L 296 272 C 288 264 280 256 272 248 L 256 240 C 248 240 232 232 216 224 C 160 208 160 200 160 184 C 160 152 216 144 232 176 C 232 184 232 192 232 200 V 200 H 272 H 312 L 312 200 C 312 192 312 192 312 184 C 312 160 296 128 272 112 C 272 104 272 104 272 104 C 256 96 224 80 208 80 C 184 80 176 80 168 80 Z M 280 152 C 264 128 240 104 208 104 C 168 96 128 112 112 144 C 88 176 96 216 120 240 C 136 248 152 256 192 272 C 240 296 256 304 256 328 C 256 352 240 376 216 384 C 200 384 184 384 168 384 C 152 376 136 360 128 344 L 128 336 H 112 C 96 336 96 344 96 344 C 96 344 96 352 104 360 C 120 392 152 408 192 408 C 248 408 288 376 288 328 C 288 304 280 288 256 272 C 248 264 240 256 208 248 C 160 232 152 224 144 216 C 120 192 128 152 160 136 C 192 128 224 128 248 152 C 248 160 256 168 256 176 L 256 176 L 272 176 C 280 176 288 176 288 176 C 288 176 280 160 280 152 Z" fill="var(--terra-c)"/>
+            <path d="M 320 136 C 320 136 328 144 328 152 L 328 160 L 336 160 C 352 160 360 168 360 176 C 360 184 352 192 344 192 H 336 V 208 V 216 H 344 C 360 216 376 208 376 200 C 392 176 376 144 352 136 C 344 136 320 136 320 136 Z" fill="var(--ink-c)"/>
+            <path d="M 328 304 C 328 304 336 304 336 312 L 336 320 H 344 C 352 320 352 328 360 328 C 368 336 368 352 360 352 C 352 360 352 360 344 360 C 328 360 328 360 328 360 C 328 360 328 368 328 368 L 328 384 H 336 C 360 384 360 384 368 376 C 392 360 392 328 376 312 C 368 304 360 296 344 296 C 328 296 328 296 328 304 Z" fill="var(--ink-c)"/>
+          </svg>
+        </div>
+        <div class="specs">
+          <b>coords</b> 8 의 배수만 (64-unit grid 위)<br />
+          <b>endpoint</b> 강하게 정렬<br />
+          <b>위험</b> 일부 곡선 jagged 가능
+        </div>
+      </div>
+
+      <!-- Control panel -->
+      <div class="panel">
+        <div class="group">
+          <h3>Background</h3>
+          <div class="row">
+            <button data-bg="cream" class="active">Cream</button>
+            <button data-bg="paper">Paper</button>
+            <button data-bg="subtle">Subtle</button>
+            <button data-bg="ink">Ink</button>
+            <button data-bg="terra">Terra</button>
+          </div>
+        </div>
+
+        <div class="group">
+          <h3>Overlays</h3>
+          <div class="row">
+            <button data-toggle="grid">Grid 8</button>
+            <button data-toggle="center">Center crosshair</button>
+          </div>
+          <p class="help" style="margin-top: 10px;">
+            Grid 8: 64-unit (12.5%) 그리드. major (50%) = 자릿수 큰 격자.
+            <br />V1 의 모든 좌표는 minor grid 위에 앉음.
+          </p>
+        </div>
+
+        <div class="group">
+          <h3>색 토큰</h3>
+          <p class="help">
+            모든 fill 은 <code>var(--terra-c)</code> · <code>var(--ink-c)</code>
+            로 정규화. 실제 자산(app/public/brand-mark.svg)은 토큰 값을
+            그대로 fill 에 박은 정적 SVG.
+          </p>
+        </div>
+
+        <div class="group">
+          <h3>다음 자리</h3>
+          <p class="help">
+            <b>대칭 강제</b> 는 구조 분석이 필요 — top/bottom path 가 어떻게
+            mirror 되는지 사람이 지정해야 함 (자동 추론 위험). figma 에서
+            top half 만 그리고 mirror 하는 게 더 깔끔.
+          </p>
+        </div>
+      </div>
+
+      <div class="notes">
+        <h2>변경 요약</h2>
+        <ul>
+          <li><b>V0 → V1</b> 모든 fractional 좌표 (<code>168.766</code>) → 정수 + 4 배수 (<code>168</code>). 최대 이동 거리 2px. 시각 차이 거의 없음 (raster 변환 시 안티에일리어싱 차이뿐).</li>
+          <li><b>V0 → V2</b> 8 의 배수 grid. 4px 까지 이동. 일부 안쪽 곡률에서 jagged 위험 있음.</li>
+          <li><b>endpoint 정리</b> 자동으로 됨 — 같은 자리를 가리키는 fractional 좌표 (<code>168.766</code>·<code>168.755</code>) 가 같은 정수 (<code>168</code> 또는 <code>168·172</code>) 로 수렴.</li>
+          <li><b>180° 대칭 강제</b> 는 이 라운드에서 *시도하지 않음*. top·bottom path 의 mirror 매핑이 자동 추론 안 됨. figma 에서 top half 만 그리고 selection→mirror 가 정답.</li>
+          <li><b>구조 단순화</b> 도 안 함 — 같은 곡선을 더 적은 bezier 로 표현 가능하지만 의도된 micro-detail 손상 위험. figma 의 "simplify path" 가 더 안전.</li>
+          <li><b>SVG 자체 사이즈</b> 거의 동일 (~2.6 KB). gzip 후엔 V1 이 미세하게 작음 (반복되는 short int).</li>
+        </ul>
+      </div>
+
+      <footer>
+        <span>brand mark · coordinate cleanup · round 15</span>
+        <span>2026.05.25</span>
+      </footer>
+    </div>
+
+    <script>
+      const root = document.documentElement;
+      const COLORS = {
+        cream: "#faf9f7",
+        ink: "#1a1a1a",
+        subtle: "#f2efea",
+        paper: "#ffffff",
+        terra: "oklch(0.56 0.165 30)",
+      };
+      const setActive = (group, target) => {
+        document.querySelectorAll(`[data-${group}]`).forEach((b) => {
+          b.classList.toggle("active", b === target);
+        });
+      };
+      document.querySelectorAll("[data-bg]").forEach((b) => {
+        b.addEventListener("click", () => {
+          root.style.setProperty("--bg", COLORS[b.dataset.bg]);
+          setActive("bg", b);
+        });
+      });
+      document.querySelectorAll("[data-toggle]").forEach((b) => {
+        b.addEventListener("click", () => {
+          const cls = b.dataset.toggle;
+          document.querySelectorAll(".stage").forEach((s) => s.classList.toggle(cls));
+          b.classList.toggle("active");
+        });
+      });
+    </script>
+  </body>
+</html>

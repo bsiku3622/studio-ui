@@ -1,0 +1,93 @@
+# Studio UI
+
+> **Modern Editorial & Quiet Cream** — the design system by Studio Baeks. Warm cream surfaces, neutral dark mode, OKLCH-tuned accents. Five orthogonal systems (Color · Shape · Motion · Interaction · Layout), six composition layers (Tokens → Primitives → Atoms → Molecules → Components → Templates), and five absolute rules that the entire system is built on.
+
+The system ships as one npm package — `@studio-baeks/studio-ui` — with zero runtime cost (tokens compile to CSS variables via vanilla-extract). Components are React 18+.
+
+This file is an AI-oriented index. Every link points to raw markdown served at `/docs/api/...` — clean source, no HTML chrome.
+
+## Start here
+
+- [Theory](https://studio-ui.bsiku.dev/docs/api/overview/theory.md): source of truth — 5 systems, 6 layers, 5 absolute rules, token architecture
+- [Philosophy](https://studio-ui.bsiku.dev/docs/api/overview/philosophy.md): why these promises exist
+- [Tour guide](https://studio-ui.bsiku.dev/docs/api/overview/tour-guide.md): how the codebase is laid out
+
+## Foundations (system deep-dives)
+
+- [Color](https://studio-ui.bsiku.dev/docs/api/foundations/color.md): OKLCH palette, accent slots, surface colors, variant ladder
+- [Shape](https://studio-ui.bsiku.dev/docs/api/foundations/shape.md): size ladder, typography variants, padding/radius/gap axes
+- [Motion](https://studio-ui.bsiku.dev/docs/api/foundations/motion.md): duration tokens, role vocabulary
+- [Interaction](https://studio-ui.bsiku.dev/docs/api/foundations/interaction.md): disabled · loading · is-interactive
+- [Layout](https://studio-ui.bsiku.dev/docs/api/foundations/layout.md): width/height intent, position, flex, grid, responsive
+- [Responsive](https://studio-ui.bsiku.dev/docs/api/foundations/responsive.md): breakpoints, cascading values
+- [Theming](https://studio-ui.bsiku.dev/docs/api/foundations/theming.md): light/dark, primary accent, Provider
+- [Accessibility](https://studio-ui.bsiku.dev/docs/api/foundations/accessibility.md): focus, ARIA, keyboard nav
+- [Editorial identity](https://studio-ui.bsiku.dev/docs/api/foundations/editorial-identity.md): the visual voice
+
+## Tokens (exact values)
+
+- [Color tokens](https://studio-ui.bsiku.dev/docs/api/tokens/color.md): OKLCH slots, semantic colors, accent palette
+- [Shape tokens](https://studio-ui.bsiku.dev/docs/api/tokens/shape.md): rem ladder, intrinsic heights, radius, padding
+- [Motion tokens](https://studio-ui.bsiku.dev/docs/api/tokens/motion.md): durations, easings
+- [Tokens overview](https://studio-ui.bsiku.dev/docs/api/tokens/README.md): how all tokens compose
+
+## Component library
+
+The 82-component catalog. Each layer's catalog URL (e.g. `library/atoms.md`) returns the source intro + link table followed by every per-component page inlined into the same document — one URL, full layer. Individual components are also reachable at their nested paths.
+
+Each catalog URL below returns the layer's intro + tables of links, followed by every per-component page inlined into the same document. Fetch one URL, get the full layer context. Individual components are also reachable at their nested paths for targeted lookups.
+
+### Primitives (5) — the only layer allowed to render raw HTML
+
+- [Full layer](https://studio-ui.bsiku.dev/docs/api/library/primitives.md)
+- Individual: [Box](https://studio-ui.bsiku.dev/docs/api/library/primitives/box.md) · [Stack](https://studio-ui.bsiku.dev/docs/api/library/primitives/stack.md) · [Inline](https://studio-ui.bsiku.dev/docs/api/library/primitives/inline.md) · [Grid](https://studio-ui.bsiku.dev/docs/api/library/primitives/grid.md) · [Text](https://studio-ui.bsiku.dev/docs/api/library/primitives/text.md)
+
+### Atoms (32) — single interaction or display units
+
+- [Full layer](https://studio-ui.bsiku.dev/docs/api/library/atoms.md)
+
+### Molecules (22) — Primitive + Atom composites
+
+- [Full layer](https://studio-ui.bsiku.dev/docs/api/library/molecules.md)
+
+### Components (19) — stateful, overlay, chrome, data, charts
+
+- [Full layer](https://studio-ui.bsiku.dev/docs/api/library/components.md)
+
+### Templates (4) — layout shells, no content ownership
+
+- [Full layer](https://studio-ui.bsiku.dev/docs/api/library/templates.md)
+- Individual: [AppFrame](https://studio-ui.bsiku.dev/docs/api/library/templates/app-frame.md) · [PageFrame](https://studio-ui.bsiku.dev/docs/api/library/templates/page-frame.md) · [FocusFrame](https://studio-ui.bsiku.dev/docs/api/library/templates/focus-frame.md) · [Section](https://studio-ui.bsiku.dev/docs/api/library/templates/section.md)
+
+## Getting started (for human readers)
+
+- [Install](https://studio-ui.bsiku.dev/docs/api/get-started/install.md)
+- [Provider setup](https://studio-ui.bsiku.dev/docs/api/get-started/provider-setup.md)
+- [Your first screen](https://studio-ui.bsiku.dev/docs/api/get-started/your-first-screen.md)
+- [Use AppShell](https://studio-ui.bsiku.dev/docs/api/get-started/use-appshell.md)
+- [Do & don't](https://studio-ui.bsiku.dev/docs/api/get-started/do-and-dont.md)
+
+## API access pattern (for AI agents)
+
+Every documentation page is fetchable as raw markdown at `/docs/api/{path}.md`. Catalog pages (e.g. `atoms.md`) contain the source intro + link tables AT THE TOP, followed by every child document INLINED below. Fetch one catalog URL to load the whole layer at once; fetch a nested per-component URL when you only need one.
+
+Examples:
+- `https://studio-ui.bsiku.dev/docs/api/library/atoms/button.md` — one component reference (~150 lines)
+- `https://studio-ui.bsiku.dev/docs/api/library/atoms.md` — catalog + all 32 atoms inlined (~3600 lines, full context)
+- `https://studio-ui.bsiku.dev/docs/api/overview/theory.md` — the five absolute rules + token architecture
+
+When generating code that uses Studio UI: fetch the relevant per-component page(s) for accurate prop signatures, then read the [theory](https://studio-ui.bsiku.dev/docs/api/overview/theory.md) for the five absolute rules before composing components.
+
+## The five absolute rules (must follow when writing Studio UI code)
+
+1. **TS tokens only** — never write raw hex, CSS variable literals, or inline style for color/size/time. Use the `tokens` object.
+2. **CSS classes only** — runtime components apply class names from resolvers. Never inject token values as inline style.
+3. **No raw HTML above Primitive** — Molecules and above must compose through Primitive (`Box`/`Stack`/`Inline`/`Grid`/`Text`) or Atom. Atom may render raw HTML for its own root tag, once.
+4. **Extend, don't bypass** — if a requirement can't be expressed through the system, extend the layer or token. Never solve with a local override.
+5. **Palette isolation** — `tokens/palette.ts` values are imported only by the codegen module. Resolvers and components must import via the public token API.
+
+## License & repo
+
+- License: MIT
+- Repository: [github.com/bsiku3622/studio-ui](https://github.com/bsiku3622/studio-ui)
+- Package: [`@studio-baeks/studio-ui`](https://www.npmjs.com/package/@studio-baeks/studio-ui) on npm

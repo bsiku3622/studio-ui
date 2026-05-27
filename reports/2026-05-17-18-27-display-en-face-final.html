@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Studio UI — 영문 display face 최종 비교 (한글=Pretendard 고정)</title>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700;12..96,800&family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,900&family=Instrument+Serif&family=Newsreader:opsz,wght@6..72,400;6..72,600;6..72,800&display=swap" />
+
+<style>
+  :root{
+    --bg:#faf9f7; --fg:#1a1a1a; --fg-muted:#8a8580; --border:#e5e1da;
+    --terracotta-500:oklch(0.56 0.165 30);
+    --sans:'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    --dark-bg:#1a1a1a; --dark-elev:#242424; --lime:#cdee5a;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{font-size:16px}
+  body{background:var(--dark-bg);color:#ede8e0;font-family:var(--sans);font-size:13px;line-height:1.5;-webkit-font-smoothing:antialiased}
+
+  .doc-head{max-width:1180px;margin:0 auto;padding:64px 48px 36px}
+  .doc-kicker{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#9b918a;margin-bottom:14px}
+  .doc-title{font-size:clamp(1.75rem,3vw,2.25rem);font-weight:700;letter-spacing:-.02em;line-height:1.2}
+  .doc-sub{margin-top:14px;max-width:66ch;color:#9b918a;font-size:14px;line-height:1.65}
+  .doc-sub b{color:#ede8e0;font-weight:600}
+
+  .panel{max-width:1180px;margin:0 auto 28px;border:1px solid #2c2c2c;border-radius:14px;overflow:hidden;background:var(--dark-elev)}
+  .panel__bar{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;padding:18px 32px;border-bottom:1px solid #2c2c2c;background:#1f1f1f}
+  .panel__id{font-size:12px;font-weight:700;letter-spacing:.04em;color:var(--lime);background:rgba(205,238,90,.08);padding:4px 11px;border-radius:6px}
+  .panel__name{font-size:15px;font-weight:600;color:#ede8e0}
+  .panel__meta{font-size:12px;color:#9b918a;margin-left:auto;text-align:right;line-height:1.55;max-width:54ch}
+  .panel__meta b{color:#d6cfc4}
+
+  .stage{background:var(--bg);color:var(--fg);padding:80px 64px}
+  .overline{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--fg-muted);margin-bottom:28px}
+
+  /* display: EN face 우선, 한글은 Pretendard 자동 fallback (실제 fontTokens 스택과 동일 메커니즘) */
+  .display{line-height:1.05;font-size:clamp(3rem,9vw,7rem);margin:0;letter-spacing:-.02em}
+  .display .pop{color:var(--terracotta-500)}
+  .lede{margin:36px 0 0;max-width:60ch;font-size:14px;line-height:1.7;color:var(--fg)}
+
+  .ladder{margin-top:44px;border-top:1px solid var(--border);padding-top:30px;display:flex;flex-direction:column;gap:20px}
+  .ladder small{display:block;font-size:11px;font-weight:600;letter-spacing:.06em;color:var(--fg-muted);margin-bottom:5px;text-transform:uppercase}
+  .ladder .h1{font-size:clamp(1.75rem,4vw,2.75rem);line-height:1.14;letter-spacing:-.015em}
+  .ladder .h2{font-size:clamp(1.25rem,2.5vw,1.5rem);font-family:var(--sans);font-weight:700;letter-spacing:-.015em}
+  .ladder .h3{font-size:clamp(1.125rem,2vw,1.25rem);font-family:var(--sans);font-weight:600}
+  .cta{display:inline-flex;align-items:center;gap:8px;margin-top:40px;font-family:var(--sans);font-size:13px;font-weight:500;height:36px;padding:0 18px;border-radius:6px;border:none;cursor:pointer;background:var(--terracotta-500);color:#fff}
+
+  /* P0 — Bricolage (현 V3, 기준) */
+  .p0 .display,.p0 .ladder .h1{font-family:'Bricolage Grotesque','Pretendard Variable',sans-serif;font-optical-sizing:auto}
+  .p0 .display{font-weight:800}.p0 .ladder .h1{font-weight:700}
+
+  /* P1 — Fraunces (이전 버전 F1) */
+  .p1 .display,.p1 .ladder .h1{font-family:'Fraunces','Pretendard Variable',serif;font-optical-sizing:auto}
+  .p1 .display{font-weight:900}.p1 .ladder .h1{font-weight:600}
+
+  /* P2 — Instrument Serif (이전 버전 F2) */
+  .p2 .display,.p2 .ladder .h1{font-family:'Instrument Serif','Pretendard Variable',serif}
+  .p2 .display{font-weight:400;letter-spacing:-.01em}.p2 .ladder .h1{font-weight:400}
+
+  /* P3 — Newsreader (이전 버전 F3) */
+  .p3 .display,.p3 .ladder .h1{font-family:'Newsreader','Pretendard Variable',serif;font-optical-sizing:auto}
+  .p3 .display{font-weight:800}.p3 .display .pop{font-style:italic;font-weight:600}.p3 .ladder .h1{font-weight:600}
+
+  .foot{max-width:1180px;margin:48px auto 80px;padding:0 48px;color:#7c736b;font-size:12px;line-height:1.7}
+  .foot code{font-family:'JetBrains Mono','SF Mono',Menlo,monospace;font-size:11px;color:#9b918a;background:#1f1f1f;padding:2px 6px;border-radius:4px}
+  .foot b{color:#d6cfc4}
+</style>
+</head>
+<body>
+
+  <div class="doc-head">
+    <div class="doc-kicker">Studio UI · 2026-05-17 · 탐색용 (시스템 미반영)</div>
+    <h1 class="doc-title">영문 display face 최종 비교 — 한글=Pretendard 고정</h1>
+    <p class="doc-sub">
+      구조 확정: <b>영문은 distinctive face, 한글은 Pretendard</b>(자동 fallback — 실제 <code>fontTokens</code> 스택과 동일).
+      P0 = 현 V3(Bricolage). P1~P3 = 이전 버전의 영문 face(Fraunces·Instrument·Newsreader)를 같은 구조로 교체.
+      모두 거대 스케일·cream·body/h2/h3 Pretendard. 한글 줄("Cream과…")이 영문 줄과 한 호흡으로 붙는지 함께 본다.
+    </p>
+  </div>
+
+  <section class="panel p0">
+    <div class="panel__bar">
+      <span class="panel__id">P0 · Bricolage</span><span class="panel__name">현 V3 (기준)</span>
+      <span class="panel__meta">현대 grotesque. sans 라 한글 Pretendard 와 가장 매끄럽게 붙음. 인격 있되 튀지 않음.</span>
+    </div>
+    <div class="stage">
+      <div class="overline">Studio Baeks — Design System</div>
+      <h2 class="display">Editorial breathing, <span class="pop">한 호흡으로</span></h2>
+      <p class="lede">Cream과 neutral dark, 두 톤의 약속. 8 색 팔레트가 적게, 결정적으로 등장한다. 본문은 Pretendard 13px Notion 인격을 유지한다.</p>
+      <div class="ladder">
+        <div><small>h1</small><div class="h1">Cream & neutral dark, 두 톤의 약속</div></div>
+        <div><small>h2 (Pretendard)</small><div class="h2">8 색 팔레트가 적게, 결정적으로</div></div>
+        <div><small>h3 (Pretendard)</small><div class="h3">Perceptual lightness, hand-tuned OKLCH</div></div>
+      </div>
+      <button class="cta">시작하기 →</button>
+    </div>
+  </section>
+
+  <section class="panel p1">
+    <div class="panel__bar">
+      <span class="panel__id">P1 · Fraunces</span><span class="panel__name">이전 F1 — warm old-style</span>
+      <span class="panel__meta">따뜻한 인격. serif 지만 한글 Pretendard 와의 대비가 거대 스케일·이 구조에서 어떻게 읽히는지 재확인.</span>
+    </div>
+    <div class="stage">
+      <div class="overline">Studio Baeks — Design System</div>
+      <h2 class="display">Editorial breathing, <span class="pop">한 호흡으로</span></h2>
+      <p class="lede">Cream과 neutral dark, 두 톤의 약속. 8 색 팔레트가 적게, 결정적으로 등장한다. 본문은 Pretendard 13px Notion 인격을 유지한다.</p>
+      <div class="ladder">
+        <div><small>h1</small><div class="h1">Cream & neutral dark, 두 톤의 약속</div></div>
+        <div><small>h2 (Pretendard)</small><div class="h2">8 색 팔레트가 적게, 결정적으로</div></div>
+        <div><small>h3 (Pretendard)</small><div class="h3">Perceptual lightness, hand-tuned OKLCH</div></div>
+      </div>
+      <button class="cta">시작하기 →</button>
+    </div>
+  </section>
+
+  <section class="panel p2">
+    <div class="panel__bar">
+      <span class="panel__id">P2 · Instrument Serif</span><span class="panel__name">이전 F2 — high-contrast magazine</span>
+      <span class="panel__meta">고대비·날카로움. 거대 스케일에서 가장 “표지”. calm 정체성과의 긴장을 한글 Pretendard 옆에서 판단.</span>
+    </div>
+    <div class="stage">
+      <div class="overline">Studio Baeks — Design System</div>
+      <h2 class="display">Editorial breathing, <span class="pop">한 호흡으로</span></h2>
+      <p class="lede">Cream과 neutral dark, 두 톤의 약속. 8 색 팔레트가 적게, 결정적으로 등장한다. 본문은 Pretendard 13px Notion 인격을 유지한다.</p>
+      <div class="ladder">
+        <div><small>h1</small><div class="h1">Cream & neutral dark, 두 톤의 약속</div></div>
+        <div><small>h2 (Pretendard)</small><div class="h2">8 색 팔레트가 적게, 결정적으로</div></div>
+        <div><small>h3 (Pretendard)</small><div class="h3">Perceptual lightness, hand-tuned OKLCH</div></div>
+      </div>
+      <button class="cta">시작하기 →</button>
+    </div>
+  </section>
+
+  <section class="panel p3">
+    <div class="panel__bar">
+      <span class="panel__id">P3 · Newsreader</span><span class="panel__name">이전 F3 — literary, italic accent</span>
+      <span class="panel__meta">accent 단어 italic = 기사 제목 인격. 가독성 좋음. 한글 Pretendard 와의 합이 자연스러운 편.</span>
+    </div>
+    <div class="stage">
+      <div class="overline">Studio Baeks — Design System</div>
+      <h2 class="display">Editorial breathing, <span class="pop">한 호흡으로</span></h2>
+      <p class="lede">Cream과 neutral dark, 두 톤의 약속. 8 색 팔레트가 적게, 결정적으로 등장한다. 본문은 Pretendard 13px Notion 인격을 유지한다.</p>
+      <div class="ladder">
+        <div><small>h1</small><div class="h1">Cream & neutral dark, 두 톤의 약속</div></div>
+        <div><small>h2 (Pretendard)</small><div class="h2">8 색 팔레트가 적게, 결정적으로</div></div>
+        <div><small>h3 (Pretendard)</small><div class="h3">Perceptual lightness, hand-tuned OKLCH</div></div>
+      </div>
+      <button class="cta">시작하기 →</button>
+    </div>
+  </section>
+
+  <p class="foot">
+    파일: <code>reports/2026-05-17-display-en-face-final.html</code> · 탐색용 — 시스템 미반영.
+    네 패널 모두 동일 구조 — <b>영문 face 만 다름, 한글은 전부 Pretendard 자동 fallback</b>.
+    face 확정되면 <code>fontTokens.display</code> = <code>'<face>','Pretendard Variable',…</code> 스택 + <code>TEXT_VALUES</code> 거대 스케일로 시스템 작업 착수.
+  </p>
+
+</body>
+</html>
