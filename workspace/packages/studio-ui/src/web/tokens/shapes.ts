@@ -48,7 +48,7 @@ export type ShapeIntent = (typeof SHAPE_INTENTS)[number];
 // ───── height — interaction(tight) · layout(loose) ──────────────────────────
 //
 // interaction: chrome 자리 (Button · Input · NavItem · Chip).
-//   tight ×1.12 — md=32 (Button anchor, 동결) 에서 ±2 rung. 26/28/32/36/40.
+//   calm smooth (+4) — md=32 (Button anchor, 동결) 중심. 24/28/32/36/40.
 //   극적 대비 없음 — chrome 은 차분하게 변한다 (큰 CTA 도 40px, calm 인격).
 //
 // layout: container surface 자리 (Card · Sidebar · Modal · Drawer).
@@ -56,7 +56,7 @@ export type ShapeIntent = (typeof SHAPE_INTENTS)[number];
 
 export const SHAPE_HEIGHT = {
   xs: {
-    interaction: "1.375rem", // 22px — 컴팩트 chrome (btn-xs · 작은 row · IconButton xs)
+    interaction: "1.5rem", //   24px — 컴팩트 chrome (btn-xs · 작은 row · IconButton xs)
     layout: "4rem", //          64px — thin banner · 미니 카드
   },
   sm: {
@@ -72,7 +72,7 @@ export const SHAPE_HEIGHT = {
     layout: "13.5rem", //      216px — chart · feature card
   },
   xl: {
-    interaction: "2.75rem", //  44px — 큰 CTA (simulizer 의 xl 자리, hero 옆 무게)
+    interaction: "2.5rem", //   40px — 큰 CTA (calm 인격, hero 옆 무게)
     layout: "20rem", //        320px — large feature
   },
 } as const;
@@ -93,34 +93,33 @@ export const SHAPE_WIDTH = {
 
 // ───── padding — interaction · layout 두 자리 ──────────────────────────────
 //
-// interaction: interactive 가로/세로 (Button · Field · Chip · NavItem · Tab).
-//   5 단 모두 paddingX === paddingY 라 한 ladder 로 통합. Box prop `paddingX="md"` /
-//   `paddingY="md"` 두 prop 모두 이 ladder 참조. 미래 비대칭 자리 생기면 다시 분리.
+// interaction: interactive 가로 padding (Button · Field · Chip · NavItem · Tab).
+//   chrome 은 height 고정 + 가로 padding 으로 폭 결정 (sizeLadderRules 가 paddingLeft/
+//   Right 만 적용, 세로는 height·center). Box paddingX/paddingY 도 이 ladder 참조.
 //
-// layout: block container uniform padding (Card · block).
+// layout: block container uniform padding (Card · block). editorial 호흡 — md=20.
 
-// Simulizer density — 전 ladder 축소. md anchor 도 줄어 (technical product 어휘).
-// interaction: 6/8/10/12/14. layout: 6/10/14/20/32.
+// interaction: 8/10/12/16/20. layout: 10/14/20/28/40.
 export const SHAPE_PADDING = {
   xs: {
-    interaction: "0.375rem", //  6px — btn-xs · compact chrome
-    layout: "0.375rem", //       6px
-  },
-  sm: {
-    interaction: "0.5rem", //    8px — btn-sm
+    interaction: "0.5rem", //    8px — btn-xs · compact chrome
     layout: "0.625rem", //      10px
   },
+  sm: {
+    interaction: "0.625rem", // 10px — btn-sm
+    layout: "0.875rem", //      14px
+  },
   md: {
-    interaction: "0.625rem", // 10px — Button · Input · Chip ◀ anchor
-    layout: "0.875rem", //      14px — Card · block ◀ anchor (simulizer 의 sp-3.5)
+    interaction: "0.75rem", //  12px — Button · Input · Chip ◀ anchor
+    layout: "1.25rem", //       20px — Card · block ◀ anchor (editorial 호흡)
   },
   lg: {
-    interaction: "0.75rem", //  12px — tab-trigger · prominent
-    layout: "1.25rem", //       20px — main content
+    interaction: "1rem", //     16px — tab-trigger · prominent
+    layout: "1.75rem", //       28px — main content
   },
   xl: {
-    interaction: "0.875rem", // 14px — 큰 CTA
-    layout: "2rem", //          32px
+    interaction: "1.25rem", //  20px — 큰 CTA
+    layout: "2.5rem", //        40px
   },
 } as const;
 
@@ -128,13 +127,13 @@ export const SHAPE_PADDING = {
 //
 // loose ×1.5 — flex/grid 간격은 실제로 크게 변한다 (icon+label 8 ↔ navbar 36).
 
-// Simulizer density — gap 도 전체 축소.
+// editorial 호흡 — default(md) gap 16 으로 화면이 숨 쉰다. icon-label 만 tight(xs/sm).
 export const SHAPE_GAP = {
   xs: "0.375rem", //  6px — inline icon + label
-  sm: "0.5rem",   //  8px — default flex (Inline 짝 atom 간격)
-  md: "0.75rem",  // 12px — Card 내부 row · default Stack ◀ default
-  lg: "1.25rem",  // 20px — alert · sidebar block 간격
-  xl: "2rem",     // 32px — page-level section 사이
+  sm: "0.625rem", // 10px — 작은 flex · button/nav icon-label
+  md: "1rem",     // 16px — Card 내부 row · default Stack ◀ default
+  lg: "1.5rem",   // 24px — alert · sidebar block 간격
+  xl: "2.25rem",  // 36px — page-level section 사이
 } as const;
 
 // ───── radius — interaction(단일) · layout(3 단) ──────────────────────────
@@ -150,13 +149,13 @@ export const SHAPE_GAP = {
 export const RADIUS_LAYOUT_SIZES = ["sm", "md", "lg"] as const;
 export type RadiusLayoutSize = (typeof RADIUS_LAYOUT_SIZES)[number];
 
-// Simulizer density — radius 축소. interaction 6px (simulizer r-sm). layout 6/8/12.
+// editorial 선에서 살짝 부드럽게. interaction 8px. layout 10/12/16.
 export const SHAPE_RADIUS = {
-  interaction: "0.375rem", // 6px — Button · Field · Chip · NavItem 등
+  interaction: "0.5rem", // 8px — Button · Field · Chip · NavItem 등
   layout: {
-    sm: "0.375rem",  //  6px — Tooltip · Popover · 작은 surface (simulizer r-sm)
-    md: "0.5rem",    //  8px — Card · Modal ◀ anchor (simulizer r-md, technical)
-    lg: "0.75rem",   // 12px — 큰 Marketing card (simulizer r-lg)
+    sm: "0.625rem",  // 10px — Tooltip · Popover · 작은 surface
+    md: "0.75rem",   // 12px — Card · Modal ◀ anchor
+    lg: "1rem",      // 16px — 큰 Marketing card
   },
 } as const;
 
@@ -172,29 +171,27 @@ export const SHAPE_RADIUS = {
 // lineHeight, tracking} 의 5 단 ladder) 하는 자리 — Shape 시스템 성숙화 의제.
 
 // chrome text 는 *인터랙티브 글자* — text variant 처럼 극적으로 안 커진다.
-// 11~17px 의 좁은 위계 (Button/Field/Chip 내부 글자의 현실 범위).
-// Simulizer density — chrome text size 도 살짝 축소.
+// 11~17px 의 좁은 위계 (Button/Field/Chip 내부 글자의 현실 범위). md=13 anchor 동결.
 export const SHAPE_FONT_SIZE = {
-  xs: "0.625rem",   // 10px — 가장 작은 chrome (btn-xs · spec sheet 라벨)
-  sm: "0.6875rem",  // 11px — Chip · btn-sm · 작은 metadata
+  xs: "0.6875rem",  // 11px — 가장 작은 chrome (btn-xs · spec sheet 라벨)
+  sm: "0.75rem",    // 12px — Chip · btn-sm · 작은 metadata
   md: "0.8125rem",  // 13px — Button · Input · NavItem ◀ default (anchor 유지)
-  lg: "0.875rem",   // 14px — prominent CTA
-  xl: "1rem",       // 16px — 큰 CTA
+  lg: "0.9375rem",  // 15px — prominent CTA
+  xl: "1.0625rem",  // 17px — 큰 CTA
 } as const;
 
 // ───── dot — flat, tight ──────────────────────────────────────────────────
 //
 // 작은 시각 요소의 크기 — Icon · Dot · Spinner · ProgressRing · IconButton 공용.
-// chrome 자산이라 tight ×1.12, md=16 anchor (동결). 13~20px 범위.
+// chrome 자산이라 tight, md=16 anchor (동결). 12~24px 범위.
 // (이전 icon ladder + dot ladder 통합 — Dot atom 도 이 축을 쓴다.)
 
-// Simulizer density — dot/icon 축소 (10/12/14/16/18 ladder, simulizer ic ladder 와 동일).
 export const SHAPE_DOT = {
-  xs: "0.625rem",  // 10px — status dot · 작은 표시자
-  sm: "0.75rem",   // 12px — button inline icon
-  md: "0.875rem",  // 14px — sidebar nav icon ◀ anchor
-  lg: "1rem",      // 16px — alert icon
-  xl: "1.25rem",   // 20px
+  xs: "0.75rem",   // 12px — status dot · 작은 표시자
+  sm: "0.875rem",  // 14px — button inline icon
+  md: "1rem",      // 16px — sidebar nav icon ◀ anchor
+  lg: "1.25rem",   // 20px — alert icon
+  xl: "1.5rem",    // 24px
 } as const;
 
 // ───── measure — prose 줄길이 (readable line-length) ───────────────────────
@@ -238,11 +235,11 @@ export const TEXTURE_TYPES = ["dots", "grid", "lines"] as const;
 export type TextureTypes = (typeof TEXTURE_TYPES)[number];
 
 export const SHADOW_VALUES: Record<ShadowLevels, string> = {
-  // simulizer-aligned 다층 shadow. 라이트 모드에서 카드 elevation 이 보이도록 강화.
-  // multi-layer: 가까운 빛 + 멀리 떠 있는 ambient 두 겹.
-  sm: "0 1px 2px rgba(15, 23, 42, 0.04), 0 1px 3px rgba(15, 23, 42, 0.06)",
-  md: "0 2px 4px rgba(15, 23, 42, 0.04), 0 4px 12px rgba(15, 23, 42, 0.08)",
-  lg: "0 4px 8px rgba(15, 23, 42, 0.06), 0 16px 32px rgba(15, 23, 42, 0.10)",
+  // warm 다층 shadow — cream 정체성. 차가운 slate 대신 warm coffee tone (56,42,28).
+  // multi-layer: 가까운 빛 + 멀리 떠 있는 ambient 두 겹. 카드가 테두리 없이도 뜬다.
+  sm: "0 1px 2px rgba(56, 42, 28, 0.05), 0 2px 5px rgba(56, 42, 28, 0.06)",
+  md: "0 2px 6px rgba(56, 42, 28, 0.06), 0 8px 18px rgba(56, 42, 28, 0.08)",
+  lg: "0 4px 12px rgba(56, 42, 28, 0.08), 0 18px 36px rgba(56, 42, 28, 0.10)",
 };
 
 // ───── Shape constants — 전역 1D (모든 컴포넌트 공통) ───────────────────────

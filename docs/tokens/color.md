@@ -16,12 +16,12 @@ literal hex 다. palette 에서 derive 하지 않는다. 6 key × 2 모드. dark
 
 | 키 | light | dark | 용도 |
 |---|---|---|---|
-| `bg` | `#fbfaf7` | `#1a1a1a` | 페이지 · body 배경 |
+| `bg` | `#ffffff` | `#1a1a1a` | 페이지 · body 배경 |
 | `fg` | `#1a1a1a` | `#ede8e0` | 본문 텍스트 |
 | `fgMuted` | `#8a8580` | `#9b918a` | placeholder · helper · caption · overline |
 | `fgDisabled` | `#bfbab3` | `#4a423c` | disabled 텍스트 |
-| `border` | `#e8e4dd` | `#2c2c2c` | 일반 border |
-| `borderStrong` | `#cfcabf` | `#3a3a3a` | 강조 border (hover · status) |
+| `border` | `#e7e8ea` | `#2c2c2c` | 일반 border |
+| `borderStrong` | `#d3d4d9` | `#3a3a3a` | 강조 border (hover · status) |
 
 TS 경로: `tokens.color.semantic.{bg|fg|fgMuted|fgDisabled|border|borderStrong}`.
 
@@ -31,8 +31,8 @@ TS 경로: `tokens.color.semantic.{bg|fg|fgMuted|fgDisabled|border|borderStrong}
 
 | level | light | dark | 용도 |
 |---|---|---|---|
-| `canvas` | `#fbfaf7` | `#1a1a1a` | 페이지 가장 바깥 surface |
-| `subtle` | `#f4f2ec` | `#141414` | recessed (sidebar · table head · section bg) |
+| `canvas` | `#ffffff` | `#1a1a1a` | 페이지 가장 바깥 surface |
+| `subtle` | `#f3f4f5` | `#141414` | recessed (sidebar · table head · section bg) |
 | `elevated` | `#ffffff` | `#242424` | raised (Card · Modal · Popover) |
 | `overlay` | `rgba(40, 30, 20, 0.5)` | `rgba(0, 0, 0, 0.7)` | modal 위 dim 막 |
 

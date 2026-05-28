@@ -12,23 +12,23 @@ Shape 는 가장 카탈로그가 두꺼운 도메인이다. 5 단 ShapeSizes lad
 
 ## ShapeSizes ladder
 
-5 단 (`xs · sm · md · lg · xl`) 위에 9 개 축이 얹힌다. 각 축은 자기 *intent* 에 따라 곡선이 정해진다. interaction 은 tight (xs 22 → xl 44, span × 2), layout 은 loose (rung × 1.5, span × 5). anchor (`md`) 는 컴포넌트 default 라 동결된다.
+5 단 (`xs · sm · md · lg · xl`) 위에 9 개 축이 얹힌다. 각 축은 자기 *intent* 에 따라 곡선이 정해진다. interaction 은 tight (xs 24 → xl 40, calm smooth), layout 은 loose (rung × 1.5, span × 5). anchor (`md`) 는 컴포넌트 default 라 동결된다.
 
 | axis · intent | bucket | xs | sm | md (anchor) | lg | xl | 용도 |
 |---|---|---|---|---|---|---|---|
-| `height.interaction` | tight | 22px | 28px | **32px** | 36px | 44px | Button · Field · NavItem chrome · Avatar |
+| `height.interaction` | tight | 24px | 28px | **32px** | 36px | 40px | Button · Field · NavItem chrome · Avatar |
 | `height.layout` | loose | 64px | 96px | **144px** | 216px | 320px | Card · Modal · Drawer container |
 | `width.layout` | loose | 72px | 108px | **160px** | 240px | 360px | column · narrow container |
-| `padding.interaction` | tight | 6px | 8px | **10px** | 12px | 14px | Button · Field · Chip 가로 / 세로 |
-| `padding.layout` | loose | 6px | 10px | **14px** | 20px | 32px | block container uniform |
-| `gap` | loose | 6px | 8px | **12px** | 20px | 32px | flex · grid 간격 |
-| `fontSize` | tight | 10px | 11px | **13px** | 14px | 16px | chrome text (Button · Field · Dropdown) |
-| `dot` | tight | 10px | 12px | **14px** | 16px | 20px | Icon · Dot · Spinner · ProgressRing · IconButton |
+| `padding.interaction` | tight | 8px | 10px | **12px** | 16px | 20px | Button · Field · Chip 가로 (chrome) |
+| `padding.layout` | loose | 10px | 14px | **20px** | 28px | 40px | block container uniform |
+| `gap` | loose | 6px | 10px | **16px** | 24px | 36px | flex · grid 간격 |
+| `fontSize` | tight | 11px | 12px | **13px** | 15px | 17px | chrome text (Button · Field · Dropdown) |
+| `dot` | tight | 12px | 14px | **16px** | 20px | 24px | Icon · Dot · Spinner · ProgressRing · IconButton |
 | `measure` | loose | 448px | 512px | **608px** | 672px | 736px | prose 줄길이 (Box `measure` → max-width) |
 
 `height` 와 `padding` 만 intent 로 split 된다. interaction 의 호흡 (32px chrome) 과 layout 의 호흡 (144px container) 이 같은 ladder 를 공유하면 비례가 무너지기 때문이다. `width` 는 layout intent 만 존재한다. interaction 폭은 컨텐츠가 정한다.
 
-rem 환산: 22px = 1.375rem · 32px = 2rem · 144px = 9rem · 13px = 0.8125rem · 608px = 38rem (약 70ch, body lineHeight 와 함께 잡지 본문 호흡).
+rem 환산: 24px = 1.5rem · 32px = 2rem · 144px = 9rem · 13px = 0.8125rem · 608px = 38rem (약 70ch, body lineHeight 와 함께 잡지 본문 호흡).
 
 TS 경로: `tokens.shapes.{height|width|padding}.{size}.{intent}` · `tokens.shapes.{gap|fontSize|dot|measure}.{size}`.
 
@@ -38,10 +38,10 @@ interactive chrome 에서는 size 차이가 시각적으로 분간되지 않고,
 
 | intent · key | 값 | 용도 |
 |---|---|---|
-| `interaction` | 6px (0.375rem) | 모든 interactive chrome (단일) — Button · Field · Chip · NavItem · Kbd · Code · Checkbox · IconButton · Badge · Menu · Calendar · CommandPalette input |
-| `layout.sm` | 6px (0.375rem) | 작은 surface — Tooltip · NotificationCenter |
-| `layout.md` (anchor) | 8px (0.5rem) | Card · Modal · Popover · Toast · CodeBlock · FilterPanel |
-| `layout.lg` | 12px (0.75rem) | 큰 Marketing card · CommandPalette panel |
+| `interaction` | 8px (0.5rem) | 모든 interactive chrome (단일) — Button · Field · Chip · NavItem · Kbd · Code · Checkbox · IconButton · Badge · Menu · Calendar · CommandPalette input |
+| `layout.sm` | 10px (0.625rem) | 작은 surface — Tooltip · NotificationCenter |
+| `layout.md` (anchor) | 12px (0.75rem) | Card · Modal · Popover · Toast · CodeBlock · FilterPanel |
+| `layout.lg` | 16px (1rem) | 큰 Marketing card · CommandPalette panel |
 
 Button 만 size 별로 fontWeight ladder 를 추가로 탄다: `xs / sm / md = 500` (medium floor), `lg = 600`, `xl = 700`. 강조 요소라 chrome 이 커질수록 글자가 무거워진다. Field · Dropdown · SearchInput 은 input value 영역이라 weight 변동 없음 (400 고정).
 
@@ -53,9 +53,9 @@ TS 경로: `tokens.shapes.radius.interaction` · `tokens.shapes.radius.layout.{s
 
 | level | 값 | 용도 |
 |---|---|---|
-| `sm` | `0 1px 2px rgba(15, 23, 42, 0.04), 0 1px 3px rgba(15, 23, 42, 0.06)` | StatCard 등 card-elev |
-| `md` | `0 2px 4px rgba(15, 23, 42, 0.04), 0 4px 12px rgba(15, 23, 42, 0.08)` | hover 떠오름 |
-| `lg` | `0 4px 8px rgba(15, 23, 42, 0.06), 0 16px 32px rgba(15, 23, 42, 0.10)` | Modal · Dropdown · 큰 overlay |
+| `sm` | `0 1px 2px rgba(56, 42, 28, 0.05), 0 2px 5px rgba(56, 42, 28, 0.06)` | StatCard 등 card-elev |
+| `md` | `0 2px 6px rgba(56, 42, 28, 0.06), 0 8px 18px rgba(56, 42, 28, 0.08)` | hover 떠오름 |
+| `lg` | `0 4px 12px rgba(56, 42, 28, 0.08), 0 18px 36px rgba(56, 42, 28, 0.10)` | Modal · Dropdown · 큰 overlay |
 
 TS 경로: `tokens.shapes.shadow.{sm|md|lg}`.
 

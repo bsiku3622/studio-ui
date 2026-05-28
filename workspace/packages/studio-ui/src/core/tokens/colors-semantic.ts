@@ -17,14 +17,14 @@ export type SemanticColors = {
 
 export const semanticColorTokens: Record<"light" | "dark", SemanticColors> = {
   light: {
-    // Quiet Cream — *barely* warm. cream 정체성 유지하되 simulizer 의 clean white
-    // 처럼 *공기처럼 사라지는* 배경 역할. 카드/콘텐츠가 surface 의 warmth 에 물들지 않도록.
-    bg: "#fbfaf7",
+    // Fresh white — 본문·카드 white, 사이드바(subtle)만 cool-neutral 회색.
+    // 카드는 border + warm soft shadow 로 분리. warmth 는 accent·shadow·dark 모드가 짊.
+    bg: "#ffffff",
     fg: "#1a1a1a",
     fgMuted: "#8a8580",
     fgDisabled: "#bfbab3",
-    border: "#e8e4dd",
-    borderStrong: "#cfcabf",
+    border: "#e7e8ea",
+    borderStrong: "#d3d4d9",
   },
   dark: {
     // light fg (#1a1a1a) 를 다크 bg 로 — 검정도 cream coffee 도 아닌 중간 자리.
@@ -76,10 +76,9 @@ export const isSurfaceColor = (c: string): c is SurfaceColors =>
 
 export const surfaceColorSlots: Record<"light" | "dark", Record<SurfaceColors, string>> = {
   light: {
-    // Surface ladder — cream warmth 는 *살짝* 만, contrast 와 elevation 위계 강조.
-    // elevated 는 거의 white — 카드/모달이 *떠오르는* 느낌을 명확히.
-    canvas: "#fbfaf7",
-    subtle: "#f4f2ec",
+    // Fresh white — canvas/elevated white. subtle 만 cool-neutral 회색 (사이드바·recessed).
+    canvas: "#ffffff",
+    subtle: "#f3f4f5",
     elevated: "#ffffff",
     overlay: "rgba(40, 30, 20, 0.5)",
   },
