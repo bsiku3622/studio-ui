@@ -149,13 +149,14 @@ export const SHAPE_GAP = {
 export const RADIUS_LAYOUT_SIZES = ["sm", "md", "lg"] as const;
 export type RadiusLayoutSize = (typeof RADIUS_LAYOUT_SIZES)[number];
 
-// editorial 선에서 살짝 부드럽게. interaction 8px. layout 10/12/16.
+// 샤프한 editorial 선 — ppt-system 정렬 (3~8px 의 각진 인쇄물 결). 둥근 SaaS 룩
+// 회피. interaction 4px. layout 6/8/10.
 export const SHAPE_RADIUS = {
-  interaction: "0.5rem", // 8px — Button · Field · Chip · NavItem 등
+  interaction: "0.25rem", // 4px — Button · Field · Chip · NavItem 등
   layout: {
-    sm: "0.625rem",  // 10px — Tooltip · Popover · 작은 surface
-    md: "0.75rem",   // 12px — Card · Modal ◀ anchor
-    lg: "1rem",      // 16px — 큰 Marketing card
+    sm: "0.375rem",  // 6px — Tooltip · Popover · 작은 surface
+    md: "0.5rem",    // 8px — Card · Modal ◀ anchor
+    lg: "0.625rem",  // 10px — 큰 Marketing card
   },
 } as const;
 

@@ -195,9 +195,10 @@ export const TEXT_DEFAULT_FG: Record<TextVariants, "fg" | "fgMuted"> = {
 export const TEXT_DISPLAY_FONT_VARIANTS = new Set<TextVariants>(["display"]);
 
 // ───── mono font 적용 variant ────────────────────────────────────────────
-// 현재 비어있음 — overline 은 sans 유지 (한글 고딕 fallback 이 자연스러움).
-// mono 는 code · Kbd 같은 *직접 코드/키 라벨* 에만. 일반 chrome 라벨 (overline)
-// 은 시스템 sans 가 한·영 일관성에 맞음. simulizer 식 *mono 어디든* 패턴은
-// editorial 정체성과 충돌해 부적합.
+// overline = chrome 라벨 자리 → mono uppercase tracking 으로 emit (Modern
+// Editorial 시그니처: eyebrow · 사이드바 섹션 · meta · table header 가 한 결).
+// font.mono 스택이 한·영 하이브리드 — 영문 chrome 은 JetBrains Mono, 한글은
+// Pretendard fallback 으로 빠져 한·영 일관성을 보존한다 (mono 글리프 없는 한글
+// tofu 회피). code · Kbd 의 직접 코드/키 라벨은 atom 차원에서 mono 적용 (별개).
 
-export const TEXT_MONO_FONT_VARIANTS = new Set<TextVariants>([]);
+export const TEXT_MONO_FONT_VARIANTS = new Set<TextVariants>(["overline"]);

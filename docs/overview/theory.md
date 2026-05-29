@@ -10,7 +10,7 @@ Studio UI 의 개념 모델을 정의한다. 무엇을 시스템으로 보고, �
 
 ## Identity
 
-시각 정체성은 **Modern Editorial & Quiet Cream** 이다. light 모드 배경은 종이결의 따뜻한 크림 (`#fbfaf7`), dark 모드 배경은 검정이 아니라 light 의 글자색을 면으로 쓴 짙은 회색 (`#1a1a1a`) 이다. 글자와 인터랙션 overlay 는 dark 에서도 warm cream tone 을 유지해 정체성이 글자에 남는다. 8 색 palette 는 이 두 톤 위에 적게, 결정적으로 등장한다.
+시각 정체성은 **Modern Editorial & Quiet Cream** 이다. light 모드 배경은 종이결의 따뜻한 크림 (`#faf9f7`), dark 모드 배경은 검정이 아니라 light 의 글자색을 면으로 쓴 짙은 회색 (`#1a1a1a`) 이다. 글자와 인터랙션 overlay 는 dark 에서도 warm cream tone 을 유지해 정체성이 글자에 남는다. 8 색 palette 는 이 두 톤 위에 적게, 결정적으로 등장한다.
 
 | 측면 | 결정 |
 |---|---|

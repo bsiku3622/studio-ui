@@ -16,12 +16,25 @@ globalStyle(`${docsProse} p`, {
   margin: 0,
 });
 
+// editorial measure — 본문 텍스트 블록은 읽기 줄길이(≈70ch)로 가둔다. 표·코드블록은
+// full-bleed (도판 자리). 텍스트 컬럼 + 넓은 figure 의 잡지식 대비가 editorial 결.
+globalStyle(
+  `${docsProse} p, ${docsProse} ul, ${docsProse} ol, ${docsProse} blockquote, ${docsProse} h1, ${docsProse} h3, ${docsProse} h4, ${docsProse} h5, ${docsProse} h6`,
+  {
+    maxWidth: tokens.shapes.measure.xl,
+  },
+);
+
 // heading 위쪽 — 섹션 break의 시각 위계.
 // Stack의 gap.md (16px) 위에 margin-top이 더해진다.
 // h2: 16 + 32 = 48px (큰 섹션), h3: 16 + 24 = 40px, h4+: 16 + 16 = 32px.
 // :first-child 에서는 margin-top 0 — 페이지 시작 자리에서는 위 갭이 불필요.
+// h2 는 editorial 섹션 rule — 아래 hairline 으로 장(章) 경계를 긋는다 (텍스트 컬럼 폭).
 globalStyle(`${docsProse} h2`, {
   marginTop: tokens.shapes.gap.xl,
+  maxWidth: tokens.shapes.measure.xl,
+  paddingBottom: tokens.shapes.gap.sm,
+  borderBottom: `${tokens.shapes.constants.borderWidth} solid ${tokens.color.semantic.border}`,
 });
 globalStyle(`${docsProse} h3`, {
   marginTop: tokens.shapes.gap.lg,

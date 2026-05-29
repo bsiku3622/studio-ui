@@ -17,14 +17,15 @@ export type SemanticColors = {
 
 export const semanticColorTokens: Record<"light" | "dark", SemanticColors> = {
   light: {
-    // Fresh white — 본문·카드 white, 사이드바(subtle)만 cool-neutral 회색.
-    // 카드는 border + warm soft shadow 로 분리. warmth 는 accent·shadow·dark 모드가 짊.
-    bg: "#ffffff",
+    // Warm cream — canvas 부터 cream(#faf9f7). 면·rule·글자 모두 한 warm tone 에서
+    // 도출 (Modern Editorial 정체성을 light 면 전체에 커밋 — 순백+cool gray 거부).
+    // 카드는 elevated(white) 가 cream canvas 위로 살짝 떠 분리 + warm hairline rule.
+    bg: "#faf9f7",
     fg: "#1a1a1a",
     fgMuted: "#8a8580",
     fgDisabled: "#bfbab3",
-    border: "#e7e8ea",
-    borderStrong: "#d3d4d9",
+    border: "#e5e1da",
+    borderStrong: "#d8d2c7",
   },
   dark: {
     // light fg (#1a1a1a) 를 다크 bg 로 — 검정도 cream coffee 도 아닌 중간 자리.
@@ -76,9 +77,10 @@ export const isSurfaceColor = (c: string): c is SurfaceColors =>
 
 export const surfaceColorSlots: Record<"light" | "dark", Record<SurfaceColors, string>> = {
   light: {
-    // Fresh white — canvas/elevated white. subtle 만 cool-neutral 회색 (사이드바·recessed).
-    canvas: "#ffffff",
-    subtle: "#f3f4f5",
+    // Warm cream 3 단 — canvas(cream) → subtle(더 짙은 cream, recessed: 사이드바·table head)
+    // → elevated(white, raised: card·modal 이 cream 위로 떠오름). dark 의 depth 모델 mirror.
+    canvas: "#faf9f7",
+    subtle: "#f2efea",
     elevated: "#ffffff",
     overlay: "rgba(40, 30, 20, 0.5)",
   },

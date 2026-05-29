@@ -27,6 +27,7 @@ export const calendarGrid = style({
 
 export const calendarWeekday = style({
   textAlign: "center",
+  fontFamily: tokens.font.mono,
   fontSize: tokens.text.variant.overline.size,
   fontWeight: tokens.text.variant.overline.weight,
   color: tokens.color.semantic.fgMuted,

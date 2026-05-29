@@ -57,7 +57,7 @@ tokens.shapes.padding.md.layout        // 1rem
 - **weight** — `normal · medium · semibold · bold` 4 단. variant 내장 weight 와 직교, `Text` 의 `weight` prop 으로 override.
 - **tracking** — `tight · wide`. variant 내장값에 더해 Badge · Kbd · Table header 같은 chrome atom 내부에서 적용된다. `<Text>` 에 직접 거는 prop 은 없다.
 
-`<Text>` 가 단일 어휘다. 시각 위계는 `variant`, 의미 태그는 `as` 가 자리이며 둘은 직교한다. `caption · overline` 만 자동 `fgMuted`, `overline` 만 자동 `uppercase` 다. `display` 만 editorial display 폰트 (Bricolage Grotesque) 를 쓰고, 나머지는 모두 sans 패밀리다.
+`<Text>` 가 단일 어휘다. 시각 위계는 `variant`, 의미 태그는 `as` 가 자리이며 둘은 직교한다. `caption · overline` 만 자동 `fgMuted`, `overline` 만 자동 `uppercase` 다. 폰트 패밀리도 variant 가 정한다: `display` 는 editorial display (Bricolage Grotesque), `overline` 은 mono (JetBrains Mono — chrome 라벨 시그니처. 한글은 Pretendard fallback 으로 빠지는 한·영 하이브리드), 나머지는 모두 sans 다.
 
 chrome 컴포넌트 (`Button · Field · Dropdown · SearchInput`) 의 내부 텍스트는 `tokens.shapes.fontSize.{size}` ladder 를 따로 쓴다. text variant 와 직교하는 chrome text 축이다.
 

@@ -29,7 +29,7 @@ export const StatCard = ({
   delta,
   trend = "flat",
   subtext,
-  elevation = "sm",
+  elevation = "none",
   padding,
   className,
   style,

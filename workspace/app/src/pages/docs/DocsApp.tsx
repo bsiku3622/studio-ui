@@ -11,10 +11,14 @@ import { useLocation, useNavigate, useParams } from "react-router-dom";
 import {
   AppFrame,
   Box,
+  Divider,
+  Inline,
+  Spacer,
   Spinner,
   Stack,
   TableOfContents,
   Text,
+  tokens,
   type AppFrameNavItem,
 } from "@studio-baeks/studio-ui";
 
@@ -40,6 +44,10 @@ export const DocsApp = () => {
   // 빈 slug면 site home 또는 default doc.
   const activeSlug = splat || DEFAULT_SLUG;
   const doc = findDoc(activeSlug);
+
+  // editorial masthead — 이 문서가 속한 섹션(장 제목) kicker.
+  const groupTitle =
+    DOCS_GROUPS.find((g) => g.slugs.includes(activeSlug))?.title ?? "Docs";
 
   // content lazy load. slug 변경마다 fetch (Vite 가 같은 module 두 번째 호출은 cache).
   const [content, setContent] = useState<string | null>(null);
@@ -133,7 +141,24 @@ export const DocsApp = () => {
             <Text variant="caption" muted>Loading…</Text>
           </Stack>
         ) : (
-          <MarkdownRenderer content={content} currentSlug={activeSlug} />
+          <Stack gap="lg">
+            {/* editorial masthead — 잡지 기사 오프너: 장(章) kicker + 경로 메타 + hairline. */}
+            <Inline align="baseline" gap="md">
+              <Text variant="overline" muted>
+                {groupTitle}
+              </Text>
+              <Spacer />
+              <Text
+                variant="caption"
+                muted
+                style={{ fontFamily: tokens.font.mono }}
+              >
+                docs / {activeSlug || "home"}
+              </Text>
+            </Inline>
+            <Divider />
+            <MarkdownRenderer content={content} currentSlug={activeSlug} />
+          </Stack>
         )}
       </Box>
     </AppFrame>

@@ -17,6 +17,7 @@ export const tocRoot = style({
 
 export const tocTitle = style({
   flexShrink: 0,
+  fontFamily: tokens.font.mono,
   fontSize: tokens.text.variant.overline.size,
   fontWeight: tokens.text.variant.overline.weight,
   letterSpacing: tokens.text.variant.overline.tracking,

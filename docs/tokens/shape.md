@@ -38,10 +38,10 @@ interactive chrome 에서는 size 차이가 시각적으로 분간되지 않고,
 
 | intent · key | 값 | 용도 |
 |---|---|---|
-| `interaction` | 8px (0.5rem) | 모든 interactive chrome (단일) — Button · Field · Chip · NavItem · Kbd · Code · Checkbox · IconButton · Badge · Menu · Calendar · CommandPalette input |
-| `layout.sm` | 10px (0.625rem) | 작은 surface — Tooltip · NotificationCenter |
-| `layout.md` (anchor) | 12px (0.75rem) | Card · Modal · Popover · Toast · CodeBlock · FilterPanel |
-| `layout.lg` | 16px (1rem) | 큰 Marketing card · CommandPalette panel |
+| `interaction` | 4px (0.25rem) | 모든 interactive chrome (단일) — Button · Field · Chip · NavItem · Kbd · Code · Checkbox · IconButton · Badge · Menu · Calendar · CommandPalette input |
+| `layout.sm` | 6px (0.375rem) | 작은 surface — Tooltip · NotificationCenter |
+| `layout.md` (anchor) | 8px (0.5rem) | Card · Modal · Popover · Toast · CodeBlock · FilterPanel |
+| `layout.lg` | 10px (0.625rem) | 큰 Marketing card · CommandPalette panel |
 
 Button 만 size 별로 fontWeight ladder 를 추가로 탄다: `xs / sm / md = 500` (medium floor), `lg = 600`, `xl = 700`. 강조 요소라 chrome 이 커질수록 글자가 무거워진다. Field · Dropdown · SearchInput 은 input value 영역이라 weight 변동 없음 (400 고정).
 

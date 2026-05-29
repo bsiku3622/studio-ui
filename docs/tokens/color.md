@@ -16,12 +16,12 @@ literal hex 다. palette 에서 derive 하지 않는다. 6 key × 2 모드. dark
 
 | 키 | light | dark | 용도 |
 |---|---|---|---|
-| `bg` | `#ffffff` | `#1a1a1a` | 페이지 · body 배경 |
+| `bg` | `#faf9f7` | `#1a1a1a` | 페이지 · body 배경 |
 | `fg` | `#1a1a1a` | `#ede8e0` | 본문 텍스트 |
 | `fgMuted` | `#8a8580` | `#9b918a` | placeholder · helper · caption · overline |
 | `fgDisabled` | `#bfbab3` | `#4a423c` | disabled 텍스트 |
-| `border` | `#e7e8ea` | `#2c2c2c` | 일반 border |
-| `borderStrong` | `#d3d4d9` | `#3a3a3a` | 강조 border (hover · status) |
+| `border` | `#e5e1da` | `#2c2c2c` | 일반 border (warm hairline rule) |
+| `borderStrong` | `#d8d2c7` | `#3a3a3a` | 강조 border (hover · status) |
 
 TS 경로: `tokens.color.semantic.{bg|fg|fgMuted|fgDisabled|border|borderStrong}`.
 
@@ -31,9 +31,9 @@ TS 경로: `tokens.color.semantic.{bg|fg|fgMuted|fgDisabled|border|borderStrong}
 
 | level | light | dark | 용도 |
 |---|---|---|---|
-| `canvas` | `#ffffff` | `#1a1a1a` | 페이지 가장 바깥 surface |
-| `subtle` | `#f3f4f5` | `#141414` | recessed (sidebar · table head · section bg) |
-| `elevated` | `#ffffff` | `#242424` | raised (Card · Modal · Popover) |
+| `canvas` | `#faf9f7` | `#1a1a1a` | 페이지 가장 바깥 surface (warm cream) |
+| `subtle` | `#f2efea` | `#141414` | recessed (sidebar · table head · section bg) |
+| `elevated` | `#ffffff` | `#242424` | raised (Card · Modal · Popover) — cream canvas 위로 white 가 떠오름 |
 | `overlay` | `rgba(40, 30, 20, 0.5)` | `rgba(0, 0, 0, 0.7)` | modal 위 dim 막 |
 
 TS 경로: `tokens.color.surface.{canvas|subtle|elevated|overlay}`.
@@ -66,12 +66,12 @@ TS 경로: `tokens.color.system.{disabledOpacity|borderFocus}`.
 
 ## Font
 
-mode-independent. 3 키. `display` 는 editorial face 이며 `Text variant="display"` 한 자리에만 적용된다. 그 외 모든 텍스트는 sans 를 상속한다. 영문은 Bricolage, 한글은 해당 글리프 부재로 Pretendard fallback 이 자동으로 작동한다.
+mode-independent. 3 키. `display` 는 editorial face 이며 `Text variant="display"` 한 자리에만 적용된다. `mono` 는 code · Kbd 와 **chrome 라벨**(`overline` variant · table header · TOC · Calendar 요일)에 적용된다 — Modern Editorial 시그니처. `mono` 스택 끝에 Pretendard 가 있어 *한·영 하이브리드* 로 작동한다: 영문 chrome 은 JetBrains Mono, mono 글리프 없는 한글은 Pretendard 로 빠진다. 그 외 본문 텍스트는 sans 를 상속한다 (영문 Bricolage/Pretendard, 한글 Pretendard fallback).
 
 | 키 | 값 |
 |---|---|
 | `sans` | `'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif` |
-| `mono` | `'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace` |
+| `mono` | `'JetBrains Mono', 'SF Mono', Menlo, Consolas, 'Pretendard Variable', Pretendard, monospace` |
 | `display` | `'Bricolage Grotesque', 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif` |
 
 TS 경로: `tokens.font.{sans|mono|display}`.

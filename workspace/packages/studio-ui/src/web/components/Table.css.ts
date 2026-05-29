@@ -14,6 +14,9 @@ export const tableRoot = style({
 
 export const tableHeaderCell = style({
   textAlign: "left",
+  // editorial spec-sheet 헤더 — overline 결을 mono 로 (한·영 하이브리드:
+  // 영문 컬럼명 JetBrains Mono, 한글 Pretendard fallback).
+  fontFamily: tokens.font.mono,
   fontSize: tokens.text.variant.overline.size,
   fontWeight: tokens.text.variant.overline.weight,
   color: tokens.color.semantic.fgMuted,

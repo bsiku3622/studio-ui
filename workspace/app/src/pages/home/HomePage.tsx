@@ -393,21 +393,30 @@ const DocsPreview = ({ onOpen }: { onOpen: () => void }) => (
   </Box>
 );
 
-// 섹션 머리 — kicker + 거대 display(영문 fg + 한글 절 primary) + 작은 설명.
+// 섹션 머리 — 잡지 기사 오프너: [kicker ········ NN] 메타 행 + hairline rule +
+// 거대 display(영문 fg + 한글 절 primary) + 작은 설명. docs masthead·ppt 코너
+// 메타와 같은 editorial 어휘로 사이트 전체 목소리를 통일한다.
 const Masthead = ({
   kicker,
+  index,
   en,
   enAccent,
   sub,
 }: {
   kicker: string;
+  index?: string;
   en: ReactNode;
   enAccent?: ReactNode;
   sub?: ReactNode;
 }) => (
   <Stack gap="lg">
     <Stack gap="md">
-      <Kicker>{kicker}</Kicker>
+      <Inline align="baseline" gap="md">
+        <Kicker>{kicker}</Kicker>
+        <Spacer />
+        {index !== undefined && <Kicker>{index}</Kicker>}
+      </Inline>
+      <Divider />
       <Text variant="display" as="h2">
         {en}
         {enAccent !== undefined && (
@@ -568,6 +577,7 @@ export const HomePage = () => {
       <Section color="subtle" paddingY="section" bg="noise">
         <Masthead
           kicker="Why Studio UI"
+          index="01 / 03"
           en="Beautiful DX."
           enAccent="아름다운 개발자 경험."
           sub="개발자가 결정하는 것이 적습니다. 나머지는 시스템이 책임집니다."
@@ -630,6 +640,7 @@ export const HomePage = () => {
       <Section color="canvas" paddingY="section">
         <Masthead
           kicker="Contents"
+          index="02 / 03"
           en="80 Components by"
           enAccent="5 Systems."
           sub="모든 시각 결정을 다섯 시스템이 나눠 맡습니다."
@@ -691,6 +702,7 @@ export const HomePage = () => {
       <Section color="canvas" paddingY="section">
         <Masthead
           kicker="Specimen"
+          index="03 / 03"
           en="한 컴포넌트를 만드는"
           enAccent="3가지 요소."
           sub="한 컴포넌트는 color × variant × size 의 곱. 나머지는 시스템이 정합니다."

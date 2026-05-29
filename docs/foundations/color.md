@@ -86,7 +86,7 @@ accent 한 색은 100→700 의 7 슬롯을 갖는다. slot 깊이는 양 끝(�
 
 ## light 와 dark
 
-light 의 글자색이 dark 의 배경이 되는 inversion 톤이다. light bg `#fbfaf7` 와 dark bg `#1a1a1a` 가 양 끝이고, 글자는 dark 에서도 warm cream 을 유지해 정체성이 글자에 남는다. 인터랙션 overlay 가 순흑 · 순백 alpha 가 아니라 warm rgba 인 이유도 같다. neutral dark 면에서도 인터랙션 순간 cream 톤이 살아 있어야 한다.
+light 의 글자색이 dark 의 배경이 되는 inversion 톤이다. light bg `#faf9f7` 와 dark bg `#1a1a1a` 가 양 끝이고, 글자는 dark 에서도 warm cream 을 유지해 정체성이 글자에 남는다. 인터랙션 overlay 가 순흑 · 순백 alpha 가 아니라 warm rgba 인 이유도 같다. neutral dark 면에서도 인터랙션 순간 cream 톤이 살아 있어야 한다.
 
 전환은 `[data-theme=dark]` 한 줄로 일어난다. accent slot 의 L 은 dark 에서 mode-wide (색에 무관), C 는 light × per-slot ratio 다. 한 곳에서 모든 색이 동시에 뒤집힌다.
 
