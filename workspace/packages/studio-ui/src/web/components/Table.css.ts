@@ -33,6 +33,9 @@ export const tableHeaderCell = style({
 });
 
 export const tableCell = style({
+  // tabular 숫자 — 데이터 테이블의 수치 column 이 자릿수에 따라 흔들리지 않게
+  // 세로 정렬 (dense terminal 가독성 핵심). 텍스트 cell 엔 영향 없음.
+  fontVariantNumeric: "tabular-nums",
   paddingTop: tokens.shapes.padding.md.interaction,
   paddingBottom: tokens.shapes.padding.md.interaction,
   paddingLeft: tokens.shapes.padding.lg.interaction,

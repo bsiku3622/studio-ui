@@ -7,8 +7,8 @@ import {
   Badge,
   Box,
   Button,
-  Card,
   DataTable,
+  Divider,
   Inline,
   SearchInput,
   Select,
@@ -18,7 +18,7 @@ import {
   type DataTableSortDir,
 } from "@studio-baeks/studio-ui";
 
-import { ViewHeader } from "../_parts/ViewHeader";
+import { Bar, Frame } from "../_parts/terminal";
 import { CUSTOMERS, type Customer, type CustomerStatus } from "../_data";
 import { downloadCsv, toCsv } from "../_csv";
 
@@ -102,24 +102,24 @@ export const CustomersView = ({
   };
 
   return (
-    <Stack gap="md">
-      <ViewHeader
-        crumbs={["Workspace", "Customers"]}
-        title="고객"
-        subtitle={`${CUSTOMERS.length.toLocaleString()}명 · ${filtered.length}건 필터됨`}
-        actions={
+    <Frame>
+      <Bar
+        title="고객 / CUSTOMERS"
+        sub={`${CUSTOMERS.length.toLocaleString()} · ${filtered.length} filtered`}
+        right={
           <>
-            <Button color="stone" variant="outline" size="sm" onClick={exportCsv}>
-              CSV 내보내기
+            <Button color="stone" variant="outline" size="xs" onClick={exportCsv}>
+              CSV
             </Button>
-            <Button color="primary" size="sm" onClick={() => onToast("고객 추가 패널 열림", "info")}>
-              + 고객 추가
+            <Button color="primary" size="xs" onClick={() => onToast("고객 추가 패널 열림", "info")}>
+              + 고객
             </Button>
           </>
         }
       />
+      <Divider />
 
-      <Card padding="sm">
+      <Box paddingX="md" paddingY="sm">
         <Stack gap="sm">
           <Inline gap="sm" align="center" wrap>
             <Box grow minWidth="lg">
@@ -197,9 +197,12 @@ export const CustomersView = ({
               </Button>
             </Inline>
           )}
+        </Stack>
+      </Box>
+      <Divider />
 
-          <DataTable<Customer>
-            density="compact"
+      <DataTable<Customer>
+        density="compact"
             rowKey={(r) => r.id}
             data={pageRows}
             selectable
@@ -277,8 +280,6 @@ export const CustomersView = ({
               },
             ]}
           />
-        </Stack>
-      </Card>
-    </Stack>
+    </Frame>
   );
 };

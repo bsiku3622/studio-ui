@@ -35,9 +35,12 @@ export const navItemRoot = style({
   },
 });
 
-// active = primary tonal — 색은 resolveColorClassnames 가 소유. css.ts 는 weight 만.
+// active = primary tonal (색은 resolveColorClassnames 소유) + 선택감을 또렷이:
+// weight 600 (base 500 과 대비) + 좌측 terracotta accent bar (inset box-shadow —
+// layout 영향 0, radius 안에서 깔끔히 클립). 약했던 선택 상태를 editorial 마커로.
 export const navItemActive = style({
-  fontWeight: 500,
+  fontWeight: 600,
+  boxShadow: `inset 2px 0 0 ${tokens.color.accent.primary.s500}`,
 });
 
 // inline variant — Navbar 등 *가로 navigation* 자기 자리.

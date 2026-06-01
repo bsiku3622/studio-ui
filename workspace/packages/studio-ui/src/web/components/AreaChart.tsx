@@ -68,12 +68,12 @@ export const AreaChart = ({
               const area = `M${first},${base} L${pointsAttr(pts).replace(/ /g, " L")} L${last},${base} Z`;
               return (
                 <g key={s.label ?? si}>
-                  <path d={area} fill={fillSoft(c)} opacity={0.5} />
+                  <path d={area} fill={fillSoft(c)} opacity={0.7} />
                   <polyline
                     points={pointsAttr(pts)}
                     fill="none"
                     stroke={stroke(c)}
-                    strokeWidth={2}
+                    strokeWidth={2.5}
                     strokeLinejoin="round"
                     strokeLinecap="round"
                     vectorEffect="non-scaling-stroke"

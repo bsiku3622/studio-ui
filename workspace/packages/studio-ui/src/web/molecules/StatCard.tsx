@@ -17,7 +17,7 @@ export type StatCardProps = {
   subtext?: ReactNode;
   className?: string;
   style?: CSSProperties;
-} & Pick<CardProps, "elevation" | "padding"> &
+} & Pick<CardProps, "elevation" | "padding" | "color" | "variant" | "radius"> &
   LayoutableProps;
 
 const trendColor = (t: StatCardProps["trend"]) =>
@@ -31,6 +31,9 @@ export const StatCard = ({
   subtext,
   elevation = "none",
   padding,
+  color,
+  variant,
+  radius,
   className,
   style,
   ...layoutRest
@@ -38,6 +41,9 @@ export const StatCard = ({
   <Card
     elevation={elevation}
     padding={padding}
+    color={color}
+    variant={variant}
+    radius={radius}
     className={className}
     style={style}
     {...layoutRest}

@@ -35,7 +35,7 @@ import { Table } from "@studio-baeks/studio-ui";
 
 - **시맨틱 표가 필요한 경우** — 행/열 구조가 *데이터의 본질* 일 때 (예: 사용자 목록, 비교 표). 보조 기술이 행·열을 정확히 navigate 하도록 `<thead>` · `<tbody>` · `<th>` 를 진짜 태그로 렌더.
 - 시각만 필요하고 동작 (정렬 · 페이지 · 선택) 은 직접 통제하고 싶은 경우.
-- 컴팩트 변형이 필요하면 `Table.css` 의 `tableCompact` 클래스를 직접 className 으로 적용 (`DataTable density="compact"` 와 같은 결과).
+- 컴팩트 변형이 필요하면 root 에 `density="compact"` (행 vertical padding 한 단 조임 — `DataTable density="compact"` 와 같은 결과).
 
 ## When not to use
 
@@ -47,7 +47,7 @@ import { Table } from "@studio-baeks/studio-ui";
 
 ## Props
 
-`Table` 자체는 props 가 없고 root 가 모든 `Box` Layout prop 과 native `HTMLAttributes<HTMLTableElement>` 를 forward 한다 (`color` 제외).
+`Table` root 는 `density?: "default" | "compact"` (행 밀도 — compact 는 cell vertical padding 을 md→xs 로 조임) 외에는 props 가 없고, 모든 `Box` Layout prop 과 native `HTMLAttributes<HTMLTableElement>` 를 forward 한다 (`color` 제외). 셀의 숫자는 `tabular-nums` 로 자릿수가 세로 정렬된다 (데이터 column 가독성).
 
 ### Compound
 

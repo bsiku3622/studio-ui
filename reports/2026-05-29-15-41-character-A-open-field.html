@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>시안 A — Open Editorial Field</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=JetBrains+Mono:wght@400;500;600&family=Pretendard:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* ── 시스템 파생 토큰 ─────────────────────────────────────────── */
+      :root {
+        --cream: #faf9f7; --subtle: #f2efea; --paper: #ffffff;
+        --ink: #1a1a1a; --muted: #8a8580; --faint: #bfbab3;
+        --rule: #e5e1da; --rule-strong: #d8d2c7;
+        --terra: oklch(0.56 0.165 30); --terra-700: oklch(0.40 0.13 30);
+        --sage: oklch(0.48 0.105 130); --rust: oklch(0.44 0.15 18);
+        --mono: "JetBrains Mono", monospace; --sans: "Pretendard", sans-serif;
+        --display: "Bricolage Grotesque", "Pretendard", sans-serif;
+      }
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      html { -webkit-font-smoothing: antialiased; }
+      body {
+        background: var(--cream); color: var(--ink);
+        font-family: var(--sans); font-size: 15px; line-height: 1.6;
+        background-image:
+          radial-gradient(ellipse 80% 50% at 20% -10%, oklch(0.56 0.165 30 / 0.05), transparent 60%),
+          radial-gradient(circle at 1px 1px, rgba(40,30,20,0.022) 1px, transparent 0);
+        background-size: auto, 22px 22px;
+      }
+      .frame { max-width: 1240px; margin: 0 auto; padding: 28px 56px 72px; }
+
+      /* 진입 애니메이션 — staggered fade-up */
+      @keyframes up { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+      .r { opacity: 0; animation: up 0.7s cubic-bezier(0.2,0.7,0.2,1) forwards; }
+      .r1 { animation-delay: 0.05s; } .r2 { animation-delay: 0.13s; } .r3 { animation-delay: 0.21s; }
+      .r4 { animation-delay: 0.30s; } .r5 { animation-delay: 0.40s; } .r6 { animation-delay: 0.50s; }
+      @keyframes draw { to { stroke-dashoffset: 0; } }
+
+      .topmeta {
+        display: flex; justify-content: space-between; align-items: center;
+        font-family: var(--mono); font-size: 11px; letter-spacing: 0.08em;
+        text-transform: uppercase; color: var(--muted);
+        padding-bottom: 14px; border-bottom: 1.5px solid var(--ink);
+      }
+      .topmeta .rt { color: var(--faint); } .topmeta b { color: var(--ink); font-weight: 600; }
+
+      .hero { padding: 56px 0 44px; }
+      .hero h1 { font-family: var(--display); font-weight: 700; font-size: 76px; line-height: 0.98; letter-spacing: -0.03em; }
+      .hero .lead { margin-top: 18px; color: var(--muted); font-size: 17px; max-width: 40rem; }
+      .hero .lead em { color: var(--terra-700); font-style: normal; font-weight: 600; }
+
+      .kpis { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1.5px solid var(--ink); border-bottom: 1px solid var(--rule); }
+      .kpi { padding: 26px 28px 24px; border-left: 1px solid var(--rule); transition: background 0.2s; }
+      .kpi:first-child { border-left: 0; padding-left: 2px; }
+      .kpi:hover { background: oklch(0.56 0.165 30 / 0.035); }
+      .kpi .lbl { font-family: var(--mono); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+      .kpi .num { font-family: var(--display); font-weight: 700; font-size: 52px; line-height: 1; letter-spacing: -0.02em; margin: 14px 0 12px; }
+      .kpi .dlt { font-family: var(--mono); font-size: 12px; font-weight: 600; letter-spacing: 0.02em; }
+      .up { color: var(--sage); } .down { color: var(--rust); } .flat { color: var(--muted); }
+
+      .seclabel { font-family: var(--mono); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); display: flex; justify-content: space-between; align-items: baseline; margin: 52px 0 18px; padding-bottom: 10px; border-bottom: 1px solid var(--rule); }
+      .seclabel .more { color: var(--terra-700); cursor: pointer; }
+
+      .alert { border-left: 4px solid var(--terra); background: var(--subtle); padding: 16px 22px; display: flex; gap: 14px; align-items: baseline; margin-top: 24px; }
+      .alert .h { font-weight: 600; } .alert .b { color: var(--muted); font-size: 14px; }
+      .alert .act { margin-left: auto; font-family: var(--mono); font-size: 12px; color: var(--terra-700); white-space: nowrap; text-transform: uppercase; letter-spacing: 0.06em; cursor: pointer; }
+
+      .row2 { display: grid; grid-template-columns: 1.7fr 1fr; gap: 56px; }
+      svg.area { width: 100%; height: 280px; display: block; }
+      svg.area polyline { stroke-dasharray: 1600; stroke-dashoffset: 1600; animation: draw 1.6s 0.5s cubic-bezier(0.3,0.6,0.2,1) forwards; }
+
+      .plan li { list-style: none; display: flex; align-items: center; gap: 12px; padding: 11px 0; border-bottom: 1px solid var(--rule); font-size: 14px; }
+      .plan li:last-child { border-bottom: 0; }
+      .plan .bar { height: 6px; background: var(--terra); border-radius: 1px; }
+      .plan .pct { margin-left: auto; font-family: var(--mono); font-size: 12px; color: var(--muted); }
+
+      .list .it { display: flex; gap: 14px; align-items: baseline; padding: 13px 0; border-bottom: 1px solid var(--rule); transition: padding-left 0.18s; }
+      .list .it:last-child { border-bottom: 0; }
+      .list .it:hover { padding-left: 6px; }
+      .list .dash { color: var(--terra); font-family: var(--mono); }
+      .list .who { font-weight: 600; }
+      .list .meta { font-family: var(--mono); font-size: 12px; color: var(--faint); }
+      .list .amt { margin-left: auto; font-family: var(--mono); font-weight: 600; font-size: 14px; }
+      .list .st { font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; width: 64px; text-align: right; }
+      .paid { color: var(--sage); } .failed { color: var(--rust); } .pending { color: var(--muted); } .refunded { color: var(--faint); }
+
+      .botmeta { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--faint); margin-top: 64px; padding-top: 14px; border-top: 1.5px solid var(--ink); }
+      .tag { font-family: var(--mono); font-size: 9px; padding: 4px 7px; border: 1px solid var(--rule-strong); border-radius: 2px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+    </style>
+  </head>
+  <body>
+    <div class="frame">
+      <div class="topmeta r r1">
+        <span><b>STUDIO ADMIN</b> / WORKSPACE</span>
+        <span class="rt">2026-05-18 · OVERVIEW · 박재원</span>
+      </div>
+
+      <div class="hero r r1">
+        <h1>좋은 아침, 박.</h1>
+        <p class="lead">오늘 워크스페이스는 <em>안정적</em>입니다. 결제 실패 3건만 확인하면 됩니다.</p>
+      </div>
+
+      <div class="kpis r r2">
+        <div class="kpi"><div class="lbl">고객</div><div class="num">214</div><div class="dlt up">▲ +18 이번 주</div></div>
+        <div class="kpi"><div class="lbl">MRR</div><div class="num">$588,628</div><div class="dlt up">▲ +6.2%</div></div>
+        <div class="kpi"><div class="lbl">활성</div><div class="num">98</div><div class="dlt flat">→ 44 trial</div></div>
+        <div class="kpi"><div class="lbl">이탈률</div><div class="num">13.6%</div><div class="dlt down">▼ −0.4%</div></div>
+      </div>
+
+      <div class="alert r r3">
+        <span class="h">결제 실패 3건이 검토를 기다립니다.</span>
+        <span class="b">카드 만료로 추정 · 24시간 내 자동 재시도.</span>
+        <span class="act">주문 보기 →</span>
+      </div>
+
+      <div class="r r4">
+        <div class="seclabel"><span>성장 추이 — REVENUE / 12 WEEKS</span><span class="more">매출 · 고객 · 활성</span></div>
+        <div class="row2">
+          <svg class="area" viewBox="0 0 720 280" preserveAspectRatio="none">
+            <line x1="0" y1="70" x2="720" y2="70" stroke="#e5e1da"/><line x1="0" y1="140" x2="720" y2="140" stroke="#e5e1da"/><line x1="0" y1="210" x2="720" y2="210" stroke="#e5e1da"/>
+            <path d="M0,210 L65,180 L131,150 L196,95 L262,70 L327,90 L393,130 L458,160 L524,185 L589,200 L655,205 L720,208 L720,280 L0,280 Z" fill="oklch(0.56 0.165 30)" opacity="0.10"/>
+            <polyline points="0,210 65,180 131,150 196,95 262,70 327,90 393,130 458,160 524,185 589,200 655,205 720,208" fill="none" stroke="oklch(0.56 0.165 30)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+          </svg>
+          <ul class="plan">
+            <li><span class="bar" style="width:16px"></span> Free <span class="pct">16% · 34</span></li>
+            <li><span class="bar" style="width:48px"></span> Pro <span class="pct">28% · 60</span></li>
+            <li><span class="bar" style="width:60px"></span> Scale <span class="pct">30% · 64</span></li>
+            <li><span class="bar" style="width:44px"></span> Enterprise <span class="pct">26% · 56</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="row2 r r5" style="margin-top:8px">
+        <div>
+          <div class="seclabel"><span>최근 주문</span><span class="more">전체 →</span></div>
+          <div class="list">
+            <div class="it"><span class="dash">—</span><span class="who">Atlas Co</span><span class="meta">ord_5ei · 05-16</span><span class="amt">$99</span><span class="st paid">paid</span></div>
+            <div class="it"><span class="dash">—</span><span class="who">Verse</span><span class="meta">ord_5eg · 05-14</span><span class="amt">$480</span><span class="st failed">failed</span></div>
+            <div class="it"><span class="dash">—</span><span class="who">Bricolage</span><span class="meta">ord_5g3 · 05-14</span><span class="amt">$145</span><span class="st pending">pending</span></div>
+            <div class="it"><span class="dash">—</span><span class="who">Pretendard Inc</span><span class="meta">ord_5g1 · 05-13</span><span class="amt">$145</span><span class="st failed">failed</span></div>
+            <div class="it"><span class="dash">—</span><span class="who">Maru</span><span class="meta">ord_5ga · 05-13</span><span class="amt">$145</span><span class="st paid">paid</span></div>
+            <div class="it"><span class="dash">—</span><span class="who">Cream</span><span class="meta">ord_5gw · 05-13</span><span class="amt">$99</span><span class="st refunded">refunded</span></div>
+          </div>
+        </div>
+        <div>
+          <div class="seclabel"><span>활동</span><span></span></div>
+          <div class="list">
+            <div class="it"><span class="dash">—</span><span><span class="who">Jules Marin</span> Scale 업그레이드</span><span class="meta" style="margin-left:auto">4분 전</span></div>
+            <div class="it"><span class="dash">—</span><span><span class="who">Northwind</span> 인보이스 결제</span><span class="meta" style="margin-left:auto">22분 전</span></div>
+            <div class="it"><span class="dash">—</span><span><span class="who">Maya Kim</span> 팀에 2명 초대</span><span class="meta" style="margin-left:auto">1시간 전</span></div>
+            <div class="it"><span class="dash">—</span><span><span class="who">Cobalt</span> trial 만료 임박</span><span class="meta" style="margin-left:auto">3시간 전</span></div>
+            <div class="it"><span class="dash">—</span><span><span class="who">Ferndale</span> 구독 취소</span><span class="meta" style="margin-left:auto">어제</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="botmeta r r6">
+        <span><span class="tag">Open Editorial Field</span></span>
+        <span>STUDIO UI · MODERN EDITORIAL · v0.1.0</span>
+      </div>
+    </div>
+  </body>
+</html>

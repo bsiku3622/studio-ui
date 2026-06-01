@@ -14,20 +14,29 @@ import { Box } from "../primitives";
 import { joinClass } from "../internal/joinClass";
 import type { LayoutableProps } from "../resolvers/layout";
 
-import { tableCell, tableHeaderCell, tableRoot, tableRow } from "./Table.css";
+import { tableCell, tableCompact, tableHeaderCell, tableRoot, tableRow } from "./Table.css";
 
 const TableRoot = ({
   children,
   className,
   style,
+  density = "default",
   ...rest
 }: {
   children: ReactNode;
   className?: string;
   style?: CSSProperties;
+  // 행 밀도 — compact 는 cell vertical padding 을 한 단 조인다 (md→xs, 기존 ladder).
+  // DataTable 이 쓰던 tableCompact 를 Table root 에도 노출 (dense 자리, 새 토큰 0).
+  density?: "default" | "compact";
 } & LayoutableProps &
   Omit<HTMLAttributes<HTMLTableElement>, "children" | "className" | "style" | "color">) => (
-  <Box as="table" className={joinClass(tableRoot, className)} style={style} {...rest}>
+  <Box
+    as="table"
+    className={joinClass(tableRoot, density === "compact" ? tableCompact : undefined, className)}
+    style={style}
+    {...rest}
+  >
     {children}
   </Box>
 );
