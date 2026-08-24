@@ -13,11 +13,11 @@
     "banners": "node scripts/banner/export.mjs"
   },
   "devDependencies": {
-    "@typescript-eslint/eslint-plugin": "^8.0.0",
-    "@typescript-eslint/parser": "^8.0.0",
+    "@typescript-eslint/eslint-plugin": "^8.67.0",
+    "@typescript-eslint/parser": "^8.67.0",
     "eslint": "^9.0.0",
     "eslint-plugin-react-hooks": "^7.1.1",
-    "playwright": "^1.60.0"
+    "playwright": "^1.62.1"
   },
   "packageManager": "pnpm@11.0.9",
   "engines": {
